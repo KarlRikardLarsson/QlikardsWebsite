@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>try{if(localStorage.getItem("qlikard-theme")==="ink")document.documentElement.dataset.theme="ink";var q=new URLSearchParams(location.search);if(q.get("embed")==="1"){document.documentElement.classList.add("is-embed");var os=q.get("os");if(os)document.documentElement.dataset.osTheme=os}}catch(e){}</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Skip the RENAME — Add Calculated Fields with LEFT JOIN Instead — Qlikard</title>
@@ -8,6 +10,7 @@
   <meta name="post-category" content="scripts" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316a34a'/><text x='16' y='22' font-family='system-ui,sans-serif' font-size='21' font-weight='700' fill='white' text-anchor='middle'>Q</text></svg>" />
   <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/fun.css" />
 </head>
 <body>
 
@@ -16,6 +19,8 @@
     <a class="nav-logo" href="../index.html">Qlik<span>ard</span></a>
     <ul class="nav-links">
       <li><a href="../index.html">Home</a></li>
+      <li><a href="../gallery.html">Gallery</a></li>
+      <li><a href="../bots.html">Bots</a></li>
       <li><a href="../about.html">About</a></li>
       <li>
         <a class="nav-icon-link" href="https://www.linkedin.com/in/kr-larsson/" target="_blank" rel="noopener" aria-label="LinkedIn">
@@ -236,5 +241,8 @@ CALL sLog('Left join', '$(vTestStart)', Timestamp(Now(), 'hh:mm:ss.fff'));</code
 
 <script src="../js/posts-data.js"></script>
 <script src="../js/app.js"></script>
+<script src="../js/site.js"></script>
+<script src="../js/palette.js"></script>
+<script src="../js/eggs.js"></script>
 </body>
 </html>

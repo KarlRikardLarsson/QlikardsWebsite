@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>try{if(localStorage.getItem("qlikard-theme")==="ink")document.documentElement.dataset.theme="ink";var q=new URLSearchParams(location.search);if(q.get("embed")==="1"){document.documentElement.classList.add("is-embed");var os=q.get("os");if(os)document.documentElement.dataset.osTheme=os}}catch(e){}</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Icon Generator — Qlikard Tools</title>
@@ -45,6 +47,10 @@
 
     .gen-grid { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; display: grid; grid-template-columns: 400px 1fr; gap: 48px; align-items: start; }
     @media (max-width: 860px) { .gen-grid { grid-template-columns: 1fr; } .preview { position: static !important; } }
+    @media (max-width: 600px) {
+      .nav-inner { height: auto; min-height: 54px; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+      .nav-links { gap: 0.85rem 1rem; flex-wrap: wrap; justify-content: flex-end; }
+    }
 
     .sec { padding: 20px 0 22px; border-bottom: 1px solid var(--rule); }
     .sec.last { border-bottom: none; }
@@ -158,6 +164,7 @@
     .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast .check { color: var(--green); font-weight: 700; }
   </style>
+  <link rel="stylesheet" href="../../css/fun.css" />
 </head>
 <body>
 
@@ -166,6 +173,8 @@
     <a class="nav-logo" href="../../index.html">Qlik<span>ard</span></a>
     <ul class="nav-links">
       <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../gallery.html">Gallery</a></li>
+      <li><a href="../../bots.html">Bots</a></li>
       <li><a href="../../tools.html" class="active">Tools</a></li>
       <li><a href="../../about.html">About</a></li>
     </ul>
@@ -325,5 +334,9 @@
 <div id="toast" class="toast"><span class="check">✓</span><span id="toast-msg"></span></div>
 
 <script src="app.js"></script>
+<script src="../../js/posts-data.js"></script>
+<script src="../../js/site.js"></script>
+<script src="../../js/palette.js"></script>
+<script src="../../js/eggs.js"></script>
 </body>
 </html>
