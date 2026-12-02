@@ -20,7 +20,8 @@ function tagHTML(category, inline = false) {
 }
 
 function sortedPosts(filter = 'all', query = '') {
-  let list = filter === 'all' ? POSTS : POSTS.filter(p => p.category === filter);
+  const source = publishedPosts();
+  let list = filter === 'all' ? source : source.filter(p => p.category === filter);
   if (query) {
     const q = query.toLowerCase();
     list = list.filter(p =>
@@ -119,22 +120,30 @@ function render() {
 // ── Counts + hero meta ────────────────────────────────────────────────────────
 
 function renderCounts() {
+  const listed = publishedPosts();
   const total = document.getElementById('count-all');
-  if (total) total.textContent = POSTS.length;
+  if (total) total.textContent = listed.length;
   Object.keys(CATEGORIES).forEach(key => {
-    const n = POSTS.filter(p => p.category === key).length;
+    const n = listed.filter(p => p.category === key).length;
     const el = document.getElementById(`count-${key}`);
     if (el) el.textContent = n || '';
     const footerEl = document.getElementById(`footer-count-${key}`);
     if (footerEl) footerEl.textContent = n || '';
+    const pill = document.querySelector(`.cat-pill[data-filter="${key}"]`);
+    if (pill && pill.hasAttribute('data-hide-empty')) pill.hidden = n === 0;
   });
 
   const heroCount = document.getElementById('hero-post-count');
-  if (heroCount) heroCount.textContent = POSTS.length;
+  if (heroCount) heroCount.textContent = listed.length;
+
+  const heroCats = document.getElementById('hero-cat-count');
+  if (heroCats) {
+    heroCats.textContent = new Set(listed.map(post => post.category)).size;
+  }
 
   const heroUpdated = document.getElementById('hero-updated');
-  if (heroUpdated && POSTS.length) {
-    const latest = [...POSTS].sort((a, b) => new Date(b.date) - new Date(a.date))[0];
+  if (heroUpdated && listed.length) {
+    const latest = [...listed].sort((a, b) => new Date(b.date) - new Date(a.date))[0];
     heroUpdated.textContent = formatDate(latest.date);
   }
 }
@@ -145,7 +154,7 @@ function renderFooterRecent() {
   const el = document.getElementById('footer-recent');
   if (!el) return;
   const prefix = window.location.pathname.includes('/posts/') ? '../' : '';
-  const recent = [...POSTS]
+  const recent = publishedPosts()
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .slice(0, 3);
   el.innerHTML = recent
@@ -196,7 +205,7 @@ function renderRelated() {
 
   if (!currentCat) return;
 
-  const related = POSTS
+  const related = publishedPosts()
     .filter(p => p.category === currentCat && p.id !== currentId)
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .slice(0, 3);

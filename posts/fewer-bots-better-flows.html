@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fewer bots, better flows: what I learned running AI agents — Qlikard</title>
+  <meta name="post-id" content="fewer-bots-better-flows" />
+  <meta name="post-category" content="thoughts" />
+  <meta name="description" content="A lot of bots was the wrong shape. A slim set, one flow each, woken by a real event, closed with a retro." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231F8B4C'/><text x='16' y='22' font-family='system-ui,sans-serif' font-size='21' font-weight='700' fill='%23FAF7F2' text-anchor='middle'>Q</text></svg>" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="../index.html">Qlik<span>ard</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../gallery.html">Gallery</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li>
+        <a class="nav-icon-link" href="https://www.linkedin.com/in/kr-larsson/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main class="post-layout">
+
+  <div class="post-header">
+    <a class="back" href="../index.html">← Back</a>
+    <span class="tag thoughts">Thoughts</span>
+    <h1 class="post-title">Fewer bots, better flows: what I learned running AI agents</h1>
+    <div class="post-meta-bar">
+      <span>December 2, 2026</span>
+      <span>·</span>
+      <span>4 min read</span>
+    </div>
+  </div>
+
+  <div class="post-content">
+
+    <p>
+      I'm a Qlik and BI consultant. The models are the job. The agents are the work around the job.
+    </p>
+
+    <p>
+      I keep them on a short list. Prospecting. Market research. Mail and calendar admin.
+      That is the list. They don't do the consulting. They do the parts that repeat, so I can
+      stay with the model instead of losing the edges of the day to admin.
+    </p>
+
+    <p>
+      I tried having a lot of bots. I don't recommend it.
+    </p>
+
+    <p>
+      It feels like progress at first. You add a bot for a thing you keep forgetting, then
+      another, then one that is supposed to keep an eye on the rest. The list gets long.
+      The work does not get easier. You are the person who notices that some of them did
+      the same thing, and another did nothing. I wanted the bots so those edges of the
+      day would take less of me. A crowd of them just gave me a new edge to manage.
+    </p>
+
+    <p>
+      The overlap is what wears you down. One bot has half the context. Another has a
+      different half. Neither knows that. You only see it when you read both outputs and
+      they don't agree, or they agree because they copied each other. Then you are
+      debugging a small team you hired by accident.
+    </p>
+
+    <p class="todo-marker">[TODO: example]</p>
+
+    <h2>One flow each</h2>
+
+    <p>
+      A slim set is better. Each bot gets one dedicated flow. One job, start to finish.
+      If the job is prospecting, that flow prospects. It does not also do market research
+      on the way past, and it does not tidy the calendar because the prompt had room left.
+      A second job is a second flow. I would rather read a short flow than interrogate
+      one long bot after every run.
+    </p>
+
+    <p>
+      Market research stays its own flow for the same reason. It is research on the market.
+      It has a start and a stop. It does not leak into the mail, and the mail does not
+      leak into it. When those get mixed, I stop trusting the result, because I can't tell
+      which job the bot thought it was doing.
+    </p>
+
+    <p>
+      A dedicated flow is also how I trust it. When the result is wrong, I know which
+      flow ran. I open that one. I am not walking a chain of bots asking which of them
+      touched it. Each run has a single shape, so the next edit is obvious.
+    </p>
+
+    <h2>Events, not a clock</h2>
+
+    <p>
+      I prefer event triggers to schedules.
+    </p>
+
+    <p>
+      A schedule is a bet. You pick a time, the bot wakes up, and you hope there is
+      something to do. Some mornings there is. Some mornings it runs, finds nothing
+      useful, and you still had to know that it ran. I got tired of that kind of noise.
+      The bot was busy. I was not further ahead.
+    </p>
+
+    <p>
+      An event is quieter. A new mail arrives. A new pull request shows up. The flow
+      that owns that event runs because the event happened, not because a clock said it
+      might be time. If nothing arrived, nothing runs. Silence means there was nothing
+      to do.
+    </p>
+
+    <p>
+      Mail and calendar admin is that shape. A new mail is the trigger. The flow does
+      the one admin job it has. It does not wait for a morning slot, and it does not
+      share the run with prospecting. A new pull request works the same way. Something
+      real arrived. The flow that cares about it starts.
+    </p>
+
+    <h2>End the session with a retro</h2>
+
+    <p>
+      Retros are the other half. I would not drop them.
+    </p>
+
+    <p>
+      I end a session by having the AI reflect. Not a summary for me to file. A reflection
+      so the agent actually learns from the session it just had. What it did. What it got
+      wrong. What the next run should repeat, and what it should stop. The next run is
+      better because that note exists. If the retro doesn't change the next run, it was
+      a diary, and I don't need one.
+    </p>
+
+    <p>
+      Skip it, and the next session starts from zero. I pay for the same lesson again.
+      Saying the correction once does not stick. Writing it where the next run will read
+      it does. So the reflection is part of the flow, at the end, every time. A retro I
+      do when I remember is a retro I don't do. The session is finished when the agent
+      has written down what it learned.
+    </p>
+
+    <p class="todo-marker">[TODO: example]</p>
+
+    <p>
+      That is the lesson, and it is a small one. A lot of bots made more noise than work.
+      A slim set, one dedicated flow each, woken by a real event, closed with a retro,
+      is what I actually run. Prospecting in its flow. Market research in its flow.
+      Mail and calendar admin in its flow. I still do the consulting.
+    </p>
+
+  </div>
+
+  <div id="related-posts"></div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-brand">by <strong>Qlikard</strong> — Rikard Larsson</span>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/kr-larsson/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.kolibrivision.se/" target="_blank" rel="noopener">Kolibri Vision</a>
+      <a href="../about.html">About</a>
+    </div>
+    <span class="footer-copy">© 2026</span>
+  </div>
+</footer>
+
+<script src="../js/posts-data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

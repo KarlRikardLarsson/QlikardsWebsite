@@ -6,6 +6,21 @@
  *  1. Copy post-template.html to posts/your-slug.html
  *  2. Fill in the content
  *  3. Add an entry to the POSTS array below
+ *
+ *  Optional fields:
+ *    image: 'images/posts/your-slug.png'
+ *      Gallery art. A path from the site root. Leave it out and the
+ *      gallery draws a category motif instead. Drop a screenshot in
+ *      later and set this — nothing else needs to change.
+ *    draft: true
+ *      Kept in this file (so the shape is here) but omitted from the
+ *      home list, the gallery, counts, search, and related posts.
+ *    visual: 'flows'
+ *      Optional gallery drawing: 'flows' or 'terminal'.
+ *      Leave it out and a thought gets the notes motif. Other
+ *      categories keep their chart. image still replaces all of this.
+ *
+ *  category: 'thoughts' is for short opinions. Tips stay in the others.
  * ====================================================
  */
 
@@ -14,9 +29,35 @@ const CATEGORIES = {
   viz:      { label: 'Visualizations', color: 'viz'      },
   automate: { label: 'Qlik Automate',  color: 'automate' },
   general:  { label: 'General Tips',   color: 'general'  },
+  thoughts: { label: 'Thoughts',       color: 'thoughts' },
 };
 
+/** Posts that are actually listed. Drafts stay in POSTS for the template. */
+function publishedPosts() {
+  return POSTS.filter(post => !post.draft);
+}
+
 const POSTS = [
+  {
+    id: 'fewer-bots-better-flows',
+    title: 'Fewer bots, better flows: what I learned running AI agents',
+    excerpt: 'A lot of bots was the wrong shape. I run a slim set now, each with one flow, woken by a real event, and I close the session with a retro so the next run is better.',
+    category: 'thoughts',
+    date: '2026-12-02',
+    file: 'posts/fewer-bots-better-flows.html',
+    readTime: 4,
+    visual: 'flows',
+  },
+  {
+    id: 'moved-consulting-to-linux',
+    title: 'Why I moved my consulting work to Linux (Omarchy)',
+    excerpt: 'I moved the consulting work to Omarchy, DHH\'s Arch and Hyprland setup. The terminal is where the day is fast. Some BI tools are still Windows-first.',
+    category: 'thoughts',
+    date: '2026-12-02',
+    file: 'posts/moved-consulting-to-linux.html',
+    readTime: 4,
+    visual: 'terminal',
+  },
   {
     id: 'match-vs-equals-benchmark',
     title: 'Should You Ever Use "=" in Qlik? Match(), MixMatch() and = on 10 Million Rows',
@@ -241,5 +282,17 @@ const POSTS = [
     date: '2026-04-03',
     file: 'posts/applymap-existence-trick.html',
     readTime: 7,
+  },
+
+  // Template only. It is not listed until `draft` is removed.
+  {
+    id: 'draft-a-thought',
+    title: 'Draft — The shape of a thought',
+    excerpt: 'Template for a short opinion. Not listed until draft is removed.',
+    category: 'thoughts',
+    date: '2026-12-02',
+    file: 'posts/draft-a-thought.html',
+    readTime: 3,
+    draft: true,
   },
 ];
