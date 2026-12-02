@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>try{if(localStorage.getItem("qlikard-theme")==="ink")document.documentElement.dataset.theme="ink"}catch(e){}</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Icon Generator — Qlikard Tools</title>
@@ -162,6 +164,7 @@
     .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast .check { color: var(--green); font-weight: 700; }
   </style>
+  <link rel="stylesheet" href="../../css/fun.css" />
 </head>
 <body>
 
@@ -171,6 +174,7 @@
     <ul class="nav-links">
       <li><a href="../../index.html">Home</a></li>
       <li><a href="../../gallery.html">Gallery</a></li>
+      <li><a href="../../bots.html">Bots</a></li>
       <li><a href="../../tools.html" class="active">Tools</a></li>
       <li><a href="../../about.html">About</a></li>
     </ul>
@@ -330,5 +334,9 @@
 <div id="toast" class="toast"><span class="check">✓</span><span id="toast-msg"></span></div>
 
 <script src="app.js"></script>
+<script src="../../js/posts-data.js"></script>
+<script src="../../js/site.js"></script>
+<script src="../../js/palette.js"></script>
+<script src="../../js/eggs.js"></script>
 </body>
 </html>
