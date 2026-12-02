@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{if(localStorage.getItem("qlikard-theme")==="ink")document.documentElement.dataset.theme="ink"}catch(e){}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My bot team — Qlikard</title>
+  <meta name="description" content="A slim set of bots. One flow each, woken by a real event, closed with a retro." />
+  <meta property="og:title" content="My bot team — Qlikard" />
+  <meta property="og:description" content="One bot, one flow. Mail, prospecting, market research, and a site agent that opens pull requests." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231F8B4C'/><text x='16' y='22' font-family='system-ui,sans-serif' font-size='21' font-weight='700' fill='%23FAF7F2' text-anchor='middle'>Q</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/fun.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Qlik<span>ard</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="bots.html" class="active">Bots</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="about.html">About</a></li>
+      <li>
+        <a class="nav-icon-link" href="https://www.linkedin.com/in/kr-larsson/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero gallery-hero">
+  <p class="hero-eyebrow">A slim set</p>
+  <h1>My bot team</h1>
+  <p>One bot, one flow, woken by a real event. A crowd of them was the mistake. This is the set I actually run.</p>
+</header>
+
+<main class="container">
+  <ol class="bot-list">
+    <li>
+      <article class="bot-card">
+        <div class="bot-flow">
+          <div class="bot-node"><span class="bot-k">Trigger</span><strong>A new mail arrives</strong></div>
+          <svg class="bot-wire" viewBox="0 0 52 14" aria-hidden="true"><line x1="1" y1="7" x2="51" y2="7"/></svg>
+          <div class="bot-node is-agent"><span class="bot-k">Bot</span><strong>Mail &amp; calendar</strong></div>
+          <svg class="bot-wire" viewBox="0 0 52 14" aria-hidden="true"><line x1="1" y1="7" x2="51" y2="7"/></svg>
+          <div class="bot-node"><span class="bot-k">Output</span><strong>Sorted mail, a draft</strong></div>
+        </div>
+        <p class="bot-note">It sorts the message and drafts the reply. It does not go prospecting on the way past.</p>
+      </article>
+    </li>
+    <li>
+      <article class="bot-card">
+        <div class="bot-flow">
+          <div class="bot-node"><span class="bot-k">Trigger</span><strong>A new prospect signal</strong></div>
+          <svg class="bot-wire" viewBox="0 0 52 14" aria-hidden="true"><line x1="1" y1="7" x2="51" y2="7"/></svg>
+          <div class="bot-node is-agent"><span class="bot-k">Bot</span><strong>Prospecting</strong></div>
+          <svg class="bot-wire" viewBox="0 0 52 14" aria-hidden="true"><line x1="1" y1="7" x2="51" y2="7"/></svg>
+          <div class="bot-node"><span class="bot-k">Output</span><strong>Notes on ERP companies</strong></div>
+        </div>
+        <p class="bot-note">A signal shows up. This flow researches ERP companies and stops. The judgment stays with me.</p>
+      </article>
+    </li>
+    <li>
+      <article class="bot-card">
+        <div class="bot-flow">
+          <div class="bot-node"><span class="bot-k">Trigger</span><strong>A public launch</strong></div>
+          <svg class="bot-wire" viewBox="0 0 52 14" aria-hidden="true"><line x1="1" y1="7" x2="51" y2="7"/></svg>
+          <div class="bot-node is-agent"><span class="bot-k">Bot</span><strong>Market research</strong></div>
+          <svg class="bot-wire" viewBox="0 0 52 14" aria-hidden="true"><line x1="1" y1="7" x2="51" y2="7"/></svg>
+          <div class="bot-node"><span class="bot-k">Output</span><strong>A short brief</strong></div>
+        </div>
+        <p class="bot-note">It watches public launches and writes a brief. Market research, in the open. Nothing else.</p>
+      </article>
+    </li>
+    <li>
+      <article class="bot-card">
+        <div class="bot-flow">
+          <div class="bot-node"><span class="bot-k">Trigger</span><strong>A change is ready</strong></div>
+          <svg class="bot-wire" viewBox="0 0 52 14" aria-hidden="true"><line x1="1" y1="7" x2="51" y2="7"/></svg>
+          <div class="bot-node is-agent"><span class="bot-k">Bot</span><strong>Site &amp; code</strong></div>
+          <svg class="bot-wire" viewBox="0 0 52 14" aria-hidden="true"><line x1="1" y1="7" x2="51" y2="7"/></svg>
+          <div class="bot-node"><span class="bot-k">Output</span><strong>A pull request</strong></div>
+        </div>
+        <p class="bot-note">When the site or the code is ready for a change, this one opens the pull request. That is the whole job.</p>
+      </article>
+    </li>
+  </ol>
+
+  <section class="retro">
+    <h2>The retro loop</h2>
+    <p>A session is not finished when the output lands. The bot writes what it learned. The next run reads that note, so it is actually better.</p>
+    <div class="retro-loop">
+      <div class="bot-node"><span class="bot-k">End</span><strong>Session</strong></div>
+      <svg class="bot-wire" viewBox="0 0 52 14" aria-hidden="true"><line x1="1" y1="7" x2="51" y2="7"/></svg>
+      <div class="bot-node is-agent"><span class="bot-k">Write</span><strong>What it learned</strong></div>
+      <svg class="bot-wire" viewBox="0 0 52 14" aria-hidden="true"><line x1="1" y1="7" x2="51" y2="7"/></svg>
+      <div class="bot-node"><span class="bot-k">Next</span><strong>A better run</strong></div>
+    </div>
+    <svg class="retro-return" viewBox="0 0 640 40" aria-hidden="true">
+      <path d="M560 6 C 560 30, 80 30, 80 6" />
+    </svg>
+    <p class="retro-back">Then it loops. Skip the note and the next session starts blank.</p>
+    <a class="bot-link" href="posts/fewer-bots-better-flows.html">Fewer bots, better flows →</a>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col footer-brand-col">
+      <a class="nav-logo" href="index.html">Qlik<span>ard</span></a>
+      <p class="footer-blurb">Qlik notes by Rikard Larsson. Written down so I only have to solve things once.</p>
+      <span class="footer-copy">© 2026</span>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Categories</div>
+      <a href="gallery.html?cat=scripts">Scripts <span class="footer-count" id="footer-count-scripts"></span></a>
+      <a href="gallery.html?cat=viz">Visualizations <span class="footer-count" id="footer-count-viz"></span></a>
+      <a href="gallery.html?cat=automate">Qlik Automate <span class="footer-count" id="footer-count-automate"></span></a>
+      <a href="gallery.html?cat=thoughts">Thoughts <span class="footer-count" id="footer-count-thoughts"></span></a>
+    </div>
+    <div class="footer-col footer-recent-col">
+      <div class="footer-heading">Recent</div>
+      <div id="footer-recent"></div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Elsewhere</div>
+      <a href="gallery.html">Gallery</a>
+      <a href="bots.html">Bots</a>
+      <a href="tools.html">Tools</a>
+      <a href="https://www.linkedin.com/in/kr-larsson/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://www.kolibrivision.se/" target="_blank" rel="noopener">Kolibri Vision ↗</a>
+      <a href="about.html">About</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/posts-data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/site.js"></script>
+<script src="js/palette.js"></script>
+<script src="js/eggs.js"></script>
+</body>
+</html>
