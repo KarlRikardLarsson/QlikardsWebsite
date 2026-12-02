@@ -36,5 +36,13 @@ const Qlikard = (() => {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin) return;
+    const data = event.data;
+    if (!data || data.type !== 'qlikard-os-theme') return;
+    document.documentElement.classList.add('is-embed');
+    document.documentElement.dataset.osTheme = data.theme;
+  });
+
   return { email, linkedin, root, url, theme, setTheme, toggleTheme, reducedMotion };
 })();

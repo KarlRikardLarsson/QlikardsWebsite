@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>try{if(localStorage.getItem("qlikard-theme")==="ink")document.documentElement.dataset.theme="ink";if(location.search.indexOf("embed=1")>-1)document.documentElement.classList.add("is-embed")}catch(e){}</script>
+  <script>try{if(localStorage.getItem("qlikard-theme")==="ink")document.documentElement.dataset.theme="ink";var q=new URLSearchParams(location.search);if(q.get("embed")==="1"){document.documentElement.classList.add("is-embed");var os=q.get("os");if(os)document.documentElement.dataset.osTheme=os}}catch(e){}</script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />

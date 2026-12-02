@@ -46,7 +46,16 @@
     document.querySelectorAll('.os-theme').forEach(button => {
       button.classList.toggle('is-on', button.dataset.theme === next);
     });
+    tintFrames(next);
     return next;
+  }
+
+  function tintFrames(theme) {
+    document.querySelectorAll('.os-body iframe').forEach(frame => {
+      try {
+        frame.contentWindow.postMessage({ type: 'qlikard-os-theme', theme }, location.origin);
+      } catch (err) { /* frame not ready */ }
+    });
   }
 
   function cycleTheme() {
@@ -179,10 +188,11 @@
   }
 
   function frame(win, src, title) {
+    const theme = document.documentElement.dataset.osTheme || 'neon';
     const iframe = document.createElement('iframe');
-    iframe.src = src;
+    iframe.src = src + (src.includes('?') ? '&' : '?') + 'os=' + encodeURIComponent(theme);
     iframe.title = title;
-    iframe.loading = 'lazy';
+    iframe.addEventListener('load', () => tintFrames(document.documentElement.dataset.osTheme || 'neon'));
     win.body.append(iframe);
   }
 

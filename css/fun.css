@@ -77,6 +77,11 @@ html[data-theme="ink"] .frame {
 .term-cmd { color: #9BE0B4; }
 .term-warn { color: #E2B15A; }
 .term-line a { color: #9BE0B4; text-decoration: underline; text-underline-offset: 2px; }
+.term-banner { color: #3dffb0; font-weight: 700; letter-spacing: 0.16em; }
+.term-accent { color: #7aa2f7; }
+.term-pink { color: #ff7ad9; }
+.term-label { color: #7aa2f7; }
+.term-value { color: #f4fff9; }
 .term-form { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
 .term-prompt { color: #3CB56A; }
 .term-form input {
@@ -330,7 +335,114 @@ html.is-embed .k-chip,
 html.is-embed .hero,
 html.is-embed .page-head,
 html.is-embed .term-skip { display: none !important; }
-html.is-embed body { background: var(--paper, #FAF7F2); }
+html.is-embed body { background: var(--paper, #FAF7F2); color: var(--text, var(--ink)); }
+
+/* Embedded apps follow the desk theme. Standalone pages never get data-os-theme. */
+html.is-embed[data-os-theme="neon"],
+html.is-embed[data-os-theme="tokyo"],
+html.is-embed[data-os-theme="catppuccin"],
+html.is-embed[data-os-theme="gruvbox"] {
+  color-scheme: dark;
+  --rule: rgba(255, 255, 255, 0.12);
+  --rule-strong: rgba(255, 255, 255, 0.22);
+  --border: rgba(255, 255, 255, 0.12);
+  --nav-bg: transparent;
+}
+html.is-embed[data-os-theme="neon"] {
+  --paper: #10141c; --paper-2: #181e2a; --paper-3: #243044;
+  --ink: #e7fff4; --ink-2: #c9e6da; --ink-3: #8eae9f; --ink-4: #5e7a6e;
+  --text: #e7fff4; --muted: #8eae9f; --subtle: #5e7a6e;
+  --bg: #10141c; --surface: #181e2a;
+  --green: #3dffb0; --green-ink: #9dffd4; --green-tint: rgba(61, 255, 176, 0.14);
+  --c-scripts: #7aa2f7; --c-viz: #bb9af7; --c-automate: #3dffb0; --c-general: #e0af68; --c-thoughts: #ff7ad9;
+}
+html.is-embed[data-os-theme="tokyo"] {
+  --paper: #1a1b26; --paper-2: #24283b; --paper-3: #2f354d;
+  --ink: #c0caf5; --ink-2: #a9b1d6; --ink-3: #7a82a3; --ink-4: #565f89;
+  --text: #c0caf5; --muted: #7a82a3; --subtle: #565f89;
+  --bg: #1a1b26; --surface: #24283b;
+  --green: #7aa2f7; --green-ink: #b7c9ff; --green-tint: rgba(122, 162, 247, 0.16);
+  --c-scripts: #7aa2f7; --c-viz: #bb9af7; --c-automate: #9ece6a; --c-general: #e0af68; --c-thoughts: #f7768e;
+}
+html.is-embed[data-os-theme="catppuccin"] {
+  --paper: #1e1e2e; --paper-2: #313244; --paper-3: #45475a;
+  --ink: #cdd6f4; --ink-2: #bac2de; --ink-3: #a6adc8; --ink-4: #6c7086;
+  --text: #cdd6f4; --muted: #a6adc8; --subtle: #6c7086;
+  --bg: #1e1e2e; --surface: #313244;
+  --green: #cba6f7; --green-ink: #e3d4ff; --green-tint: rgba(203, 166, 247, 0.16);
+  --c-scripts: #89b4fa; --c-viz: #cba6f7; --c-automate: #a6e3a1; --c-general: #f9e2af; --c-thoughts: #f5c2e7;
+}
+html.is-embed[data-os-theme="gruvbox"] {
+  --paper: #282828; --paper-2: #3c3836; --paper-3: #504945;
+  --ink: #ebdbb2; --ink-2: #d5c4a1; --ink-3: #a89984; --ink-4: #7c6f64;
+  --text: #ebdbb2; --muted: #a89984; --subtle: #7c6f64;
+  --bg: #282828; --surface: #3c3836;
+  --green: #fe8019; --green-ink: #ffd0a8; --green-tint: rgba(254, 128, 25, 0.16);
+  --c-scripts: #83a598; --c-viz: #d3869b; --c-automate: #b8bb26; --c-general: #fabd2f; --c-thoughts: #fe8019;
+}
+html.is-embed[data-os-theme="neon"] .sheet,
+html.is-embed[data-os-theme="neon"] .sheet-body,
+html.is-embed[data-os-theme="tokyo"] .sheet,
+html.is-embed[data-os-theme="tokyo"] .sheet-body,
+html.is-embed[data-os-theme="catppuccin"] .sheet,
+html.is-embed[data-os-theme="catppuccin"] .sheet-body,
+html.is-embed[data-os-theme="gruvbox"] .sheet,
+html.is-embed[data-os-theme="gruvbox"] .sheet-body { background: var(--paper-2); }
+html.is-embed[data-os-theme="neon"] .frame,
+html.is-embed[data-os-theme="tokyo"] .frame,
+html.is-embed[data-os-theme="catppuccin"] .frame,
+html.is-embed[data-os-theme="gruvbox"] .frame {
+  background: linear-gradient(180deg, var(--paper-3), var(--paper));
+  box-shadow: none;
+}
+html.is-embed[data-os-theme="neon"] .motif-wash,
+html.is-embed[data-os-theme="tokyo"] .motif-wash,
+html.is-embed[data-os-theme="catppuccin"] .motif-wash,
+html.is-embed[data-os-theme="gruvbox"] .motif-wash { opacity: 0.28; }
+html.is-embed[data-os-theme="neon"] .sel-pill.is-selected,
+html.is-embed[data-os-theme="tokyo"] .sel-pill.is-selected,
+html.is-embed[data-os-theme="catppuccin"] .sel-pill.is-selected,
+html.is-embed[data-os-theme="gruvbox"] .sel-pill.is-selected,
+html.is-embed[data-os-theme="neon"] .view-toggle button[aria-pressed="true"],
+html.is-embed[data-os-theme="tokyo"] .view-toggle button[aria-pressed="true"],
+html.is-embed[data-os-theme="catppuccin"] .view-toggle button[aria-pressed="true"],
+html.is-embed[data-os-theme="gruvbox"] .view-toggle button[aria-pressed="true"],
+html.is-embed[data-os-theme="neon"] .btn-solid,
+html.is-embed[data-os-theme="tokyo"] .btn-solid,
+html.is-embed[data-os-theme="catppuccin"] .btn-solid,
+html.is-embed[data-os-theme="gruvbox"] .btn-solid {
+  background: var(--green);
+  border-color: var(--green);
+  color: #10141c;
+}
+html.is-embed[data-os-theme="neon"] .sel-pill.is-selected .pill-count,
+html.is-embed[data-os-theme="tokyo"] .sel-pill.is-selected .pill-count,
+html.is-embed[data-os-theme="catppuccin"] .sel-pill.is-selected .pill-count,
+html.is-embed[data-os-theme="gruvbox"] .sel-pill.is-selected .pill-count { color: rgba(16, 20, 28, 0.7); }
+html.is-embed[data-os-theme="neon"] .sel-pill.is-excluded,
+html.is-embed[data-os-theme="tokyo"] .sel-pill.is-excluded,
+html.is-embed[data-os-theme="catppuccin"] .sel-pill.is-excluded,
+html.is-embed[data-os-theme="gruvbox"] .sel-pill.is-excluded {
+  background: var(--paper);
+  color: var(--ink-4);
+  border-color: var(--rule);
+}
+html.is-embed[data-os-theme="neon"] .post-content a,
+html.is-embed[data-os-theme="tokyo"] .post-content a,
+html.is-embed[data-os-theme="catppuccin"] .post-content a,
+html.is-embed[data-os-theme="gruvbox"] .post-content a,
+html.is-embed[data-os-theme="neon"] .about-company-link,
+html.is-embed[data-os-theme="tokyo"] .about-company-link,
+html.is-embed[data-os-theme="catppuccin"] .about-company-link,
+html.is-embed[data-os-theme="gruvbox"] .about-company-link { color: var(--green-ink); }
+html.is-embed[data-os-theme="neon"] .skill-pill,
+html.is-embed[data-os-theme="tokyo"] .skill-pill,
+html.is-embed[data-os-theme="catppuccin"] .skill-pill,
+html.is-embed[data-os-theme="gruvbox"] .skill-pill {
+  background: var(--paper-2);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
 html.is-embed .container,
 html.is-embed .post-layout { padding-top: 0.75rem; }
 html.is-embed .gen-grid { padding-top: 8px; }

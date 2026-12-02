@@ -9,6 +9,7 @@ function mountTerminal(root, host) {
   const input = root.querySelector('input');
   if (!screen || !log || !form || !input) return;
   root.dataset.mounted = '1';
+  const started = Date.now();
 
   const INTRO = [
     'welcome. this window is optional.',
@@ -205,8 +206,50 @@ function mountTerminal(root, host) {
     });
   }
 
+  function swatch(text, kind) {
+    const span = document.createElement('span');
+    span.className = 'term-' + kind;
+    span.textContent = text;
+    return span;
+  }
+
+  function uptimeLabel() {
+    const mins = Math.floor((Date.now() - started) / 60000);
+    if (mins < 1) return 'under a minute';
+    return mins === 1 ? '1 min' : mins + ' min';
+  }
+
+  function deskIntro() {
+    rich([
+      swatch('Q ', 'banner'),
+      swatch('L ', 'accent'),
+      swatch('I ', 'pink'),
+      swatch('K ', 'banner'),
+      swatch('A ', 'accent'),
+      swatch('R ', 'pink'),
+      swatch('D', 'banner'),
+    ]);
+    line('rikard@stockholm', 'accent');
+    line('-----------------', 'dim');
+    [
+      ['role', 'Qlik/BI consultant'],
+      ['stack', 'Qlik · Fabric · Power BI'],
+      ['location', 'Stockholm'],
+      ['uptime', uptimeLabel()],
+      ['agents', '4'],
+    ].forEach(([key, value]) => {
+      rich([swatch(key.padEnd(10, ' '), 'label'), swatch(value, 'value')]);
+    });
+    line('type help.', 'dim');
+  }
+
   async function intro() {
     typing = true;
+    if (host) {
+      deskIntro();
+      typing = false;
+      return;
+    }
     if (Qlikard.reducedMotion()) {
       INTRO.forEach(text => line(text, 'dim'));
     } else {

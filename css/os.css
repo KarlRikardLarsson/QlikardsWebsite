@@ -12,6 +12,26 @@ body.os {
   --os-accent: #3dffb0;
   --os-soft: rgba(61, 255, 176, 0.22);
   --os-glow: rgba(61, 255, 176, 0.45);
+  --paper: #10141c;
+  --paper-2: #181e2a;
+  --paper-3: #243044;
+  --ink: #e7fff4;
+  --ink-2: #c9e6da;
+  --ink-3: #8eae9f;
+  --ink-4: #5e7a6e;
+  --text: #e7fff4;
+  --muted: #8eae9f;
+  --bg: #10141c;
+  --surface: #181e2a;
+  --border: rgba(61, 255, 176, 0.2);
+  --green: #3dffb0;
+  --green-ink: #9dffd4;
+  --green-tint: rgba(61, 255, 176, 0.14);
+  --c-scripts: #7aa2f7;
+  --c-viz: #bb9af7;
+  --c-automate: #3dffb0;
+  --c-general: #e0af68;
+  --c-thoughts: #ff7ad9;
   margin: 0;
   height: 100vh;
   height: 100dvh;
@@ -31,6 +51,22 @@ html[data-os-theme="tokyo"] body.os {
   --os-line: rgba(192, 202, 245, 0.14);
   --os-accent: #7aa2f7;
   --os-soft: rgba(122, 162, 247, 0.16);
+  --paper: #1a1b26;
+  --paper-2: #24283b;
+  --ink: #c0caf5;
+  --ink-2: #a9b1d6;
+  --ink-3: #7a82a3;
+  --text: #c0caf5;
+  --muted: #7a82a3;
+  --bg: #1a1b26;
+  --surface: #24283b;
+  --green: #7aa2f7;
+  --green-ink: #b7c9ff;
+  --green-tint: rgba(122, 162, 247, 0.16);
+  --c-scripts: #7aa2f7;
+  --c-viz: #bb9af7;
+  --c-automate: #9ece6a;
+  --c-thoughts: #f7768e;
 }
 html[data-os-theme="catppuccin"] body.os {
   --os-bg: #1e1e2e;
@@ -41,6 +77,22 @@ html[data-os-theme="catppuccin"] body.os {
   --os-line: rgba(205, 214, 244, 0.14);
   --os-accent: #cba6f7;
   --os-soft: rgba(203, 166, 247, 0.16);
+  --paper: #1e1e2e;
+  --paper-2: #313244;
+  --ink: #cdd6f4;
+  --ink-2: #bac2de;
+  --ink-3: #a6adc8;
+  --text: #cdd6f4;
+  --muted: #a6adc8;
+  --bg: #1e1e2e;
+  --surface: #313244;
+  --green: #cba6f7;
+  --green-ink: #e3d4ff;
+  --green-tint: rgba(203, 166, 247, 0.16);
+  --c-scripts: #89b4fa;
+  --c-viz: #cba6f7;
+  --c-automate: #a6e3a1;
+  --c-thoughts: #f5c2e7;
 }
 html[data-os-theme="gruvbox"] body.os {
   --os-bg: #282828;
@@ -52,6 +104,22 @@ html[data-os-theme="gruvbox"] body.os {
   --os-accent: #fe8019;
   --os-soft: rgba(254, 128, 25, 0.2);
   --os-glow: rgba(254, 128, 25, 0.45);
+  --paper: #282828;
+  --paper-2: #3c3836;
+  --ink: #ebdbb2;
+  --ink-2: #d5c4a1;
+  --ink-3: #a89984;
+  --text: #ebdbb2;
+  --muted: #a89984;
+  --bg: #282828;
+  --surface: #3c3836;
+  --green: #fe8019;
+  --green-ink: #ffd0a8;
+  --green-tint: rgba(254, 128, 25, 0.16);
+  --c-scripts: #83a598;
+  --c-viz: #d3869b;
+  --c-automate: #b8bb26;
+  --c-thoughts: #fabd2f;
 }
 html[data-os-theme="paper"] body.os {
   --os-bg: #cfc6b8;
@@ -63,6 +131,22 @@ html[data-os-theme="paper"] body.os {
   --os-accent: #1f8b4c;
   --os-soft: rgba(31, 139, 76, 0.16);
   --os-glow: rgba(31, 139, 76, 0.4);
+  --paper: #faf7f2;
+  --paper-2: #f3efe7;
+  --ink: #1f1d1b;
+  --ink-2: #4a4641;
+  --ink-3: #807a71;
+  --text: #1f1d1b;
+  --muted: #807a71;
+  --bg: #faf7f2;
+  --surface: #f3efe7;
+  --green: #1f8b4c;
+  --green-ink: #0f5e32;
+  --green-tint: #e3f0e5;
+  --c-scripts: #2f4fb3;
+  --c-viz: #7a3db5;
+  --c-automate: #1f8b4c;
+  --c-thoughts: #a24b32;
 }
 html[data-os-theme="tokyo"] body.os { --os-glow: rgba(122, 162, 247, 0.5); }
 html[data-os-theme="catppuccin"] body.os { --os-glow: rgba(203, 166, 247, 0.5); }
@@ -192,7 +276,7 @@ body.os::before {
 }
 .os-close:hover, .os-close:focus-visible { color: #fff; }
 .os-body { flex: 1; min-height: 0; overflow: auto; position: relative; display: flex; flex-direction: column; }
-.os-body iframe { width: 100%; height: 100%; border: 0; background: #faf7f2; flex: 1; }
+.os-body iframe { width: 100%; height: 100%; border: 0; background: var(--os-bg); flex: 1; }
 .os-term { margin: 0; max-width: none; height: 100%; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; }
 .os-term .term-screen { max-height: none; flex: 1; }
 
@@ -201,8 +285,15 @@ body.os::before {
   justify-content: center;
   align-items: flex-end;
   gap: 2px;
-  padding: 0 12px 16px;
+  margin: 0 10px 10px;
+  padding: 8px 12px 12px;
   overflow: visible;
+  background: color-mix(in srgb, var(--os-bar) 82%, transparent);
+  border: 1px solid var(--os-line);
+  border-radius: 22px;
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
 .os-dock-btn, .os-app-btn {
   border: 0;
