@@ -324,6 +324,17 @@ body.game-open { overflow: hidden; }
   .palette-panel { margin-top: 8vh; }
 }
 
+html.is-embed nav,
+html.is-embed footer,
+html.is-embed .k-chip,
+html.is-embed .hero,
+html.is-embed .page-head,
+html.is-embed .term-skip { display: none !important; }
+html.is-embed body { background: var(--paper, #FAF7F2); }
+html.is-embed .container,
+html.is-embed .post-layout { padding-top: 0.75rem; }
+html.is-embed .gen-grid { padding-top: 8px; }
+
 @media (prefers-reduced-motion: reduce) {
   .bot-wire line, .retro-return path { animation: none; }
   .palette-panel, .game-card, .term { animation: none; }

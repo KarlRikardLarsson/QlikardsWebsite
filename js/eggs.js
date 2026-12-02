@@ -1,6 +1,8 @@
 /* Konami code starts a tiny snake. Devtools gets a note. */
 
 (function () {
+  if (document.documentElement.classList.contains('is-embed')) return;
+
   console.log(
     '%cqlikard%c\nHiring? → ' + Qlikard.email + '\nKonami code (↑ ↑ ↓ ↓ ← → ← → B A) starts a small game.',
     'color:#1F8B4C;font-weight:700;font-size:15px',
@@ -26,7 +28,8 @@
     if (buffer.length > KONAMI.length) buffer.shift();
     if (KONAMI.every((step, i) => buffer[i] === step)) {
       buffer = [];
-      openGame();
+      if (window.QlikardOS) window.QlikardOS.open('snake');
+      else openGame();
     }
   });
 
@@ -43,10 +46,10 @@
     overlay.innerHTML = `
       <div class="game-card" role="dialog" aria-modal="true" aria-label="Data snake">
         <div class="game-bar">
-          <p>Data snake <span id="game-score">0</span></p>
+          <p>Data snake <span class="game-score">0</span></p>
           <button type="button" class="game-close">Close</button>
         </div>
-        <canvas id="game-board" width="${COLS * 16}" height="${ROWS * 16}"></canvas>
+        <canvas class="game-board" width="${COLS * 16}" height="${ROWS * 16}"></canvas>
         <p class="game-help">Arrows or the buttons. Eat the green points. Don't bite yourself.</p>
         <div class="game-pad">
           <button type="button" data-dir="up" aria-label="Up">↑</button>
@@ -64,11 +67,38 @@
     overlay.querySelectorAll('.game-pad button').forEach(button => {
       button.addEventListener('click', () => turn(button.dataset.dir));
     });
-    const canvas = overlay.querySelector('#game-board');
+    const canvas = overlay.querySelector('.game-board');
     bindSwipe(canvas);
     reset(canvas);
+    state.scoreEl = overlay.querySelector('.game-score');
     document.addEventListener('keydown', onKey);
   }
+
+  window.mountSnake = function (parent) {
+    closeGame();
+    parent.innerHTML = `
+      <div class="snake-app">
+        <p class="snake-app-bar">Data snake <span class="game-score">0</span></p>
+        <canvas class="game-board" width="${COLS * 16}" height="${ROWS * 16}"></canvas>
+        <p class="game-help">Arrows, swipe, or the buttons. Eat the green points.</p>
+        <div class="game-pad">
+          <button type="button" data-dir="up" aria-label="Up">↑</button>
+          <button type="button" data-dir="left" aria-label="Left">←</button>
+          <button type="button" data-dir="down" aria-label="Down">↓</button>
+          <button type="button" data-dir="right" aria-label="Right">→</button>
+        </div>
+      </div>`;
+    parent.querySelectorAll('.game-pad button').forEach(button => {
+      button.addEventListener('click', () => turn(button.dataset.dir));
+    });
+    const canvas = parent.querySelector('.game-board');
+    bindSwipe(canvas);
+    reset(canvas);
+    state.inline = true;
+    state.scoreEl = parent.querySelector('.game-score');
+    document.addEventListener('keydown', onKey);
+    return () => closeGame();
+  };
 
   function closeGame() {
     window.clearInterval(timer);
@@ -80,6 +110,8 @@
   }
 
   function reset(canvas) {
+    const scoreEl = state && state.scoreEl;
+    const inline = state && state.inline;
     state = {
       canvas,
       ctx: canvas.getContext('2d'),
@@ -89,6 +121,8 @@
       food: { x: 11, y: 7 },
       score: 0,
       over: false,
+      scoreEl,
+      inline,
     };
     placeFood();
     paint();
@@ -152,8 +186,7 @@
       ctx.fillStyle = index === 0 ? '#FAF7F2' : '#D9D0C5';
       ctx.fillRect(part.x * cell + 1, part.y * cell + 1, cell - 2, cell - 2);
     });
-    const score = document.getElementById('game-score');
-    if (score) score.textContent = state.over ? state.score + ' · reload?' : String(state.score);
+    if (state.scoreEl) state.scoreEl.textContent = state.over ? state.score + ' · reload?' : String(state.score);
     if (state.over) {
       ctx.fillStyle = 'rgba(250,247,242,0.88)';
       ctx.font = '14px IBM Plex Sans, sans-serif';
@@ -162,12 +195,13 @@
   }
 
   function onKey(event) {
-    if (!overlay) return;
+    if (!state) return;
+    if (!overlay && !state.inline) return;
     const dirs = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
     if (dirs[event.key]) {
       event.preventDefault();
       turn(dirs[event.key]);
-    } else if (event.key === 'Escape') {
+    } else if (event.key === 'Escape' && overlay) {
       closeGame();
     } else if (state && state.over && (event.key === 'Enter' || event.key === ' ')) {
       reset(state.canvas);

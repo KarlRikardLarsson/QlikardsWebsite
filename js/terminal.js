@@ -1,11 +1,14 @@
-/* Home-page terminal. Real input, a short command list, nothing required. */
+/* Home-page terminal. Real input, a short command list, nothing required.
+   mountTerminal(root, host) also drops one into a desktop window. */
 
-(function () {
-  const screen = document.getElementById('term-screen');
-  const log = document.getElementById('term-log');
-  const form = document.getElementById('term-form');
-  const input = document.getElementById('term-input');
+function mountTerminal(root, host) {
+  if (!root || root.dataset.mounted) return;
+  const screen = root.querySelector('.term-screen');
+  const log = root.querySelector('.term-log');
+  const form = root.querySelector('.term-form');
+  const input = root.querySelector('input');
   if (!screen || !log || !form || !input) return;
+  root.dataset.mounted = '1';
 
   const INTRO = [
     'welcome. this window is optional.',
@@ -31,8 +34,8 @@
     { name: 'ls', run: listRoot },
     { name: 'ls posts', run: listPosts },
     { name: 'cat resume', run: resume },
-    { name: 'open gallery', run: () => go('gallery.html', 'opening the gallery.') },
-    { name: 'open bots', run: () => go('bots.html', 'opening the bot team.') },
+    { name: 'open gallery', run: () => launch('gallery', 'gallery.html', 'opening the gallery.') },
+    { name: 'open bots', run: () => launch('bots', 'bots.html', 'opening the bot team.') },
     { name: 'contact', run: contact },
     { name: 'theme', run: theme },
     { name: 'sudo hire-rikard', run: hire },
@@ -59,10 +62,16 @@
     screen.scrollTop = screen.scrollHeight;
   }
 
-  function anchor(label, href) {
+  function anchor(label, href, appId) {
     const a = document.createElement('a');
     a.href = Qlikard.url(href);
     a.textContent = label;
+    if (host && host.open && appId) {
+      a.addEventListener('click', event => {
+        event.preventDefault();
+        host.open(appId);
+      });
+    }
     return a;
   }
 
@@ -97,7 +106,7 @@
     posts.slice(0, 6).forEach(post => line(post.title));
     const rest = posts.length - 6;
     if (rest > 0) rich(['… and ' + rest + ' more. ', anchor('open the gallery', 'gallery.html')], 'dim');
-    else rich([anchor('open the gallery', 'gallery.html')], 'dim');
+    else rich([anchor('open the gallery', 'gallery.html', 'gallery')], 'dim');
   }
 
   function resume() {
@@ -105,7 +114,7 @@
     line('Qlik/BI consultant at Kolibri Vision, Stockholm.');
     line('Qlik, Microsoft Fabric, Power BI.');
     line('Business Central, Fortnox, Visma. Adding Snowflake.');
-    rich([anchor('read the resume', 'about.html')]);
+    rich([anchor('read the resume', 'about.html', 'resume')]);
   }
 
   function contact() {
@@ -119,6 +128,10 @@
   }
 
   function theme() {
+    if (host && host.cycleTheme) {
+      line('theme: ' + host.cycleTheme());
+      return;
+    }
     const next = Qlikard.toggleTheme();
     line(next === 'ink' ? 'theme: ink. type theme again for paper.' : 'theme: paper.');
   }
@@ -130,9 +143,10 @@
     rich(['write me: ', anchor(Qlikard.email, 'mailto:' + Qlikard.email)]);
   }
 
-  function go(path, message) {
+  function launch(appId, path, message) {
     line(message, 'dim');
-    window.location.href = Qlikard.url(path);
+    if (host && host.open) host.open(appId);
+    else window.location.href = Qlikard.url(path);
   }
 
   function clear() {
@@ -233,4 +247,10 @@
   });
 
   intro();
-})();
+}
+
+window.mountTerminal = mountTerminal;
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('term');
+  if (el) mountTerminal(el);
+});

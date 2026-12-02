@@ -1,6 +1,8 @@
 /* Cmd/Ctrl+K palette. Pages, posts, and a few actions. */
 
 (function () {
+  if (document.documentElement.classList.contains('is-embed')) return;
+
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
   const hintKeys = mac ? '⌘K' : 'Ctrl K';
 
@@ -21,7 +23,7 @@
   chip.className = 'k-chip';
   chip.innerHTML = `<kbd>${hintKeys}</kbd>`;
   chip.setAttribute('aria-label', 'Open command palette');
-  document.body.append(chip);
+  if (!document.body.classList.contains('os')) document.body.append(chip);
 
   const input = root.querySelector('.palette-input');
   const list = root.querySelector('.palette-list');
@@ -60,12 +62,24 @@
   }
 
   function pages() {
+    if (window.QlikardOS) {
+      return QlikardOS.launchables().map(app => ({
+        kind: 'App',
+        label: app.title,
+        keys: app.keys || '',
+        run: () => QlikardOS.open(app.id),
+      })).concat([
+        { kind: 'Action', label: 'Classic view', keys: 'classic blog pages', href: 'classic.html' },
+        { kind: 'Action', label: 'Copy email', keys: 'contact mail hire', stay: true, run: copyEmail },
+      ]);
+    }
     return [
       { kind: 'Action', label: 'Copy email', keys: 'contact mail hire rikard', stay: true, run: copyEmail },
       { kind: 'Action', label: 'Open LinkedIn', keys: 'linkedin', run: () => window.open(Qlikard.linkedin, '_blank', 'noopener') },
       { kind: 'Action', label: 'Toggle theme', keys: 'theme ink paper dark', run: () => Qlikard.toggleTheme() },
       { kind: 'Action', label: galleryLabel(), keys: 'view grid list gallery toggle', run: toggleGallery },
-      { kind: 'Page', label: 'Home', keys: 'index', href: 'index.html' },
+      { kind: 'Page', label: 'Desktop', keys: 'home os', href: 'index.html' },
+      { kind: 'Page', label: 'Classic home', keys: 'blog index', href: 'classic.html' },
       { kind: 'Page', label: 'Gallery', keys: 'work sheets', href: 'gallery.html' },
       { kind: 'Page', label: 'Bot team', keys: 'bots agents flows', href: 'bots.html' },
       { kind: 'Page', label: 'Tools', keys: 'icon generator', href: 'tools.html' },
@@ -75,12 +89,13 @@
 
   function posts() {
     if (typeof publishedPosts !== 'function') return [];
-    return publishedPosts().map(post => ({
-      kind: 'Post',
-      label: post.title,
-      keys: ((typeof CATEGORIES !== 'undefined' && CATEGORIES[post.category]) ? CATEGORIES[post.category].label : '') + ' ' + (post.excerpt || ''),
-      href: post.file,
-    }));
+    return publishedPosts().map(post => {
+      const keys = ((typeof CATEGORIES !== 'undefined' && CATEGORIES[post.category]) ? CATEGORIES[post.category].label : '') + ' ' + (post.excerpt || '');
+      if (window.QlikardOS) {
+        return { kind: 'Post', label: post.title, keys, run: () => QlikardOS.openPost(post) };
+      }
+      return { kind: 'Post', label: post.title, keys, href: post.file };
+    });
   }
 
   function score(query, item) {
