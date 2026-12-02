@@ -5,23 +5,25 @@
   if (!shell) return;
 
   const THEMES = [
-    { id: 'paper', name: 'Warm paper' },
+    { id: 'neon', name: 'Neon' },
     { id: 'tokyo', name: 'Tokyo Night' },
     { id: 'catppuccin', name: 'Catppuccin' },
     { id: 'gruvbox', name: 'Gruvbox' },
+    { id: 'paper', name: 'Warm paper' },
   ];
 
+  const svg = (body) => `<svg viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
   const APPS = [
-    { id: 'terminal', title: 'Terminal', keys: 'shell command help whoami', glyph: '❯' },
-    { id: 'gallery', title: 'Gallery', keys: 'sheets work frames', glyph: '▦' },
-    { id: 'resume', title: 'Resume', keys: 'about rikard cv', glyph: 'R' },
-    { id: 'bots', title: 'Bot team', keys: 'agents flows mail', glyph: '4' },
-    { id: 'posts', title: 'Posts', keys: 'notes read blog', glyph: '¶' },
-    { id: 'thoughts', title: 'Thoughts', keys: 'opinions ideas', glyph: '“' },
-    { id: 'snake', title: 'Snake', keys: 'game konami points', glyph: '◉' },
-    { id: 'icons', title: 'Icons', keys: 'tool generator png', glyph: '▣' },
-    { id: 'mail', title: 'Mail', keys: 'contact email hire', glyph: '@' },
-    { id: 'settings', title: 'Settings', keys: 'theme tokyo catppuccin gruvbox paper boot', glyph: '⚙' },
+    { id: 'terminal', title: 'Terminal', keys: 'shell command help whoami', icon: svg('<polyline points="4 7 9 12 4 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="17" x2="20" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>') },
+    { id: 'gallery', title: 'Gallery', keys: 'sheets work frames', icon: svg('<rect x="3" y="3" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="8" height="5" rx="1.5" fill="currentColor" opacity="0.7"/><rect x="13" y="10" width="8" height="11" rx="1.5" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.7"/>') },
+    { id: 'resume', title: 'Resume', keys: 'about rikard cv', icon: svg('<circle cx="12" cy="8" r="3.2" fill="currentColor"/><path d="M5 19.2c1.2-3 3.4-4.5 7-4.5s5.8 1.5 7 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>') },
+    { id: 'bots', title: 'Bot team', keys: 'agents flows mail', icon: svg('<circle cx="6" cy="8" r="2.2" fill="currentColor"/><circle cx="18" cy="6" r="2.2" fill="currentColor"/><circle cx="14" cy="17" r="2.2" fill="currentColor"/><path d="M8 8.5 L15.5 6.5 M7.5 9.5 L12.5 15.5 M16.2 8 L15 14.8" fill="none" stroke="currentColor" stroke-width="1.4"/>') },
+    { id: 'posts', title: 'Posts', keys: 'notes read blog', icon: svg('<path d="M7 3.5h7l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-10.5A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 3.8V9h5" fill="none" stroke="currentColor" stroke-width="1.6"/>') },
+    { id: 'thoughts', title: 'Thoughts', keys: 'opinions ideas', icon: svg('<path d="M5 6.5h10.5a3.5 3.5 0 0 1 0 7H9l-3.2 3v-3H5a3 3 0 0 1 0-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>') },
+    { id: 'snake', title: 'Snake', keys: 'game konami points', icon: svg('<circle cx="8" cy="12" r="3.2" fill="currentColor"/><circle cx="15.5" cy="9" r="2.1" fill="currentColor" opacity="0.75"/><circle cx="18.5" cy="6" r="1.3" fill="currentColor"/>') },
+    { id: 'icons', title: 'Icons', keys: 'tool generator png', icon: svg('<rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M3.8 16.5 L9 12.5 L12.5 15 L16 11.5 L20.2 15.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>') },
+    { id: 'mail', title: 'Mail', keys: 'contact email hire', icon: svg('<rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>') },
+    { id: 'settings', title: 'Settings', keys: 'theme neon tokyo catppuccin gruvbox paper boot', icon: svg('<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5v2.2M12 18.3V20.5M3.5 12h2.2M18.3 12H20.5M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>') },
   ];
 
   const phoneQuery = window.matchMedia('(max-width: 800px)');
@@ -38,7 +40,7 @@
   function isPhone() { return phoneQuery.matches; }
 
   function setTheme(id) {
-    const next = THEMES.some(theme => theme.id === id) ? id : 'paper';
+    const next = THEMES.some(theme => theme.id === id) ? id : 'neon';
     document.documentElement.dataset.osTheme = next;
     try { localStorage.setItem('qlikard-os-theme', next); } catch (err) { /* private mode */ }
     document.querySelectorAll('.os-theme').forEach(button => {
@@ -48,7 +50,7 @@
   }
 
   function cycleTheme() {
-    const now = document.documentElement.dataset.osTheme || 'paper';
+    const now = document.documentElement.dataset.osTheme || 'neon';
     const index = THEMES.findIndex(theme => theme.id === now);
     const next = THEMES[(index + 1) % THEMES.length];
     setTheme(next.id);
@@ -75,9 +77,12 @@
   }
 
   const READER = { id: 'reader', title: 'Note', keys: 'post read' };
+  const WELCOME = { id: 'welcome', title: 'Welcome', keys: 'hello start' };
 
   function open(appId) {
-    const app = APPS.find(item => item.id === appId) || (appId === 'reader' ? READER : null);
+    const app = APPS.find(item => item.id === appId)
+      || (appId === 'reader' ? READER : null)
+      || (appId === 'welcome' ? WELCOME : null);
     if (!app) return null;
     const existing = findOpen(appId);
     if (existing) {
@@ -102,7 +107,7 @@
 
   function createWindow(app) {
     const el = document.createElement('section');
-    el.className = 'os-window';
+    el.className = 'os-window is-opening';
     el.dataset.app = app.id;
     el.innerHTML = `
       <header class="os-title">
@@ -152,6 +157,25 @@
     }
     if (app.id === 'mail') return mail(win);
     if (app.id === 'settings') return settings(win);
+    if (app.id === 'welcome') return welcome(win);
+  }
+
+  function welcome(win) {
+    win.body.innerHTML = `
+      <div class="os-welcome">
+        <p>workspace 1</p>
+        <h3>Hey. I'm Rikard.</h3>
+        <p>This desk is the site. The notes are still normal pages, one click away.</p>
+        <p>Ctrl+K launches anything. The terminal takes <code>help</code>.</p>
+        <div class="os-welcome-actions">
+          <button type="button" data-open="terminal">Terminal</button>
+          <button type="button" data-open="gallery">Gallery</button>
+          <button type="button" data-open="resume">Resume</button>
+        </div>
+      </div>`;
+    win.body.querySelectorAll('[data-open]').forEach(button => {
+      button.addEventListener('click', () => open(button.dataset.open));
+    });
   }
 
   function frame(win, src, title) {
@@ -283,18 +307,24 @@
       wrap.querySelector('.os-boot-again').textContent = 'Next visit will boot again.';
     });
     win.body.append(wrap);
-    setTheme(document.documentElement.dataset.osTheme || 'paper');
+    setTheme(document.documentElement.dataset.osTheme || 'neon');
   }
 
   function close(win) {
-    spaces.forEach(space => {
-      const index = space.indexOf(win);
-      if (index >= 0) space.splice(index, 1);
-    });
-    if (win.destroy) win.destroy();
-    win.el.remove();
-    if (focused === win) focused = spaces[current][spaces[current].length - 1] || null;
-    render();
+    if (!win || win.closing) return;
+    win.closing = true;
+    win.el.classList.add('is-closing');
+    const wait = Qlikard.reducedMotion() ? 0 : 220;
+    window.setTimeout(() => {
+      spaces.forEach(space => {
+        const index = space.indexOf(win);
+        if (index >= 0) space.splice(index, 1);
+      });
+      if (win.destroy) win.destroy();
+      win.el.remove();
+      if (focused === win) focused = spaces[current][spaces[current].length - 1] || null;
+      render();
+    }, wait);
   }
 
   function focus(win) {
@@ -337,7 +367,7 @@
     });
     if (!isPhone()) {
       const rect = desktop.getBoundingClientRect();
-      layout(list, { x: 8, y: 8, w: Math.max(0, rect.width - 16), h: Math.max(0, rect.height - 16) });
+      layout(list, { x: 14, y: 14, w: Math.max(0, rect.width - 28), h: Math.max(0, rect.height - 28) });
     }
     document.querySelectorAll('.os-dock button, .os-phone button[data-app]').forEach(button => {
       const openHere = spaces[current].some(win => win.appId === button.dataset.app);
@@ -345,6 +375,12 @@
     });
     if (focused && list.includes(focused)) focus(focused);
     else shell.classList.toggle('os-show-app', isPhone() && !!focused && list.includes(focused));
+    const opening = list.filter(item => item.el.classList.contains('is-opening'));
+    if (opening.length) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        opening.forEach(item => item.el.classList.remove('is-opening'));
+      }));
+    }
   }
 
   function layout(list, rect) {
@@ -353,7 +389,7 @@
       place(list[0], rect);
       return;
     }
-    const gap = 8;
+      const gap = 14;
     if (rect.w >= rect.h) {
       const master = Math.round(rect.w * 0.56) - gap / 2;
       place(list[0], { x: rect.x, y: rect.y, w: master, h: rect.h });
@@ -412,7 +448,7 @@
       button.type = 'button';
       button.dataset.app = app.id;
       button.className = className;
-      button.innerHTML = `<span class="os-glyph">${app.glyph}</span><span>${escapeHtml(app.title)}</span>`;
+      button.innerHTML = `<span class="os-glyph">${app.icon}</span><span>${escapeHtml(app.title)}</span>`;
       button.addEventListener('click', () => open(app.id));
       container.append(button);
     });
@@ -441,18 +477,19 @@
       return Promise.resolve();
     }
     const lines = [
-      'qlikard',
-      'tiling the desk',
-      'agents online: 4',
-      'coffee poured',
-      'alt+1–5 workspaces · ctrl+k launches',
+      'desk online',
+      'agents 4 · one flow each',
+      'wallpaper awake',
+      'workspaces 1–5',
+      'ctrl+k launches · type help',
     ];
     const log = document.getElementById('boot-log');
     let stopped = false;
     const finish = () => {
       if (stopped) return;
       stopped = true;
-      panel.hidden = true;
+      panel.classList.add('is-out');
+      window.setTimeout(() => { panel.hidden = true; }, Qlikard.reducedMotion() ? 0 : 480);
       try { localStorage.setItem('qlikard-booted', '1'); } catch (err) { /* private mode */ }
     };
     document.getElementById('boot-skip').addEventListener('click', finish);
@@ -472,9 +509,9 @@
         if (stopped) { resolve(); return; }
         if (i < lines.length) {
           log.textContent += (i ? '\n' : '') + lines[i++];
-          window.setTimeout(step, 260);
+          window.setTimeout(step, 70);
         } else {
-          window.setTimeout(() => { finish(); resolve(); }, 420);
+          window.setTimeout(() => { finish(); resolve(); }, 1100);
         }
       };
       step();
@@ -518,9 +555,23 @@
 
   window.QlikardOS = { open, openPost, launchables, setTheme, cycleTheme, boot };
 
-  setTheme(document.documentElement.dataset.osTheme || 'paper');
+  setTheme(document.documentElement.dataset.osTheme || 'neon');
   boot().then(() => {
-    if (!isPhone()) open('terminal');
+    if (!isPhone()) open('welcome');
+    showHint();
     render();
   });
+
+  function showHint() {
+    const toast = document.getElementById('os-toast');
+    if (!toast) return;
+    try {
+      if (localStorage.getItem('qlikard-hint') === '1') return;
+      localStorage.setItem('qlikard-hint', '1');
+    } catch (err) { /* private mode */ }
+    toast.hidden = false;
+    const hide = () => { toast.hidden = true; };
+    toast.addEventListener('click', hide);
+    window.setTimeout(hide, 6800);
+  }
 })();
