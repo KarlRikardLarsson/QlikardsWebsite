@@ -18,11 +18,13 @@
 <section id="world">
 <canvas id="scene" aria-label="Side-scrolling career game. Walk with arrows or A and D. Jump with Space. Open the passport for a guided playthrough."></canvas>
 <div id="caption"><div id="stamp"></div><h1><canvas id="type" aria-hidden="true"></canvas></h1><button id="bio" data-open="story"></button></div>
-<div id="tag">YOU</div><button id="pointer"></button>
-<div id="craneHelp" hidden><strong>Build the bridge</strong>Choose a beam. Tap the river to aim, then drop it onto the green outline.</div><div id="toast" role="status"></div>
+<div id="tag">YOU · RIKARD</div><button id="pointer"></button>
+<div id="craneHelp" hidden><strong>Build the bridge</strong>Choose the last beam. Use the arrows to line it up, then drop it.</div><div id="toast" role="status"></div>
 <div id="flight" hidden><div id="ticket"></div><div id="plane">✈</div></div>
 </section>
 <footer>
+<button id="speech" hidden><canvas id="portrait" width="30" height="30" aria-hidden="true"></canvas><span><strong id="speaker"></strong><span id="line" aria-live="polite"></span><b id="nextLine"></b></span></button>
+<button id="explore" hidden>Explore on foot</button>
 <div id="mission"><small id="level"></small><button id="task"></button></div>
 <div id="rig" hidden></div><div id="buttons">
 <button id="left" aria-label="Move left">←</button><button id="right" aria-label="Move right">→</button>
