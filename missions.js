@@ -9,9 +9,9 @@ const cases=[
  {ticket:'Ava’s €35 order C24 still shows as unpaid.',rows:[['C42','€35','Settled'],['C24','€35','Pending'],['C24','€35','Declined']],ids:'12',answer:2,why:'One attempt failed and the other is still pending. No settlement yet.'}
 ];
 const slides=['Problem','Evidence','Takeaway'];
-const patterns=[[0,2,1],[1,0,2,0],[2,1,0,1,2]];
+const patterns=[[0,2,1]];
 const solution=[10,12,6,12,6,9,5,5,3,10,9,3];
-const initial=[5,6,12,9,12,3,10,5,6,5,12,6];
+const initial=[5,6,6,12,6,9,5,5,3,5,9,3];
 const lab=[[12,0],[28,0],[42,0],[54,0],[61,1],[74,1],[83,1],[98,1]];
 const moves={U:-5,D:5,L:-1,R:1};
 const arrows={U:'↑',R:'→',D:'↓',L:'←'};
@@ -19,8 +19,8 @@ const walls=[1,3,5,11,13,16,19];
 const routeCode='RRUUURRU';
 function resetJob(){
  cancelTimers();building=playing=false;
- job={won:false,dismissed:false,round:0,built:0,hook:696,beam:1,msg:'',sel:[],matched:false,threshold:35,
- tiles:initial.slice(),step:0,busy:false,program:[],bot:20,visited:[],pc:0}
+ job={won:false,dismissed:false,round:0,built:level===0?64:0,hook:716,beam:0,msg:'',caseIndex:Math.floor(Math.random()*cases.length),sel:[],matched:false,threshold:35,
+ tiles:initial.slice(),step:0,busy:false,program:['R','R','U','U'],bot:20,visited:[],pc:0}
 }
 function cancelTimers(){
  clearTimeout(robotTimer);clearTimeout(guideTimer);clearTimeout(showTimer)
@@ -28,7 +28,7 @@ function cancelTimers(){
 function leaveJob(){
  cancelTimers();
  if(!job)return;
- if(job.solved){job.won=true;progress()}
+
  if(playing||building){
  job.lowering=false;job.dismissed=true;job.observed=false;job.busy=false;job.step=0;job.msg='';
  $('#rig').hidden=true;$('#buttons').hidden=false;$('#mission').hidden=false;
@@ -36,6 +36,7 @@ function leaveJob(){
  }
 }
 function beginJob(){
+ dismissSpeech();
  if(job.won||transition||playing||building)return;
  stop();x=worksite();y=vy=0;face=1;$('#toast').textContent='';
  if(level===0){
@@ -55,31 +56,31 @@ function drawStation(a,b){
 function complete(message){
  leaveJob();job.won=true;
  if(dialog.open)dialog.close();
- progress();tone(930);notice(message);
- if(auto)target=exit
+ target=exit;job.dash=true;job.launch=clock;
+ progress();tone(930);notice(message)
 }
-const beamAim=()=>648+job.built+beamWidths[job.round]/2;
+const beamAim=()=>728;
 function rigUI(){
  const rig=$('#rig');
- rig.innerHTML='<div><small>CRANE　'+(job.round+1)+' / 3</small><strong id="readout"></strong></div>'+
+ rig.innerHTML='<div><small>FINAL SPAN</small><strong id="readout"></strong></div>'+
  '<div class="wood">'+[24,32,40].map(n=>'<button data-op="beam'+n+'" aria-pressed="'+(beamWidths[job.beam]===n)+'">'+n/8+' m</button>').join('')+'</div>'+
  '<div class="drive"><button data-op="left" aria-label="Crane left">←</button><button data-op="right" aria-label="Crane right">→</button><button class="drop" data-op="drop">Drop ↓</button><button data-op="exit" aria-label="Leave crane">×</button></div>';
  readout()
 }
 function readout(){
  let delta=beamAim()-job.hook;
- $('#readout').textContent='Fit '+beamWidths[job.round]/8+' m  ·  '+(delta?(delta<0?'← ':'→ ')+Math.abs(delta)/8+' m':'Aligned ✓')
+ $('#readout').textContent='Fit 4 m  ·  '+(delta?(delta<0?'← ':'→ ')+Math.abs(delta)/8+' m':'Aligned ✓')
 }
 function setHook(n){
  if(job.lowering)return;
  job.hook=Math.min(744,Math.max(648,Math.round(n/4)*4));readout()
 }
 function drawCrane(){
- const rail=floor-103,hook=job.hook-cam,beam=beamWidths[job.beam],aim=beamAim()-cam,goalWidth=beamWidths[job.round];
+ const rail=floor-103,hook=job.hook-cam,beam=beamWidths[job.beam],aim=beamAim()-cam,goalWidth=32;
  r(632-cam,rail,129,8,ink);r(633-cam,rail+1,127,5,gold);
  for(let i=0;i<15;i++)r(636-cam+i*8,rail+2,4,3,'#d37631');
  r(hook-9,rail-2,18,13,ink);r(hook-7,rail,14,9,red);
- const dy=job.lowering?Math.min(46,Math.round((performance.now()-job.startDrop)/9)):0;
+ const dy=job.lowering?Math.min(46,Math.round((performance.now()-job.startDrop)/6)):0;
  for(let offset of [-4,4])r(hook+offset,rail+10,1,32+dy,ink);
  c.save();c.translate(0,dy);
  r(hook-6,rail+40,13,6,ink);r(hook-5,rail+41,11,3,gold);
@@ -100,21 +101,19 @@ function operate(action){
  if(action.startsWith('beam')){job.beam=beamWidths.indexOf(+action.slice(4));rigUI()}
  if(action==='left'||action==='right')setHook(job.hook+(action==='left'?-4:4));
  if(action!=='drop')return;
- if(job.round!==job.beam){notice('Choose the matching beam length');tone(160);return}
+ if(job.beam!==2){notice('Choose the matching beam length');tone(160);return}
  if(job.hook!==beamAim()){notice('Line the cable up with the gap');tone(160);return}
  job.lowering=true;job.busy=true;job.startDrop=performance.now();
  showTimer=setTimeout(()=>{
  job.lowering=false;job.busy=false;
- job.built+=beamWidths[job.round++];tone(603);
- if(job.round===3){complete('Bridge built! Cross to the flag →');return}
- job.beam=(job.round+1)%3;rigUI();notice('Beam secured!');guide()
- },reduced?30:440)
+ job.built=96;complete('Bridge complete!');
+ },reduced?30:300)
 }
 function pressBtn(action,label,cls=''){
  return '<button class="'+cls+'" data-act="'+action+'">'+label+'</button>'
 }
 function payment(){
- const item=cases[job.round];
+ const item=cases[job.caseIndex];
  return '<p>'+item.ticket+'</p><div class="ledger"><small>ORDER　 /　 VALUE　 /　 STATUS</small>'+
  item.rows.map(([id,n,status],i)=>pressBtn('row'+i,'<b>'+id+'</b><span>'+n+'</span><span>'+status+'</span>',job.sel.includes(i)?'picked':'')).join('')+'</div>'+
  (!job.matched?'<p>Mark both entries for the customer’s order, then choose how to resolve it.</p>':
@@ -155,7 +154,7 @@ function pipelineBoard(){
  }).join('')+'</div><div class="ports end">CLOUD →</div>'+pressBtn('deploy','Deploy','next')+pressBtn('reset','Reset')
 }
 function talk(){
- return '<p>Watch the slide cues, then replay them in order. Each rehearsal adds one more beat.</p><div class="stage">'+slides.map((s,i)=>'<button data-act="cue'+i+'" '+(job.busy?'disabled':'')+'><b>0'+(i+1)+'</b>'+s+'</button>').join('')+'</div>'+
+ return '<p>Watch the slide cues, then replay them in order. </p><div class="stage">'+slides.map((s,i)=>'<button data-act="cue'+i+'" '+(job.busy?'disabled':'')+'><b>0'+(i+1)+'</b>'+s+'</button>').join('')+'</div>'+
  '<div class="beats">'+patterns[job.round].map((n,i)=>'<i class="'+(i<job.step?'hit':'')+'"></i>').join('')+'</div>'+pressBtn('watch',job.busy?'Showing cues…':'Watch cues','next')
 }
 function watch(){
@@ -167,12 +166,18 @@ function watch(){
  let n=steps[index++],btn=$('[data-act=cue'+n+']');
  btn.classList.add('lit');tone(320+n*132);
  $('#feedback').textContent=index+' / '+steps.length+'　'+slides[n];
- showTimer=setTimeout(()=>{btn.classList.remove('lit');showTimer=setTimeout(pulse,250)},680)
+ showTimer=setTimeout(()=>{btn.classList.remove('lit');showTimer=setTimeout(pulse,145)},480)
  }
- showTimer=setTimeout(pulse,400)
+ showTimer=setTimeout(pulse,190)
 }
 function robot(){
- return '<p>Queue up to 12 moves. Send the bot from the bottom left to the green server. Avoid blocked squares.</p><div class="botmap">'+Array.from({length:25},(_,i)=>'<span class="'+(walls.includes(i)?'wall':job.bot===i?'bot':i===4?'server':job.visited.includes(i)?'track':'')+'">'+(job.bot===i?'▣':i===4?'★':walls.includes(i)?'×':'')+'</span>').join('')+'</div>'+
+ let ghost=20,trail=[];
+ if(!job.busy)for(const d of job.program){
+ let to=ghost+moves[d];
+ if(walls.includes(to)||to<0||to>24||(d==='L'&&ghost%5===0)||(d==='R'&&ghost%5===4))break;
+ ghost=to;trail.push(ghost)
+ }
+ return '<p>I wrote the first four moves. Finish the route to the green star, then run it.</p><div class="botmap">'+Array.from({length:25},(_,i)=>'<span class="'+(walls.includes(i)?'wall':job.bot===i?'bot':i===4?'server':(job.visited.includes(i)||trail.includes(i))?'track':'')+'">'+(job.bot===i?'▣':i===4?'★':walls.includes(i)?'×':trail.includes(i)?'·':'')+'</span>').join('')+'</div>'+
  '<div class="code">'+(job.program.map((d,i)=>'<b class="'+(job.pc===i&&job.busy?'hit':'')+'">'+arrows[d]+'</b>').join('')||'Your commands appear here')+'</div>'+
  '<div class="commands">'+Object.entries(arrows).map(([k,v])=>pressBtn('add'+k,v)).join('')+'</div>'+
  pressBtn('run','Run bot','next')+pressBtn('undo','Undo')+pressBtn('clear','Clear')
@@ -187,15 +192,15 @@ function runBot(){
  job.pc=0;tone(166);renderJob();return
  }
  job.visited.push(job.bot);job.bot=next;job.pc++;tone(370+job.pc*22);renderJob();
- if(next===4){robotTimer=setTimeout(()=>win('Bot connected to the server.'),400);return}
- robotTimer=setTimeout(step,330)
+ if(next===4){robotTimer=setTimeout(()=>win('Bot connected to the server.'),180);return}
+ robotTimer=setTimeout(step,155)
  }
- robotTimer=setTimeout(step,330)
+ robotTimer=setTimeout(step,155)
 }
 function renderJob(){
  const view=[null,payment,research,pipelineBoard,talk,robot][level];
- const sub=level===1||level===4?'　'+(job.round+1)+' / 3':'';
- const body=view()+'<div role="status" id="feedback"></div><div class="support">'+pressBtn('hint','Hint')+pressBtn('demo',auto?'Take over':'Show me')+'</div>';
+ const sub='';
+ const body=view()+'<div role="status" id="feedback"></div><div class="support">'+pressBtn('hint','Hint')+pressBtn('demo',auto?'Take over':'Auto-play')+'</div>';
  if(!dialog.open)panel(data.city.toUpperCase()+' · SIMULATION'+sub,data.task,body);
  else{
  let focus=document.activeElement?.dataset.act,top=dialog.scrollTop;
@@ -208,24 +213,16 @@ function renderJob(){
 function feedback(t){job.msg=t;$('#feedback').textContent=t}
 function win(message){
  cancelTimers();job.busy=false;job.round=3;
- panel(data.city.toUpperCase()+' · MISSION COMPLETE','Nice work!',
- '<div class="reward">'+message+'</div><p>'+[
- '', 'Three payment cases resolved. At Trustly I used SQL and worked with banks and merchants to investigate real discrepancies.',
- 'That threshold worked for eight examples. A real model would need independent validation. My thesis explored how designers and engineers approach trustworthy AI.',
- 'At Exsitec my deployment workflow set up a complete Qlik Cloud ETL environment in under a minute.',
- 'In 2024 I presented our research on trustworthy AI at IEEE IEEM in Bangkok.',
- 'That’s how I approach automation. Write down the steps, run them and check the result.'
- ][level]+'</p>'+pressBtn('walk','Continue to the flag →','next')+(auto?pressBtn('demo','Take over'):''));
- job.solved=true;tone(880);guide()
+ job.result=message;complete(message)
 }
 function solveStep(){
- if(job.solved)return 'walk';
+
  if(level===0){
- if(job.beam!==job.round)return 'beam'+beamWidths[job.round];
+ if(job.beam!==2)return 'beam32';
  return job.hook===beamAim()?'drop':job.hook<beamAim()?'right':'left'
  }
  if(level===1){
- let t=cases[job.round];if(job.matched)return 'resolve'+t.answer;
+ let t=cases[job.caseIndex];if(job.matched)return 'resolve'+t.answer;
  let wrong=job.sel.find(i=>!t.ids.includes(i));return 'row'+(wrong??[...t.ids].find(i=>!job.sel.includes(+i)))
  }
  if(level===2)return job.threshold>54&&job.threshold<=61?'validate':'tune';
@@ -241,21 +238,21 @@ function guide(){
  let action=solveStep();
  if(building)operate(action);else actionJob(action);
  guide()
- },job.solved?2700:building?260:level===3?340:level===5?450:860)
+ },building?170:level===1?600:level===2?720:level===4?330:level===5?210:340)
 }
 function actionJob(a){
  if(a==='demo'){
- setAuto(!auto);if(!job.solved&&!job.busy)renderJob();
- else $('[data-act=demo]').textContent=auto?'Take over':'Show me';
+ setAuto(!auto);if(!job.busy)renderJob();
+ else $('[data-act=demo]').textContent=auto?'Take over':'Auto-play';
  guide();return
  }
  if(job.busy)return;
  if(a==='walk'){complete('Mission complete!');target=exit;return}
  if(a==='hint'){
- feedback(['','Select both matching order IDs. Only settled entries count as completed payments.','Move the line above 54 and no higher than 61.','Start with a horizontal cable. Route down through the second tile, then turn left.','Remember the numbers on the slides. Use Watch cues to repeat.','Start with → → ↑ ↑. Turn right on the second row from the top.'][level]);return
+ feedback(['','Select both matching order IDs. Only settled entries count as completed payments.','Move the line above 54 and no higher than 61.','Start with a horizontal cable. Route down through the second tile, then turn left.','Remember the numbers on the slides. Use Watch cues to repeat.','From the centre, add ↑ → → ↑ to reach the star.'][level]);return
  }
  if(level===1){
- let item=cases[job.round];
+ let item=cases[job.caseIndex];
  if(a.startsWith('row')){
  let n=+a.at(-1);
  job.sel=job.sel.includes(n)?job.sel.filter(i=>i!==n):[...job.sel.slice(-1),n];
@@ -264,7 +261,7 @@ function actionJob(a){
  }else if(a.startsWith('resolve')&&job.matched){
  if(+a.at(-1)!==item.answer){feedback('Check how many payments actually settled.');tone(160);return}
  job.msg='✓ '+item.why;job.sel=[];job.matched=false;
- if(++job.round===3)return win(item.why)
+ return win(item.why)
  }
  }else if(level===2){
  if(a==='tune')job.threshold=58;
@@ -285,8 +282,7 @@ function actionJob(a){
  if(+a.at(-1)!==seq[job.step]){job.step=0;feedback('Start this sequence again, or replay the cues.');tone(140);renderJob();return}
  if(++job.step===seq.length){
  job.observed=false;job.step=0;
- if(++job.round===3)return win('Three rehearsals complete. The stage is yours.');
- job.msg='Great timing! Watch the next sequence.'
+ return win('Talk rehearsed. You’re ready for the stage!');
  }else job.msg='Good. Next cue?'
  }else if(level===5){
  if(a==='run'){runBot();return}
@@ -310,5 +306,5 @@ document.addEventListener('input',e=>{
  setAuto(false);clearTimeout(guideTimer);job.threshold=+e.target.value;
  const temp=document.createElement('div');temp.innerHTML=research();
  for(const selector of ['.bars','label','.stats'])$(selector).innerHTML=temp.querySelector(selector).innerHTML;
- $('[data-act=demo]').textContent='Show me';feedback('')
+ $('[data-act=demo]').textContent='Auto-play';feedback('')
 });
