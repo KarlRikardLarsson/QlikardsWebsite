@@ -282,7 +282,14 @@ onkeydown=e=>{
 };
 onkeyup=e=>keys.delete(controls[e.code]);onblur=stop;
 for(let el of document.querySelectorAll('#pad button')){
- el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);move(el.id)};
+ el.onpointerdown=e=>{
+  el.setPointerCapture(e.pointerId);
+  move(el.id);
+  if(el.id!=='up'){
+   face=el.id==='left'?-1:1;
+   x=Math.max(9,Math.min(centers[3]+50,x+face*5));
+  }
+ };
  el.onlostpointercapture=()=>keys.delete(el.id);
 }
 screenCanvas.onclick=e=>{
