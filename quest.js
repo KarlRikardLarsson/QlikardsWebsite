@@ -2,12 +2,12 @@
 const $=q=>document.querySelector(q),scene=$('#scene'),ctx=scene.getContext('2d'),dialog=$('dialog');
 const ink='#141e38',cream='#fff4c9',gold='#ffca44',mint='#bdff6a',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const levels=[
- {city:'Karlstad',date:'2016',role:'Carpenter',org:'Skanska',task:'Collect 3 planks to build the bridge',item:'Plank',reward:'Tool belt',shirt:'#ff8b27',sky:['#68c4f7','#ade8fc','#fff1be'],hills:['#72afb1','#41848a','#1c545e'],water:'#39a6c2',story:'I started on a building site in Karlstad. I was a carpenter at Skanska from June to October 2016. I still like finishing the day with something I can point to and say I built.'},
- {city:'Malta',date:'2017 – 2020',role:'Payment analyst',org:'Ferratum & Trustly',task:'Trace 3 payments along the harbour',item:'Payment',reward:'SQL scanner',shirt:'#28c3bd',sky:['#298ee5','#68dcff','#ffefbf'],hills:['#5cafd1','#de9c64','#945544'],water:'#08b9bc',story:'In Sliema, I worked in customer support at Ferratum and then joined Trustly as a Payment Agent. Four months later I became a Technical Payment Analyst. I used SQL to investigate payment issues and worked with banks, merchants and developers to resolve them.'},
- {city:'Luleå',date:'2020 – 2023',role:'Informatics student',org:'Luleå University of Technology',task:'Recover 3 field notes in the snow',item:'Field note',reward:'Research kit',shirt:'#ef464e',sky:['#0d1947','#214883','#5de4cd'],hills:['#6594c8','#356699','#16365e'],water:'#83c8ed',story:'I studied Informatics and Digital Service Innovation at Luleå University of Technology. Gustav Jönelid and I explored how designers and engineers approach trustworthy AI for autonomous cars. I graduated in 2023.'},
- {city:'Jönköping',date:'2023 – 2026',role:'BI consultant',org:'Exsitec',task:'Power up 3 deployment stations',item:'Station',reward:'Explorer of the Year',shirt:'#7278ec',sky:['#f19a87','#ffbd7f','#ffec99'],hills:['#c8796e','#93516b','#5e3a65'],water:'#b16c87',story:'At Exsitec, I built a one-click deployment tool that set up a Qlik Cloud ETL environment in under a minute. More than 20 customers used it. I also maintained and optimised reusable templates in an environment with 900+ apps processing hundreds of millions of rows per month. Exsitec named me Explorer of the Year.'},
- {city:'Bangkok',date:'2024',role:'Conference speaker',org:'IEEE IEEM',task:'Gather 3 slides and reach the stage',item:'Slide',reward:'Speaker badge',shirt:'#f2f4ff',sky:['#312565','#a952a2','#ff995e'],hills:['#935185','#532f6b','#2d2457'],water:'#564093',story:'While working at Exsitec, I travelled to Bangkok to present our research at IEEE IEEM 2024. Our paper, “Bridging Perspectives: Enhancing Trustworthy AI Through Transparency, Reliability, and Safety”, brought a design and engineering question to an international audience.'},
- {city:'Stockholm',date:'2026 – NOW',role:'BI consultant',org:'Kolibri Vision',task:'Connect 3 workflows with your bot',item:'Workflow',reward:'Automation companion',shirt:mint,sky:['#14235d','#3866af','#f1989c'],hills:['#53589b','#303e72','#22294c'],water:'#304d94',story:'I joined Kolibri Vision in January 2026. My work spans BI and automation. In my own projects I experiment with AI agents and automate repetitive checks. When the tools change, I want the business definition and tests to survive the move.'}
+ {city:'Karlstad',date:'2016',role:'Carpenter',org:'Skanska',task:'Build the bridge',reward:'Tool belt',shirt:'#ff8b27',sky:['#68c4f7','#ade8fc','#fff1be'],hills:['#72afb1','#41848a','#1c545e'],water:'#39a6c2',story:'I started on a building site in Karlstad. I was a carpenter at Skanska from June to October 2016. I still like finishing the day with something I can point to and say I built.'},
+ {city:'Malta',date:'2017 – 2020',role:'Payment analyst',org:'Ferratum & Trustly',task:'Investigate payments',reward:'SQL scanner',shirt:'#28c3bd',sky:['#298ee5','#68dcff','#ffefbf'],hills:['#5cafd1','#de9c64','#945544'],water:'#08b9bc',story:'In Sliema, I worked in customer support at Ferratum and then joined Trustly as a Payment Agent. Four months later I became a Technical Payment Analyst. I used SQL to investigate payment issues and worked with banks, merchants and developers to resolve them.'},
+ {city:'Luleå',date:'2020 – 2023',role:'Informatics student',org:'Luleå University of Technology',task:'Tune the classifier',reward:'Research kit',shirt:'#ef464e',sky:['#0d1947','#214883','#5de4cd'],hills:['#6594c8','#356699','#16365e'],water:'#83c8ed',story:'I studied Informatics and Digital Service Innovation at Luleå University of Technology. Gustav Jönelid and I explored how designers and engineers approach trustworthy AI for autonomous cars. I graduated in 2023.'},
+ {city:'Jönköping',date:'2023 – 2026',role:'BI consultant',org:'Exsitec',task:'Connect the pipeline',reward:'Explorer of the Year',shirt:'#7278ec',sky:['#f19a87','#ffbd7f','#ffec99'],hills:['#c8796e','#93516b','#5e3a65'],water:'#b16c87',story:'At Exsitec, I built a one-click deployment tool that set up a Qlik Cloud ETL environment in under a minute. More than 20 customers used it. I also maintained and optimised reusable templates in an environment with 900+ apps processing hundreds of millions of rows per month. Exsitec named me Explorer of the Year.'},
+ {city:'Bangkok',date:'2024',role:'Conference speaker',org:'IEEE IEEM',task:'Rehearse the talk',reward:'Speaker badge',shirt:'#f2f4ff',sky:['#312565','#a952a2','#ff995e'],hills:['#935185','#532f6b','#2d2457'],water:'#564093',story:'While working at Exsitec, I travelled to Bangkok to present our research at IEEE IEEM 2024. Our paper, “Bridging Perspectives: Enhancing Trustworthy AI Through Transparency, Reliability, and Safety”, brought a design and engineering question to an international audience.'},
+ {city:'Stockholm',date:'2026 – NOW',role:'BI consultant',org:'Kolibri Vision',task:'Program the bot',reward:'Automation companion',shirt:mint,sky:['#14235d','#3866af','#f1989c'],hills:['#53589b','#303e72','#22294c'],water:'#304d94',story:'I joined Kolibri Vision in January 2026. My work spans BI and automation. In my own projects I experiment with AI agents and automate repetitive checks. When the tools change, I want the business definition and tests to survive the move.'}
 ];
 const glyphs={C:[15,16,16,16,16,16,15],A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],D:[30,17,17,17,17,17,30],E:[31,16,16,30,16,16,31],G:[14,17,16,23,17,17,14],H:[17,17,17,31,17,17,17],I:[31,4,4,4,4,4,31],J:[31,2,2,2,2,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,25,25,21,19,19,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],Å:[14,17,17,31,17,17,17],Ö:[14,17,17,17,17,17,14]};
 function title(){
@@ -132,11 +132,11 @@ function terrain(width){
  if(!level){
  crane(Math.floor(W*.85),f,Math.round(H*.54));
  crane(629,f,110);
- for(let a of [12,385,688]){
+ for(let a of [12,385,753]){
  for(let j=0;j<4;j++)r(a+j*16,f-56,3,56,'#424053');
  for(let j=1;j<4;j++){r(a,f-17*j,54,4,ink);r(a,f-17*j,54,2,'#bc7347')}
  }
- for(let a of [5,23,228,423,584,704]){crate(a,f);if(a===5||a===423)crate(a,f-16)}
+ for(let a of [5,23,228,423,584,754]){crate(a,f);if(a===5||a===423)crate(a,f-16)}
  }else for(let a=14;a<width;a+=110+rand(48)){
  if(level===1||level===4)palm(a,f,37+rand(27));
  else if(level===2)tree(a,f,48+rand(26),ink);
@@ -190,12 +190,12 @@ function hero(a,b){
  }else{r(-6,-30,2,9,ink);r(-5,-32,8,2,ink);r(-8,-26,7,8,ink);r(-7,-25,5,6,mint);r(-6,-24,3,4,'#5e9850')}
  c.restore()
 }
-const blue='#71ddfb',keys=new Set(),done=new Set(),items=[135,340,558],exit=778;
+const blue='#71ddfb',keys=new Set(),done=new Set(),exit=778;
 let boosted=false,stars=new Set(),best=Array(6).fill(0);
-let x=74,y=0,vy=0,face=1,walk=false,cam=0,got=[],auto=false,transition=false,target=null,toastUntil=0,air=0,vx=0;
+let x=74,y=0,vy=0,face=1,walk=false,cam=0,auto=false,transition=false,target=null,toastUntil=0,air=0,vx=0;
 let sound=false,audio;
 try{
- const saved=JSON.parse(localStorage.getItem('careerQuestV1'));
+ const saved=JSON.parse(localStorage.getItem('careerQuestV2'));
  if(saved&&Array.isArray(saved.best)&&saved.best.length===6&&Array.isArray(saved.done)){
   best=saved.best.map(v=>Number.isInteger(v)&&v>=0&&v<=3?v:0);
   saved.done.filter(i=>Number.isInteger(i)&&i>=0&&i<6).forEach(i=>done.add(i))
@@ -212,8 +212,8 @@ $('#sound').onclick=e=>{
 };
 function notice(t){$('#toast').textContent=t;toastUntil=clock+1.85}
 function progress(){
- $('#slots').innerHTML=got.map(v=>'<i class="'+(v?'on':'')+'"></i>').join('');
- $('#task').textContent=got.every(Boolean)?['Cross the bridge →','Catch the flight →','Reach the station →','Claim your award →','Take the stage →','Reach your bot lab →'][level]:data.task;
+ $('#task').textContent=job.won?'Reach the flag →':data.task+' →';
+ $('#task').classList.toggle('ready',job.won);
  $('#score').textContent=done.size+'/6'
 }
 function stop(){keys.clear();target=null;walk=false;vx=0;air=0;for(let el of document.querySelectorAll('.down'))el.classList.remove('down')}
@@ -222,7 +222,7 @@ function start(i){
  stop();level=i;data=levels[i];dark=i===2||i===4||i===5;
  stars.clear();boosted=false;
  $('#jump').textContent=level>=2?'Jump ↑↑':'Jump ↑';
- x=74;y=vy=0;face=1;cam=0;got=[false,false,false];clock=0;$('#toast').textContent='';
+ x=74;y=vy=0;face=1;cam=0;resetJob();clock=0;$('#toast').textContent='';
  $('#stamp').textContent='WORLD 0'+(i+1)+'  /  '+data.date;
  $('#bio').textContent=data.role+' · '+data.org+' →';
  $('#level').textContent='0'+(i+1)+' / 06   '+data.city.toUpperCase()+'　★ 0/3';
@@ -239,26 +239,19 @@ function jump(){
  if(air<=.09){vy=256;air=.2;tone(347)}
  else if(level>=2&&!boosted){boosted=true;vy=215;tone(620)}
 }
-function height(i){return i===0?0:i===1?floors()[1][2]:floors()[4][2]}
-function collect(i){
- got[i]=true;progress();tone(500+i*130);
- notice(got.every(Boolean)?$('#task').textContent:data.item+' '+got.filter(Boolean).length+' / 3');
-}
 function tick(dt){
  clock+=dt;
  if(clock>toastUntil)$('#toast').textContent='';
  let dir=Number(keys.has('right'))-Number(keys.has('left'));
- let next=got.indexOf(false),dest=next<0?exit:items[next];
+ const dest=job.won?exit:worksite();
  if(auto)target=dest;
  if(target!==null){
  dir=Math.abs(target-x)<2?0:Math.sign(target-x);
  if(Math.abs(target-x)<3&&!auto)target=null;
- let aim=items.indexOf(target);
- if(aim>0&&Math.abs(x-target)<40&&y<height(aim)-5&&air<=.09)jump()
  }
  walk=dir!==0;if(dir)face=dir;
  vx=dir*(auto?121:110);
- x=Math.max(9,Math.min(!level&&next>=0?636:exit,x+vx*dt));
+ x=Math.max(9,Math.min(job.won?exit:dest,x+vx*dt));
  const lastY=y;
  vy-=430*dt;y+=vy*dt;air+=dt;
  if(vy<=0){
@@ -275,9 +268,11 @@ function tick(dt){
  tone(980)
  }
  }
- for(let i=0;i<3;i++)if(!got[i]&&Math.abs(x-items[i])<(level===5?25:15)&&Math.abs(y-height(i))<22)collect(i);
- if(x>=exit-3&&got.every(Boolean)){finish();return}
- if((x>=exit-3||(!level&&x>=635))&&next>=0&&clock>toastUntil)notice('Follow the marker to the missing '+data.item.toLowerCase())
+ if(!job.won&&x>=dest-2){
+  if(!job.dismissed||auto)beginJob();
+  else if(dir>0&&clock>toastUntil)notice('Tap '+data.task+' below');
+ }else if(x<dest-15)job.dismissed=false;
+ if(x>=exit-3&&job.won)finish()
 }
 function starHeight(i){return (level>=2?[103,117,91]:[57,73,53])[i]}
 function star(a,b){
@@ -291,32 +286,10 @@ function star(a,b){
  }
  r(a-1,b-3,2,3,cream)
 }
-function pickup(a,b,i){
- let t=reduced?0:clock;
- let off=Math.round(Math.sin(t*3+i)*2);
- c.save();c.translate(a,b+off);
- if(got[i]){
- if(level===3||level===5){r(-8,-6,16,13,ink);r(-6,-4,12,9,mint);r(-2,-2,4,4,ink)}
- c.restore();return
- }
- oval(0,0,14,14,'#fff38049');
- if(!level){
- r(-12,-5,24,10,ink);r(-11,-4,22,8,'#ff9b45');r(-11,-4,22,2,cream);
- r(-8,-1,6,1,'#c26533');r(3,1,5,1,'#ac4e2d');r(9,-3,1,6,'#a45724')
- }else if(level===1){
- oval(0,0,9,10,ink);oval(0,0,7,9,gold);oval(0,0,5,7,'#ec9023');r(-1,-4,2,9,cream)
- }else if(level===2||level===4){
- r(-8,-9,16,18,ink);r(-6,-7,12,14,cream);for(let j=0;j<3;j++)r(-4,-5+j*4,8-j,2,level===2?'#4b7ed6':red)
- }else{
- r(-11,-8,22,15,ink);r(-9,-6,18,11,blue);r(-2,6,4,4,ink);r(-6,9,12,2,ink);
- r(-5,-1,10,2,ink);r(1,-3,2,6,ink)
- }
- for(let j=0;j<3;j++){let sx=Math.round(Math.cos(t*2+j*2)*16),sy=Math.round(Math.sin(t*2+j*2)*14);r(sx-1,sy,3,1,cream);r(sx,sy-1,1,3,cream)}
- c.restore()
-}
 function draw(){
  let t=reduced?0:clock;
  cam=Math.round(Math.max(0,Math.min(x-Math.max(74,W*.32),exit-W*.57)));
+ if(building)cam=Math.round(696-W*.5);
  c.drawImage(sky,-Math.floor(cam*.18),0);c.drawImage(town,-Math.floor(cam*.4),0);
  for(let i=0;i<6;i++){
  let a=Math.round((W*.54+i*12+t*4)%(W+80)-cam*.22),b=Math.floor(H*.34+Math.sin(i*8)*7);
@@ -327,37 +300,30 @@ function draw(){
  if(level===0){
  r(648-cam,floor,96,H-floor,'#337b98');
  for(let i=0;i<24;i++)r(648-cam+(i*17+2*t)%89,floor+8+i*7%(H-floor-8),6,1,'#71dce5');
- for(let j=0;j<got.filter(Boolean).length*4;j++){
+ for(let j=0;j<job.built/8;j++){
  r(648+j*8-cam,floor,7,6,'#c9653b');r(648+j*8-cam,floor,7,2,cream)
  }
  }
  for(let [a,w,h] of floors()){
- if(!level&&a>640)continue;
+ if(!level&&a>640||building)continue;
  r(a-cam,floor-h,w,8,ink);r(a-cam+1,floor-h,w-2,3,level===2?cream:gold);
  for(let j=4;j<w-3;j+=8)r(a+j-cam,floor-h+4,3,2,'#826055')
  }
- for(let [i,a] of [215,438,688].entries())if(!stars.has(i))star(a-cam,floor-16-starHeight(i)+Math.sin(t*4)*2);
- if(level===3||level===5){
- for(let j=0;j<3;j++){
- let a=items[j]-cam,b=floor-height(j)-16;
- r(a,b,1,floor-b+9,got[j]?mint:ink);
- r(a,floor+9,(items[j+1]||exit)-items[j],2,got[j]?'#51afb4':'#36436b');
- if(got[j])r(a+(t*80)%196,floor+9,5,2,mint)
- }
-}
+ for(let [i,a] of [215,438,688].entries())if(!building&&!stars.has(i))star(a-cam,floor-16-starHeight(i)+Math.sin(t*4)*2);
+ if(!job.won&&!building)drawStation(worksite()-cam,floor);
+ if(building){ if(clock>toastUntil)$('#toast').textContent='';drawCrane()}
 if(level===4){
  for(let j=0;j<17;j++){
  let a=663+j*5-cam,b=floor-4+Math.round(Math.sin(j+t*4)*2);
  oval(a,b,3,3,ink);r(a-2,b+2,5,6,ink)
  }
- for(let j=0;j<got.filter(Boolean).length;j++){
+ for(let j=0;j<job.round;j++){
  r(755-cam+j*15,floor-35,9,-(j+1)*5,[mint,blue,gold][j])
  }
 }
 let gate=exit-cam;
  r(gate,floor-58,3,58,ink);r(gate+1,floor-58,1,58,cream);
- for(let j=0;j<24;j++)r(gate+3+j,floor-57+Math.sin(t*4+j*.25)*2,1,15,got.every(Boolean)?mint:red);
- for(let i=0;i<3;i++)pickup(items[i]-cam,floor-height(i)-17,i);
+ for(let j=0;j<24;j++)r(gate+3+j,floor-57+Math.sin(t*4+j*.25)*2,1,15,job.won?mint:red);
  let px=Math.round(x)-cam,py=floor-Math.round(y);
  oval(px,floor,8,1,ink);hero(px,py);
  if(level===5){
@@ -365,20 +331,20 @@ let gate=exit-cam;
  r(a-7,b-4,14,10,ink);r(a-6,b-3,12,8,cream);r(a-4,b-2,8,5,ink);r(a-3,b,2,2,mint);r(a+1,b,2,2,mint);r(a,b-7,1,3,ink);r(a-1,b-8,3,2,red)
  }
  if(level===2)for(let i=0;i<85;i++)r((i*83+t*9)%W,(i*17+t*21)%H,1,1,cream);
- const next=got.indexOf(false),dest=next<0?exit:items[next],tx=dest-cam;
+ const tx=(job.won?exit:worksite())-cam;
  let pointer=$('#pointer'),tag=$('#tag'),caption=$('#caption');
  tag.hidden=walk||x!==74||y>0;tag.style.left=px/W*100+'%';tag.style.top=(py-41)/H*100+'%';
- let edge=tx<24||tx>W-24;
- pointer.classList.toggle('back',edge);
- pointer.textContent=edge?(tx<24?'←':'→'):(next<0?'EXIT':data.item.toUpperCase());
- pointer.style.left=Math.max(0.13,Math.min(.87,tx/W))*100+'%';
- pointer.style.top=(edge?.56:(floor-(next<0?65:height(next)+39))/H)*100+'%';
+ pointer.hidden=building;$('#craneHelp').hidden=!building;
+ pointer.classList.toggle('back',tx>W-45);
+ pointer.textContent=job.won?'EXIT →':data.task+' →';
+ pointer.style.left=Math.max(.24,Math.min(.73,tx/W))*100+'%';
+ pointer.style.top=(tx>W-45?.62:(floor-65)/H)*100+'%';
  caption.style.opacity=Math.max(0,1-cam/80);caption.inert=cam>65;
  caption.style.transform='translateX('+(-cam/W*100)+'vw)'
 }
 function frame(now){
  let dt=Math.min(auto?.55:.15,(now-previous)/1000);previous=now;
- if(!dialog.open&&!transition){while(dt>0&&!dialog.open&&!transition){let d=Math.min(dt,.012);tick(d);dt-=d}draw()}
+ if(!dialog.open&&!transition){if(building)clock+=dt;while(dt>0&&!dialog.open&&!transition&&!building){let d=Math.min(dt,.012);tick(d);dt-=d}draw()}
  requestAnimationFrame(frame)
 }
 const contact='<a href="mailto:rikard.larsson@kolibrivision.se">Email Rikard →</a><a href="https://www.linkedin.com/in/kr-larsson/">LinkedIn →</a>';
@@ -413,7 +379,7 @@ function panel(label,title,body){
 }
 function finish(){
  done.add(level);
- try{localStorage.setItem('careerQuestV1',JSON.stringify({done:[...done],best}))}catch{}
+ try{localStorage.setItem('careerQuestV2',JSON.stringify({done:[...done],best}))}catch{}
  progress();tone(880);
  let last=level===5;
  panel('PASSPORT STAMP　'+(level+1)+' / 6',data.city+' cleared!',
@@ -425,7 +391,7 @@ function finish(){
  if(last)setAuto(false)
 }
 function travel(i){
- clearTimeout(clearTimer);stop();transition=true;
+ leaveJob();clearTimeout(clearTimer);stop();transition=true;
  if(dialog.open)dialog.close();
  $('#ticket').textContent=data.city.toUpperCase()+' → '+levels[i].city.toUpperCase();
  $('#flight').hidden=false;tone(659);
@@ -433,10 +399,10 @@ function travel(i){
 }
 function openPage(page){
  if(transition)return;
- setAuto(false);
+ leaveJob();setAuto(false);
  const links='<hr><button data-open="cv">Résumé</button><button data-open="work">Work</button><button data-open="contact">Contact</button>';
  if(page==='map')panel('CAREER QUEST　'+done.size+' / 6','My passport',
- '<p>Walk with ← → or A and D. Jump with Space or tap Jump. Tap a collectible to run and jump towards it. Collect all three, then reach the flag. Optional stars reward tricky jumps. From Luleå onward, jump again in midair. Choose a world to restart it.</p>'+
+ '<p>Walk with ← → or A and D. Jump with Space or tap Jump. Tap the mission button to go straight to work, or walk right to the worksite. Solve the challenge and reach the flag. Optional stars reward tricky jumps. From Luleå onward, jump again in midair. Choose a world to restart it.</p>'+
  levels.map((l,i)=>'<button class="pass '+(done.has(i)?'done':'')+'" data-go="'+i+'"><span>'+(done.has(i)?'★ ':'0'+(i+1)+'　')+l.city+'</span><em>'+l.role+(done.has(i)?' · ★ '+best[i]+'/3':'')+'</em></button>').join('')+
  '<button data-tour class="next">Watch the whole tour</button>'+links);
  if(page==='story')panel('WORLD 0'+(level+1)+'　'+data.date,data.city,'<p><strong>'+data.role+' · '+data.org+'</strong></p><p>'+data.story+'</p><button class="next" data-resume>Back to game</button>'+links);
@@ -445,7 +411,7 @@ function openPage(page){
  if(page==='work')panel('BI · DATA · AUTOMATION','Selected work',work+links);
  if(page==='profile')panel('BI CONSULTANT · STOCKHOLM','Rikard Larsson','<p>I started as a carpenter, investigated payments with SQL in Malta and presented AI research in Bangkok. Today I build data solutions and automate repetitive work.</p><div class="reward">★ Explorer of the Year · Exsitec</div><button data-open="map" class="next">Career passport</button>'+links)
 }
-function closePanel(){clearTimeout(clearTimer);setAuto(false);dialog.close();if(x>=exit-3)x=exit-32}
+function closePanel(){leaveJob();clearTimeout(clearTimer);setAuto(false);dialog.close();if(x>=exit-3)x=exit-32}
 $('#close').onclick=closePanel;dialog.oncancel=e=>{e.preventDefault();closePanel()};dialog.onclick=e=>{if(e.target===dialog)closePanel()};
 document.addEventListener('click',e=>{
  let button=e.target.closest('button');if(!button||transition)return;
@@ -456,16 +422,23 @@ document.addEventListener('click',e=>{
  if(button.id==='print')window.print();
  if(button.id==='pause'){clearTimeout(clearTimer);setAuto(false);button.remove()}
 });
-$('#auto').onclick=()=>{if(!transition){stop();setAuto(!auto)}};
+$('#auto').onclick=()=>{if(!transition){stop();setAuto(!auto);if(building)guide()}};
 const controls={ArrowLeft:'left',ArrowRight:'right',KeyA:'left',KeyD:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump'};
 function press(k){
- if(dialog.open||transition)return;
+ if(dialog.open||transition||building)return;
  setAuto(false);target=null;$('#'+k).classList.add('down');
  if(k==='jump')jump();else keys.add(k)
 }
 function release(k){keys.delete(k);$('#'+k).classList.remove('down')}
 onkeydown=e=>{
- let k=controls[e.code];if(!k||e.metaKey||e.ctrlKey||dialog.open)return;
+ let k=controls[e.code];if(building&&!dialog.open){
+ if(e.code==='Escape'){leaveJob();setAuto(false);return}
+ if(e.target.matches('button:focus-visible')&&e.code==='Space')return;
+ if(k){setAuto(false);clearTimeout(guideTimer);e.preventDefault();if(!e.repeat||k!=='jump')operate(k==='jump'?'drop':k)}
+ return
+ }
+ if(e.code==='KeyE'&&!dialog.open&&!transition){$('#task').click();return}
+ if(!k||e.metaKey||e.ctrlKey||dialog.open)return;
  if(e.code==='Space'&&document.activeElement.matches('button:focus-visible')&&!keys.size)return;
  e.preventDefault();if(!e.repeat)press(k)
 };
@@ -473,7 +446,7 @@ onkeyup=e=>{if(controls[e.code])release(controls[e.code])};onblur=stop;
 for(let b of document.querySelectorAll('#buttons button')){
  b.onpointerdown=e=>{
  e.preventDefault();if(transition)return;b.setPointerCapture(e.pointerId);press(b.id);
- if(b.id!=='jump'){face=b.id==='left'?-1:1;x=Math.max(9,Math.min(!level&&!got.every(Boolean)?636:exit,x+face*4))}
+ if(b.id!=='jump'){face=b.id==='left'?-1:1;x=Math.max(9,Math.min(job.won?exit:worksite(),x+face*4))}
  };
  b.onlostpointercapture=()=>release(b.id);
  b.onclick=e=>{if(e.detail===0){press(b.id);setTimeout(()=>release(b.id),140)}}
@@ -482,9 +455,15 @@ scene.onclick=e=>{
  if(transition)return;
  let rect=scene.getBoundingClientRect(),at=(e.clientX-rect.left)/rect.width*W+cam;
  stop();setAuto(false);
- let i=items.findIndex((a,k)=>Math.abs(at-a)<23&&!got[k]);
- if(i>=0){target=items[i];if(i>0&&Math.abs(x-target)<43)jump()}
- else target=Math.max(9,Math.min(exit,at))
+ if(building){setHook(at);return}
+ if(!job.won&&Math.abs(at-worksite())<32){beginJob();return}
+ target=Math.max(9,Math.min(job.won?exit:worksite(),at))
+};
+$('#task').onclick=$('#pointer').onclick=()=>{
+ if(transition||building||dialog.open)return;
+ stop();setAuto(false);
+ if(job.won)target=exit;
+ else beginJob()
 };
 start(0);
 new ResizeObserver(()=>{resize();draw()}).observe(scene);
