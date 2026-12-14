@@ -18,13 +18,13 @@
 <section id="world">
 <canvas id="scene" aria-label="Side-scrolling career game. Walk with arrows or A and D. Jump with Space. Open the passport for a guided playthrough."></canvas>
 <div id="caption"><div id="stamp"></div><h1><canvas id="type" aria-hidden="true"></canvas></h1><button id="bio" data-open="story"></button></div>
-<div id="tag">YOU</div><div id="pointer"></div>
-<div id="toast" role="status"></div>
+<div id="tag">YOU</div><button id="pointer"></button>
+<div id="craneHelp" hidden><strong>Build the bridge</strong>Choose a beam. Tap the river to aim, then drop it onto the green outline.</div><div id="toast" role="status"></div>
 <div id="flight" hidden><div id="ticket"></div><div id="plane">✈</div></div>
 </section>
 <footer>
-<div id="mission"><small id="level"></small><strong id="task"></strong><div id="slots"></div></div>
-<div id="buttons">
+<div id="mission"><small id="level"></small><button id="task"></button></div>
+<div id="rig" hidden></div><div id="buttons">
 <button id="left" aria-label="Move left">←</button><button id="right" aria-label="Move right">→</button>
 <button id="jump" aria-label="Jump">Jump ↑</button></div>
 <button id="auto">Auto-play</button>
@@ -32,5 +32,5 @@
 </main>
 <dialog aria-labelledby="heading"><button id="close" aria-label="Close">×</button><article></article></dialog>
 <section id="paper"></section>
-<script src="quest.js"></script>
+<script src="missions.js"></script><script src="quest.js"></script>
 </body></html>
