@@ -212,12 +212,12 @@ $('#sound').onclick=e=>{
 };
 function notice(t){$('#toast').textContent=t;toastUntil=clock+1.85}
 function progress(){
- $('#task').textContent=job.won?'Reach the flag →':data.task+' →';
+ $('#task').textContent=job.dash?'✓ '+data.reward:job.won?'Reach the flag →':data.task+' →';
  $('#task').classList.toggle('ready',job.won);
  $('#score').textContent=done.size+'/6'
 }
 function stop(){keys.clear();target=null;walk=false;vx=0;air=0;for(let el of document.querySelectorAll('.down'))el.classList.remove('down')}
-function setAuto(value){auto=value;$('#auto').textContent=auto?'Take over':'Auto-play';$('#auto').setAttribute('aria-pressed',auto)}
+function setAuto(value){auto=value;$('#auto').textContent=auto?'Take over':speaking?'Watch my story ▶':'Auto-play';$('#auto').setAttribute('aria-pressed',auto)}
 function start(i){
  stop();level=i;data=levels[i];dark=i===2||i===4||i===5;
  stars.clear();boosted=false;
@@ -226,7 +226,7 @@ function start(i){
  $('#stamp').textContent='WORLD 0'+(i+1)+'  /  '+data.date;
  $('#bio').textContent=data.role+' · '+data.org+' →';
  $('#level').textContent='0'+(i+1)+' / 06   '+data.city.toUpperCase()+'　★ 0/3';
- title();progress();resize()
+ title();progress();speak();resize()
 }
 function floors(){
  const layouts=[
@@ -244,13 +244,13 @@ function tick(dt){
  if(clock>toastUntil)$('#toast').textContent='';
  let dir=Number(keys.has('right'))-Number(keys.has('left'));
  const dest=job.won?exit:worksite();
- if(auto)target=dest;
+ if(auto||job.dash)target=dest;
  if(target!==null){
  dir=Math.abs(target-x)<2?0:Math.sign(target-x);
  if(Math.abs(target-x)<3&&!auto)target=null;
  }
  walk=dir!==0;if(dir)face=dir;
- vx=dir*(auto?121:110);
+ vx=dir*(job.dash?380:auto?245:155);
  x=Math.max(9,Math.min(job.won?exit:dest,x+vx*dt));
  const lastY=y;
  vy-=430*dt;y+=vy*dt;air+=dt;
@@ -325,6 +325,14 @@ let gate=exit-cam;
  r(gate,floor-58,3,58,ink);r(gate+1,floor-58,1,58,cream);
  for(let j=0;j<24;j++)r(gate+3+j,floor-57+Math.sin(t*4+j*.25)*2,1,15,job.won?mint:red);
  let px=Math.round(x)-cam,py=floor-Math.round(y);
+ if(job.dash&&!reduced){
+ const age=clock-job.launch;
+ for(let j=0;j<52;j++){
+ const u=age-j*.012;
+ if(u<0||u>.64)continue;
+ r(px-380*u+(j%5)*3,py-16-(90+j*23%185)*u+300*u*u,2+j%3,3,[gold,mint,cream,red][j%4])
+ }
+ }
  oval(px,floor,8,1,ink);hero(px,py);
  if(level===5){
  let a=px-face*22,b=py-24+Math.sin(t*5)*3;
@@ -334,7 +342,7 @@ let gate=exit-cam;
  const tx=(job.won?exit:worksite())-cam;
  let pointer=$('#pointer'),tag=$('#tag'),caption=$('#caption');
  tag.hidden=walk||x!==74||y>0;tag.style.left=px/W*100+'%';tag.style.top=(py-41)/H*100+'%';
- pointer.hidden=building;$('#craneHelp').hidden=!building;
+ pointer.hidden=building||speaking||job.dash;$('#craneHelp').hidden=!building;
  pointer.classList.toggle('back',tx>W-45);
  pointer.textContent=job.won?'EXIT →':data.task+' →';
  pointer.style.left=Math.max(.24,Math.min(.73,tx/W))*100+'%';
@@ -344,7 +352,7 @@ let gate=exit-cam;
 }
 function frame(now){
  let dt=Math.min(auto?.55:.15,(now-previous)/1000);previous=now;
- if(!dialog.open&&!transition){if(building)clock+=dt;while(dt>0&&!dialog.open&&!transition&&!building){let d=Math.min(dt,.012);tick(d);dt-=d}draw()}
+ if(!dialog.open&&!transition){if(building||speaking)clock+=dt;while(!speaking&&dt>0&&!dialog.open&&!transition&&!building){let d=Math.min(dt,.012);tick(d);dt-=d}draw()}
  requestAnimationFrame(frame)
 }
 const contact='<a href="mailto:rikard.larsson@kolibrivision.se">Email Rikard →</a><a href="https://www.linkedin.com/in/kr-larsson/">LinkedIn →</a>';
@@ -381,28 +389,24 @@ function finish(){
  done.add(level);
  try{localStorage.setItem('careerQuestV2',JSON.stringify({done:[...done],best}))}catch{}
  progress();tone(880);
- let last=level===5;
- panel('PASSPORT STAMP　'+(level+1)+' / 6',data.city+' cleared!',
- '<div class="reward">★ '+data.reward+' · ★ '+stars.size+'/3</div><p><strong>'+data.role+' · '+data.org+'</strong></p><p>'+data.story+'</p>'+
- (last?'<button class="next" data-open="cv">My résumé →</button><button data-open="work">Selected work</button>'+contact:
- '<button class="next" data-go="'+(level+1)+'">Travel to '+levels[level+1].city+' →</button>')+
- '<button data-open="map">Passport</button>'+(auto&&!last?'<button id="pause">Pause tour</button>':''));
- if(auto&&!last)clearTimer=setTimeout(()=>travel(level+1),10500);
- if(last)setAuto(false)
+ if(level<5)return travel(level+1);
+ setAuto(false);
+ panel('STOCKHOLM　/　TODAY',done.size===6?'Six worlds. One life.':'You made it to Stockholm!',
+ '<div class="reward">★ Explorer of the Year · Exsitec</div><p>I’m Rikard Larsson. I started out building with timber. Today I build tools that give people time back.</p><p>At Exsitec, I worked on templates for 900+ apps processing hundreds of millions of rows a month. At Kolibri Vision, I’m exploring how far I can take automation.</p><button class="next" data-open="cv">My résumé →</button><button data-open="work">Selected work</button>'+contact+'<button data-open="map">My passport</button>')
 }
 function travel(i){
- leaveJob();clearTimeout(clearTimer);stop();transition=true;
+ dismissSpeech();leaveJob();clearTimeout(clearTimer);stop();transition=true;
  if(dialog.open)dialog.close();
- $('#ticket').textContent=data.city.toUpperCase()+' → '+levels[i].city.toUpperCase();
+ $('#ticket').textContent=(i===level?'PLAY':data.city.toUpperCase())+' → '+levels[i].city.toUpperCase();
  $('#flight').hidden=false;tone(659);
- setTimeout(()=>{start(i);draw();if(i===2)notice('Double jump unlocked! Tap Jump twice.');$('#flight').hidden=true;transition=false;tone(784)},reduced?30:1650)
+ setTimeout(()=>{start(i);draw();$('#flight').hidden=true;transition=false;tone(784)},reduced?30:480)
 }
 function openPage(page){
  if(transition)return;
  leaveJob();setAuto(false);
  const links='<hr><button data-open="cv">Résumé</button><button data-open="work">Work</button><button data-open="contact">Contact</button>';
  if(page==='map')panel('CAREER QUEST　'+done.size+' / 6','My passport',
- '<p>Walk with ← → or A and D. Jump with Space or tap Jump. Tap the mission button to go straight to work, or walk right to the worksite. Solve the challenge and reach the flag. Optional stars reward tricky jumps. From Luleå onward, jump again in midair. Choose a world to restart it.</p>'+
+ '<p>Walk with ← → or A and D. Jump with Space or tap Jump. Tap the mission button to go straight to work, or walk right to the worksite. Solve the challenge to sprint to the flag. Optional stars reward tricky jumps. From Luleå onward, jump again in midair. Choose a world to restart it.</p>'+
  levels.map((l,i)=>'<button class="pass '+(done.has(i)?'done':'')+'" data-go="'+i+'"><span>'+(done.has(i)?'★ ':'0'+(i+1)+'　')+l.city+'</span><em>'+l.role+(done.has(i)?' · ★ '+best[i]+'/3':'')+'</em></button>').join('')+
  '<button data-tour class="next">Watch the whole tour</button>'+links);
  if(page==='story')panel('WORLD 0'+(level+1)+'　'+data.date,data.city,'<p><strong>'+data.role+' · '+data.org+'</strong></p><p>'+data.story+'</p><button class="next" data-resume>Back to game</button>'+links);
@@ -411,7 +415,7 @@ function openPage(page){
  if(page==='work')panel('BI · DATA · AUTOMATION','Selected work',work+links);
  if(page==='profile')panel('BI CONSULTANT · STOCKHOLM','Rikard Larsson','<p>I started as a carpenter, investigated payments with SQL in Malta and presented AI research in Bangkok. Today I build data solutions and automate repetitive work.</p><div class="reward">★ Explorer of the Year · Exsitec</div><button data-open="map" class="next">Career passport</button>'+links)
 }
-function closePanel(){leaveJob();clearTimeout(clearTimer);setAuto(false);dialog.close();if(x>=exit-3)x=exit-32}
+function closePanel(){leaveJob();clearTimeout(clearTimer);setAuto(false);dialog.close();if(x>=exit-3){job.dash=false;progress();x=exit-32}}
 $('#close').onclick=closePanel;dialog.oncancel=e=>{e.preventDefault();closePanel()};dialog.onclick=e=>{if(e.target===dialog)closePanel()};
 document.addEventListener('click',e=>{
  let button=e.target.closest('button');if(!button||transition)return;
@@ -422,15 +426,18 @@ document.addEventListener('click',e=>{
  if(button.id==='print')window.print();
  if(button.id==='pause'){clearTimeout(clearTimer);setAuto(false);button.remove()}
 });
-$('#auto').onclick=()=>{if(!transition){stop();setAuto(!auto);if(building)guide()}};
+$('#auto').onclick=()=>{if(!transition){stop();setAuto(!auto);if(speaking)cueStory();else if(building)guide()}};
 const controls={ArrowLeft:'left',ArrowRight:'right',KeyA:'left',KeyD:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump'};
 function press(k){
  if(dialog.open||transition||building)return;
- setAuto(false);target=null;$('#'+k).classList.add('down');
+ dismissSpeech();setAuto(false);job.dash=false;progress();target=null;$('#'+k).classList.add('down');
  if(k==='jump')jump();else keys.add(k)
 }
 function release(k){keys.delete(k);$('#'+k).classList.remove('down')}
 onkeydown=e=>{
+ if(speaking&&!dialog.open&&!transition&&['Space','Enter'].includes(e.code)&&!e.target.matches('button:focus-visible')){
+ e.preventDefault();if(!e.repeat)$('#speech').click();return
+ }
  let k=controls[e.code];if(building&&!dialog.open){
  if(e.code==='Escape'){leaveJob();setAuto(false);return}
  if(e.target.matches('button:focus-visible')&&e.code==='Space')return;
@@ -454,7 +461,7 @@ for(let b of document.querySelectorAll('#buttons button')){
 scene.onclick=e=>{
  if(transition)return;
  let rect=scene.getBoundingClientRect(),at=(e.clientX-rect.left)/rect.width*W+cam;
- stop();setAuto(false);
+ dismissSpeech();stop();setAuto(false);job.dash=false;
  if(building){setHook(at);return}
  if(!job.won&&Math.abs(at-worksite())<32){beginJob();return}
  target=Math.max(9,Math.min(job.won?exit:worksite(),at))
@@ -465,6 +472,37 @@ $('#task').onclick=$('#pointer').onclick=()=>{
  if(job.won)target=exit;
  else beginJob()
 };
+const lines=[
+ 'Hi, I’m Rikard Larsson. You’re playing my life! It’s 2016 and I’m a carpenter in Karlstad. Give me a hand?',
+ 'I moved to Malta for a support job. Four months into my time at Trustly, I was investigating payments with SQL.',
+ 'I headed north to study informatics. My thesis partner and I wanted to know how people build AI we can trust.',
+ 'At Exsitec, I built a tool that set up a data environment in under a minute. Over 20 customers used it.',
+ 'Remember my thesis? In 2024, I flew to Bangkok to present our AI research. One last rehearsal!',
+ 'Today I’m a BI consultant at Kolibri Vision. I love automating things. Even this tour can play itself.'
+];
+let speaking=false;
+function cueStory(){
+ clearTimeout(clearTimer);
+ if(auto)clearTimer=setTimeout(()=>{if(speaking&&auto&&!dialog.open)beginJob()},4200)
+}
+function dismissSpeech(){
+ if(!speaking)return;
+ speaking=false;clearTimeout(clearTimer);
+ $('#speech').hidden=$('#explore').hidden=true;
+ $('footer').classList.remove('telling');setAuto(auto)
+}
+function speak(){
+ speaking=true;
+ $('#speech').hidden=$('#explore').hidden=false;
+ $('footer').classList.add('telling');
+ $('#speaker').textContent='RIKARD  /  '+['CARPENTER','ANALYST','STUDENT','CONSULTANT','SPEAKER','AUTOMATOR'][level];
+ $('#line').textContent=lines[level];
+ $('#nextLine').textContent='Tap to '+data.task.toLowerCase();
+ c=$('#portrait').getContext('2d');r(0,0,30,30,data.sky[1]);r(0,24,30,6,data.hills[1]);hero(13,39);c=ctx;
+ setAuto(auto);cueStory()
+}
+$('#speech').onclick=()=>{if(speaking&&!transition){tone(524);beginJob()}};
+$('#explore').onclick=()=>{dismissSpeech();setAuto(false)};
 start(0);
 new ResizeObserver(()=>{resize();draw()}).observe(scene);
 requestAnimationFrame(frame)
