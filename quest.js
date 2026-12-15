@@ -233,7 +233,8 @@ function start(i){
  $('#bio').textContent=(i?'':'Karlstad · ')+data.role+' · '+data.org+' →';
  $('#level').textContent='0'+(i+1)+' / 06   '+data.city.toUpperCase()+'　★ 0/3';
  ending=false;$('main').classList.remove('ending');$('#outro').hidden=$('#finalActions').hidden=true;
- $('#door').innerHTML='<b>'+symbols[i]+'</b>'+doors[i]+' →';
+ $('#door').innerHTML=brand(i)+'<span aria-hidden="true">→</span>';
+ $('#door').setAttribute('aria-label','Enter '+doors[i]);
  $('#explore').textContent=touring?'The Lab →':'Explore on foot';
  progress();speak();title();resize()
 }
@@ -636,7 +637,10 @@ document.addEventListener('click',e=>{
 let touring=true,approach=false;
 const doors=['Skanska','Ferratum · Trustly','Luleå University','Exsitec','IEEE IEEM','Kolibri Vision'];
 const accents=['#255aac','#008983','#255584','#6253ac','#bd4560','#e38922'];
-const symbols=['SK','T','LTU','EX','IE','KV'];
+const marks=[['skanska'],['ferratum','trustly'],['ltu'],['exsitec'],['ieee'],['kolibri']];
+function brand(i){
+ return '<span class="marks m'+i+'" aria-hidden="true">'+marks[i].map(m=>'<img alt="" src="assets/'+m+(m==='trustly'?'.avif':'.svg')+'">').join('')+(i===5?'Kolibri Vision':i===4?'IEEM':'')+'</span>'
+}
 const doorX=()=>Math.round(Math.max(150,W*.77));
 function drawHouse(t){
  const a=doorX()-cam,b=floor,color=accents[level],h=[43,55,52,54,49,56][level];
@@ -682,7 +686,7 @@ $('#door').onclick=enter;
 function visit(){
  const proof=['My first summer on site','A promotion after four months','From a thesis to an international conference','Explorer of the Year · Exsitec','Bangkok · IEEE IEEM 2024','BI, AI and automation'][level];
  panel('0'+(level+1)+' / 06　'+data.city.toUpperCase()+'　'+data.date,doors[level],
- '<div class="room"><b>'+symbols[level]+'</b>'+data.role+'</div><h3>'+proof+'</h3><p>'+data.story+'</p>'+
+ '<div class="room">'+brand(level)+data.role+'</div><h3>'+proof+'</h3><p>'+data.story+'</p>'+
  '<button class="next" data-next>'+ (level===5?'Finish the walk': 'Walk to '+levels[level+1].city)+' →</button>'+
  (level===3?'<button data-open="deploy">Deployment case study</button>':'')+
  '<button data-open="lab">The Lab</button><button data-game>Arcade · '+data.task+'</button>')

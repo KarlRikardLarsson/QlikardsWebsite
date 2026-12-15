@@ -319,3 +319,46 @@ dialog:has(.projects){width:min(720px,94vw)}
 @media(max-width:370px){#brand svg{display:none}header{gap:6px}nav{font-size:12px}}
 @media(max-width:520px){.projects button{padding:10px;font-size:13px}.projects strong{font-size:16px}article:has(.projects){padding:28px 4%}#door{font-size:11px;gap:4px}#door b{font-size:11px;padding:4px}}
 @media(max-height:700px) and (orientation:portrait){.cover #bio{display:none}.cover #tagline{max-width:56vw;font-size:13px}.cover h1{width:48vw}}
+/* Brand signs use the original assets on contrasting backgrounds. */
+#door{background:#fff;gap:6px;padding:4px 7px;min-height:38px;cursor:pointer}
+#door:hover{background:#fff;box-shadow:0 3px var(--ink),0 0 0 4px var(--gold)}
+.marks{display:inline-flex;align-items:center;justify-content:center;gap:5px;font:bold 13px/1 Arial;white-space:nowrap;color:#171c28}
+.marks img{display:block;width:94px;height:24px;object-fit:contain}
+.m1{flex-direction:column;gap:3px;padding:2px 0}
+.m1 img{width:72px;height:15px}
+.m2{background:#04284c;border-radius:4px;padding:3px 6px}
+.m2 img{width:110px}
+.m4 img{width:62px}
+.m5 img{width:29px;height:28px}
+.room{background:white;flex-wrap:wrap}
+.room .marks{padding:5px 8px}
+.room .m1{flex-direction:row;gap:12px}
+#outro{display:flex;align-items:center;justify-content:center;gap:5vw;padding:3vh 6vw 10vh;background:linear-gradient(175deg,#0d193afc 5%,#101a3bf5 50%,#101a3be0 78%,transparent)}
+#outro[hidden]{display:none}
+#outro div{max-width:620px}
+#outro h2{font-size:clamp(34px,6.1vw,86px)}
+#headshot{flex:none;object-fit:cover;object-position:50% 25%;width:min(28vw,40vh,350px);height:min(32vw,48vh,400px);border:4px solid var(--butter);border-radius:8px;box-shadow:6px 6px var(--gold),10px 10px var(--ink);animation:develop .8s ease-out both}
+@keyframes develop{from{opacity:0;transform:translateY(12px) scale(.93)}to{opacity:1;transform:none}}
+@media(max-aspect-ratio:1/1){
+ #outro{flex-direction:column;gap:3vh;text-align:center;padding:1vh 6vw 6vh}
+ #outro h2{font-size:clamp(28px,5vh,46px);margin:1vh 0}
+ #outro p{margin:1vh 0 2vh}
+ #headshot{width:min(40vw,22vh);height:min(42vw,24vh)}
+ #door{padding:3px 5px;gap:4px}
+ .marks{font-size:11px}
+ .marks img{width:82px}
+ .m1 img{width:64px;height:14px}
+ .m2 img{width:91px}
+ .m4 img{width:52px}
+ .m5 img{width:23px}
+}
+@media(max-height:650px) and (orientation:portrait){
+ #outro{gap:10px;padding:5px 5vw 16px}
+ #headshot{width:16vh;height:16vh}
+ #outro p,#outro strong{font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #outro{padding:4px 6vw 12px}
+ #outro h2{font-size:26px}
+ #headshot{height:40vh;width:34vh}
+}
