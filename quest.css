@@ -299,3 +299,23 @@ footer.telling{display:grid;grid-template-columns:minmax(0,880px) auto;justify-c
  .cover h1{width:53vw;margin:3px 0}
  .cover #tagline{font-size:14px;max-width:90vw}
 }
+#door{position:absolute;z-index:2;transform:translate(-50%,-100%);background:var(--butter);color:var(--ink);border:2px solid;border-radius:6px;box-shadow:0 3px var(--ink);padding:4px 8px 4px 4px;display:flex;align-items:center;gap:7px;white-space:nowrap;font:bold clamp(12px,1.1vw,18px) Arial}
+#door b,.room b{background:var(--brand,#334398);color:white;padding:6px;font:bold 14px monospace;border-radius:3px}
+#door:after{content:'';position:absolute;bottom:-12px;left:45%;border:5px solid transparent;border-top-color:var(--ink)}
+#door:hover{background:var(--mint)}
+.labLink,#explore{color:var(--mint)}
+.room{display:flex;gap:12px;align-items:center;padding:12px;background:#d6e5fc;border-bottom:4px solid var(--ink)}
+.projects,.numbers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.projects button,.numbers b{margin:0;background:var(--ink);color:var(--butter);font:14px/1.35 Arial;text-align:left;padding:14px;border-radius:7px}
+.projects button:hover{background:#30496b;color:white;transform:translateY(-2px)}
+.projects strong,.numbers b{display:block;font:bold 18px/1.14 Arial}
+.projects strong{margin:8px 0}
+.projects small,.numbers small{display:block;font:bold 11px/1.3 monospace;letter-spacing:0}
+.numbers b{font-size:30px;color:var(--mint)}
+.numbers small{color:white}
+textarea{width:100%;height:130px;resize:vertical;padding:10px;font:15px/1.4 monospace;background:var(--ink);color:var(--mint);margin-top:8px}
+dialog:has(.projects){width:min(720px,94vw)}
+@media(max-width:850px){nav button.labLink{display:inline-block;margin-right:10px}#brand{font-size:16px}header{gap:9px;padding:0 3%}}
+@media(max-width:370px){#brand svg{display:none}header{gap:6px}nav{font-size:12px}}
+@media(max-width:520px){.projects button{padding:10px;font-size:13px}.projects strong{font-size:16px}article:has(.projects){padding:28px 4%}#door{font-size:11px;gap:4px}#door b{font-size:11px;padding:4px}}
+@media(max-height:700px) and (orientation:portrait){.cover #bio{display:none}.cover #tagline{max-width:56vw;font-size:13px}.cover h1{width:48vw}}

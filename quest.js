@@ -218,13 +218,14 @@ $('#sound').onclick=e=>{
 function notice(t){$('#toast').textContent=t;toastUntil=clock+1.85}
 function progress(){
  $('#task').textContent=job.dash?'✓ '+data.reward:job.won?'Reach the flag →':data.task+' →';
+ if(touring)$('#task').textContent='Enter '+doors[level]+' →';
  $('#task').classList.toggle('ready',job.won);
  $('#score').textContent=done.size+'/6'
 }
 function stop(){keys.clear();target=null;walk=false;vx=0;air=0;for(let el of document.querySelectorAll('.down'))el.classList.remove('down')}
-function setAuto(value){if(value&&!auto)automate();auto=value;$('#auto').textContent=auto?'Take over':speaking?'Watch my story ▶':'Auto-play';$('#auto').setAttribute('aria-pressed',auto)}
+function setAuto(value){if(value&&!auto)automate();auto=value;$('#auto').textContent=auto?'Take over':touring?'Watch arcade ▶':speaking?'Watch my story ▶':'Auto-play';$('#auto').setAttribute('aria-pressed',auto)}
 function start(i){
- stop();level=i;data=levels[i];dark=i===2||i===4||i===5;
+ approach=false;stop();level=i;data=levels[i];dark=i===2||i===4||i===5;
  stars.clear();boosted=false;
  $('#jump').textContent=level>=2?'Jump ↑↑':'Jump ↑';
  x=74;y=vy=0;face=1;cam=0;resetJob();clock=0;$('#toast').textContent='';
@@ -232,6 +233,8 @@ function start(i){
  $('#bio').textContent=(i?'':'Karlstad · ')+data.role+' · '+data.org+' →';
  $('#level').textContent='0'+(i+1)+' / 06   '+data.city.toUpperCase()+'　★ 0/3';
  ending=false;$('main').classList.remove('ending');$('#outro').hidden=$('#finalActions').hidden=true;
+ $('#door').innerHTML='<b>'+symbols[i]+'</b>'+doors[i]+' →';
+ $('#explore').textContent=touring?'The Lab →':'Explore on foot';
  progress();speak();title();resize()
 }
 function floors(){
@@ -246,9 +249,10 @@ function jump(){
  else if(level>=2&&!boosted){boosted=true;vy=215;tone(620)}
 }
 function tick(dt){
+ if(touring)return stroll(dt);
  clock+=dt;
  if(clock>toastUntil)$('#toast').textContent='';
- let dir=Number(keys.has('right'))-Number(keys.has('left'));
+ if(touring&&approach)target=doorX();let dir=Number(keys.has('right'))-Number(keys.has('left'));
  const dest=job.won?exit:worksite();
  if(auto||job.dash)target=dest;
  if(target!==null){
@@ -294,7 +298,7 @@ function star(a,b){
 }
 function draw(){
  let t=reduced?0:clock;
- cam=Math.round(Math.max(0,Math.min(x-Math.max(74,W*.32),exit-W*.57)));
+ cam=touring?0:Math.round(Math.max(0,Math.min(x-Math.max(74,W*.32),exit-W*.57)));
  if(building)cam=Math.round(696-W*.5);
  c.drawImage(sky,-Math.floor(cam*.18),0);if(!level)for(let j=0;j<4;j++){let cx=(j*W/4+t*4)%(W+58)-48,cy=H*(.07+j*.049);r(cx,cy,33,3,cream);r(cx+6,cy-3,13,4,cream)}c.drawImage(town,-Math.floor(cam*.4),0);
  for(let i=0;i<6;i++){
@@ -311,14 +315,16 @@ function draw(){
  }
  }
  for(let [a,w,h] of floors()){
- if(!level&&a>640||building)continue;
+ if(touring||!level&&a>640||building)continue;
  r(a-cam,floor-h,w,8,ink);r(a-cam+1,floor-h,w-2,3,level===2?cream:gold);
  for(let j=4;j<w-3;j+=8)r(a+j-cam,floor-h+4,3,2,'#826055')
  }
- for(let [i,a] of [215,438,688].entries())if(!building&&!stars.has(i))star(a-cam,floor-16-starHeight(i)+Math.sin(t*4)*2);
- if(!job.won&&!building)drawStation(worksite()-cam,floor);
+ for(let [i,a] of [215,438,688].entries())if(!touring&&!building&&!stars.has(i))star(a-cam,floor-16-starHeight(i)+Math.sin(t*4)*2);
+ $('#door').hidden=!touring||ending||transition;
+ if(touring&&!ending)drawHouse(t);
+ if(!touring&&!job.won&&!building)drawStation(worksite()-cam,floor);
  if(building){ if(clock>toastUntil)$('#toast').textContent='';drawCrane()}
-if(level===4){
+if(!touring&&level===4){
  for(let j=0;j<17;j++){
  let a=663+j*5-cam,b=floor-4+Math.round(Math.sin(j+t*4)*2);
  oval(a,b,3,3,ink);r(a-2,b+2,5,6,ink)
@@ -327,9 +333,10 @@ if(level===4){
  r(755-cam+j*15,floor-35,9,-(j+1)*5,[mint,blue,gold][j])
  }
 }
-let gate=exit-cam;
+if(!touring){let gate=exit-cam;
  r(gate,floor-58,3,58,ink);r(gate+1,floor-58,1,58,cream);
  for(let j=0;j<24;j++)r(gate+3+j,floor-57+Math.sin(t*4+j*.25)*2,1,15,job.won?mint:red);
+ }
  let px=Math.round(x)-cam,py=floor-Math.round(y);
  if(job.dash&&!reduced){
  const age=clock-job.launch;
@@ -349,7 +356,7 @@ let gate=exit-cam;
  const tx=(job.won?exit:worksite())-cam;
  let pointer=$('#pointer'),tag=$('#tag'),caption=$('#caption');
  tag.hidden=walk||x!==74||y>0;tag.style.left=px/W*100+'%';tag.style.top=(py-41)/H*100+'%';
- pointer.hidden=building||speaking||job.dash;$('#craneHelp').hidden=!building;
+ pointer.hidden=touring||building||speaking||job.dash;$('#craneHelp').hidden=!building;
  pointer.classList.toggle('back',tx>W-45);
  pointer.textContent=job.won?'EXIT →':data.task+' →';
  pointer.style.left=Math.max(.24,Math.min(.73,tx/W))*100+'%';
@@ -381,7 +388,7 @@ const cv=`<p><strong>Business intelligence consultant · Stockholm, Sweden</stro
 <h3>Technical skills and languages</h3>
 <p>Qlik Sense and Cloud · SQL · PostgreSQL · Azure SQL · Microsoft Fabric · dbt · Python · REST APIs · Azure DevOps · Qlik Automate<br>Swedish and English, fluent</p>`;
 $('#paper').innerHTML='<h1>Rikard Larsson</h1>rikard.larsson@kolibrivision.se · linkedin.com/in/kr-larsson · qlikard.com'+cv;
-const work=`<h3>One click, under a minute</h3><p>At Exsitec I built a Qlik Automate workflow that installed apps, connections, scripts, automations and version control together. More than 20 customers used it.</p>
+const work=`<div class="numbers"><b>900+<small>apps in one environment</small></b><b>100M+<small>rows per month</small></b><b>&lt;60s<small>for ETL setup</small></b><b>20+<small>customers using it</small></b></div><div class="reward">★ Explorer of the Year · Exsitec<br>★ AI research speaker · Bangkok 2024</div><button data-open="lab" class="next">Explore The Lab →</button><h3>One click, under a minute</h3><p>At Exsitec I built a Qlik Automate workflow that installed apps, connections, scripts, automations and version control together. More than 20 customers used it.</p>
 <h3>900+ apps</h3><p>I maintained reusable templates for a Qlik OEM environment processing hundreds of millions of rows per month. A change to a shared template could affect many apps.</p>
 <h3>What I build independently</h3><p>I write about automated app reviews and run performance experiments. In 45 timed tests on 10 million rows, just 0.27 seconds separated three Qlik filters.</p>
 <a href="posts/match-vs-equals-benchmark.html">Benchmark →</a><a href="posts/cicd-checks-qlik-automate.html">App reviews →</a>
@@ -417,14 +424,18 @@ function travel(i,earned=false){
 function openPage(page){
  if(transition)return;
  leaveJob();setAuto(false);
+ if(page==='inside')return visit();
+ if(page==='lab')return showLab();
+ if(page==='review')return review();
+ if(Object.hasOwn(essays,page)){const [name,intro,detail,extra]=essays[page];return panel('THE LAB　/　RIKARD LARSSON',name,'<p>'+intro+'</p><p>'+detail+'</p>'+extra+backLab)}
  const links='<hr><button data-open="cv">Résumé</button><button data-open="work">Work</button><button data-open="contact">Contact</button>';
  if(page==='interview')interviewPanel();
  if(page==='cellar')panel('SECRET ROOM  /  BELOW STREET LEVEL','The archives','<div class="library">▥ ▤ ▥ ▥ ▤ ▥ ▥ ▤</div><p>Before this was a game, I wrote about Qlik. Here are a few notes from the workshop.</p><a href="posts/match-vs-equals-benchmark.html">Filter benchmark</a><a href="posts/cicd-checks-qlik-automate.html">Automated reviews</a><a href="writing.html">All writing</a><button data-resume>Back upstairs ↑</button>');
  if(page==='factory')factory();
  if(page==='map')panel('CAREER QUEST　'+done.size+' / 6','My passport',
- '<button data-open="factory" class="next">Software factory</button><button data-go="0">Restart from Karlstad</button><p>Play all six missions by hand to set a time. '+(pb?'Personal best '+seconds(pb):'The clock starts when you play.')+(hiddenBot?' · ★ I automated myself':'')+'</p><p>Walk with ← → or A and D. Jump with Space or tap Jump. Tap the mission button to go straight to work, or walk right to the worksite. Solve the challenge to sprint to the flag. Optional stars reward tricky jumps. From Luleå onward, jump again in midair. Choose a world to restart it.</p>'+
+ '<button data-open="lab" class="next">The Lab</button><button data-go="0">Restart from Karlstad</button><p>Tap a company sign to walk inside. For a timed run, choose Arcade. '+(pb?'Personal best '+seconds(pb):'The clock starts when you play.')+(hiddenBot?' · ★ I automated myself':'')+'</p><p>Walk with ← → or A and D. Press E to enter. Skip to any chapter below.</p>'+
  levels.map((l,i)=>'<button class="pass '+(done.has(i)?'done':'')+'" data-go="'+i+'"><span>'+(done.has(i)?'★ ':'0'+(i+1)+'　')+l.city+'</span><em>'+(done.has(i)?medals[i]:l.role)+(done.has(i)?' · ★ '+best[i]+'/3':'')+'</em></button>').join('')+
- '<button data-tour class="next">Watch the whole tour</button>'+links);
+ '<button data-tour class="next">Watch arcade</button><button data-arcade>Play arcade</button>'+links);
  if(page==='story')panel('WORLD 0'+(level+1)+'　'+data.date,data.city,'<p><strong>'+data.role+' · '+data.org+'</strong></p><p>'+data.story+'</p><button class="next" data-resume>Back to game</button>'+links);
  if(page==='cv')panel('RÉSUMÉ','Rikard Larsson',downloadCV+'<button id="print">Print</button>'+contact+cv+'<button data-open="work">Selected work →</button>');
  if(page==='contact')panel('STOCKHOLM, SWEDEN','Let’s talk.','<p>Have a reporting problem, an automation idea or a role you think I’d enjoy?</p>'+contact);
@@ -437,20 +448,21 @@ document.addEventListener('click',e=>{
  let button=e.target.closest('button');if(!button||transition)return;
  if(button.dataset.open)return openPage(button.dataset.open);
  if(button.hasAttribute('data-resume'))return closePanel();
- if(button.hasAttribute('data-tour')){setAuto(true);return travel(0)}
- if(button.dataset.go!==undefined)return travel(+button.dataset.go);
+ if(button.hasAttribute('data-tour')){touring=false;setAuto(true);return travel(0)}
+ if(button.dataset.go!==undefined){touring=true;return travel(+button.dataset.go)}
  if(button.id==='print')window.print();
  if(button.id==='pause'){clearTimeout(clearTimer);setAuto(false);button.remove()}
 });
-$('#auto').onclick=()=>{if(!transition){stop();setAuto(!auto);if(speaking)cueStory();else if(building)guide()}};
+$('#auto').onclick=()=>{if(!transition){if(touring){touring=false;setAuto(true);return travel(0)}stop();setAuto(!auto);if(speaking)cueStory();else if(building)guide()}};
 const controls={ArrowLeft:'left',ArrowRight:'right',KeyA:'left',KeyD:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump'};
 function press(k){
  if(ending||dialog.open||transition||building)return;
- dismissSpeech();setAuto(false);job.dash=false;progress();target=null;$('#'+k).classList.add('down');
+ approach=false;dismissSpeech();setAuto(false);job.dash=false;progress();target=null;$('#'+k).classList.add('down');
  if(k==='jump')jump();else keys.add(k)
 }
 function release(k){keys.delete(k);$('#'+k).classList.remove('down')}
 onkeydown=e=>{
+ if(dialog.open)return;
  if(speaking&&!dialog.open&&!transition&&['Space','Enter'].includes(e.code)&&!e.target.matches('button:focus-visible')){
  e.preventDefault();if(!e.repeat)$('#speech').click();return
  }
@@ -479,17 +491,19 @@ scene.onclick=e=>{
  let rect=scene.getBoundingClientRect(),at=(e.clientX-rect.left)/rect.width*W+cam;
  dismissSpeech();stop();setAuto(false);job.dash=false;
  if(building){setHook(at);return}
+ if(touring){if(at>=doorX()-41)return enter();target=Math.max(12,at);return}
  if(!job.won&&Math.abs(at-worksite())<32){beginJob();return}
  target=Math.max(9,Math.min(job.won?exit:worksite(),at))
 };
 $('#task').onclick=$('#pointer').onclick=()=>{
  if(transition||building||dialog.open)return;
+ if(touring)return enter();
  stop();setAuto(false);
  if(job.won)target=exit;
  else beginJob()
 };
 const lines=[
- 'Hi, I’m Rikard Larsson. You’re playing my life! It’s 2016 and I’m a carpenter in Karlstad. Give me a hand?',
+ 'I’m Rikard. I started out building houses. Today I build intelligent systems. Walk with me from Karlstad to Stockholm.',
  'I moved to Malta for a support job. Four months into my time at Trustly, I was investigating payments with SQL.',
  'I headed north to study informatics. My thesis partner and I wanted to know how people build AI we can trust.',
  'At Exsitec, I built a tool that set up a data environment in under a minute. Over 20 customers used it.',
@@ -514,12 +528,12 @@ function speak(){
  $('footer').classList.add('telling');
  $('#speaker').textContent='RIKARD  /  '+['CARPENTER','ANALYST','STUDENT','CONSULTANT','SPEAKER','AUTOMATOR'][level];
  $('#line').textContent=lines[level];
- $('#nextLine').textContent=level===0?'Play my story':'Tap to '+data.task.toLowerCase();
+ $('#nextLine').textContent=touring?'Walk into '+doors[level]+' →':level===0?'Play my story':'Tap to '+data.task.toLowerCase();
  c=$('#portrait').getContext('2d');r(0,0,30,30,data.sky[1]);r(0,24,30,6,data.hills[1]);hero(13,39);c=ctx;
  setAuto(auto);cueStory()
 }
-$('#speech').onclick=()=>{if(speaking&&!transition){if(!level&&!auto)runStart=performance.now();tone(524);beginJob()}};
-$('#explore').onclick=()=>{if(!level&&!auto)runStart=performance.now();dismissSpeech();setAuto(false)};
+$('#speech').onclick=()=>{if(speaking&&!transition){if(touring)return enter();if(!level&&!auto)runStart=performance.now();tone(524);beginJob()}};
+$('#explore').onclick=()=>{if(touring)return openPage('lab');if(!level&&!auto)runStart=performance.now();dismissSpeech();setAuto(false)};
 const medals=['Built from scratch','Promoted in four months','Bachelor’s degree','Explorer of the Year','International AI speaker','Automation architect'];
 const records=['I worked as a carpenter at Skanska.','At Trustly, I moved from payment support to SQL investigations.','I graduated in Informatics from Luleå University of Technology.','Exsitec recognised my work on new ways to solve problems.','I presented our research at IEEE IEEM in Bangkok.','I build BI solutions and experiment with AI agents.'];
 const downloadCV='<a class="next" download="Rikard-Larsson-CV.pdf" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAobWFpbHRvOnJpa2FyZC5sYXJzc29uQGtvbGlicml2aXNpb24uc2UpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgNDQgNzI3IDE5MyA3NDMgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vd3d3LmxpbmtlZGluLmNvbS9pbi9rci1sYXJzc29uLykKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAxOTQgNzI3IDM0OSA3NDMgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vcWxpa2FyZC5jb20vKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDM1MCA3MjcgNDIwIDc0MyBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKNyAwIG9iago8PAovQW5ub3RzIFsgNCAwIFIgNSAwIFIgNiAwIFIgXSAvQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUgODQyIF0gL1BhcmVudCAxMCAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAvUGFnZQo+PgplbmRvYmoKOCAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDEwIDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKOSAwIG9iago8PAovQXV0aG9yIChSaWthcmQgTGFyc3NvbikgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIxNDIxMzEyOCswMScwMCcpIC9DcmVhdG9yIChhbm9ueW1vdXMpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIxNDIxMzEyOCswMScwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0ICh1bnNwZWNpZmllZCkgL1RpdGxlIChSaWthcmQgTGFyc3NvbiB8IEJ1c2luZXNzIGludGVsbGlnZW5jZSBhbmQgYXV0b21hdGlvbikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iagoxMCAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDcgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxMSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxODQwCj4+CnN0cmVhbQpHYXVISzlsbyZJJkFANy5tJzA4cj4sNF07Z2FeTFNVSU1bMztzcSJLXFxKbikwbktCLyE5TC9vXigxNDc7Oz0uNlZqXmUhUjVANHJnWUs+VyhHVz5mTT5fWS8rWmMrP2tzXDljNkYtajdCcEAlXjZNXXRCZUYnYE5JXDM+b21XSHUiNzdrcUxPb2FoLylpN1hDRUNTVihfZz1QcFMvLSYjYCJXWmJZaGMuU08kQiU+bD8/IzBtcFlyYylZS1RVbmMtKiJQLD9hcEIvSkFpOlVlbENrckRKKjJGYmZcQyVkQnFEciNJI2gmQFZaayRXPCRkbFoyRE5dbHIuUF5JdUxYUTAlPV0uOm5RR3U7cmBIQnE+UmozLkBIUGdfJmptcTElTGlHOldpYF9BMVdObyVPPzo5TT05bTY2VSlpWVYhKUpoUGpUJnJHUGlZQTVHYUhYNiJnO15pUyU6ODNuZTUtSktyV20sNig6WTVIPT1cR0FVR1NhLWNFO1VoJXJzaTJAVDZiJFhIO0pvXiYhXkdKSTtMSVVOP1FLdSMyYjtTWFgsYTY8U0NKbzhZOWQ5LzBHbjMsYkU7TEFbRzxVL2tjWDNBcCg7LWUuQGdiQF5UMlRCKTI/KW9GaEFAW1JdOUIwOCtYKiZXS0EkMllXJE84bztJQHBON2VFYzYtSi8oOUZpPy5nTC43YW0+I0shNSU/LS5sXThXWiw8L0pfa1krZ2BMVT11QUpEIS5jNixcLGw/KXBaajsjVnRWTF5gJisjaiNfZldqTlFhaFs8Yl5PJGA9XlY7aVFcX1otSj9JOC80KG5mZz9AbitJVz9caUk9QV1cWT4odD9EWEJvZ0RtRzNoTC88Z0UhOSZ0OVhPJXQpWUtJOCFJSV5HL2tJXXIuWnNGUW5JZVJOKTVVISYkZWJsXD9uTD9WRyRWcSoyS2BGVzomY0hsZ2teZzAhTlkjOy4pZmkyRHNqaTplK0ZETWFMPXIxayQsXFlfQ0UkRlNiNmM2dS4uKjMycEklYCdldCFoJWJdbUUzR0M0SCppPGklWkgpIlxRVU9xPmZjUU9ca11qN09RTHRAWz9aIkk0ZmAvPG1tSy9IR0hzbidSJElPako9TkIoN0EnJT5EbkU6Xi1hb1Q4cDxQWzMvYzxmIik5LV1RPzAzW0IyY3ErSVRxajQzRnFOLkxPQCg2JGkiam4iLCxDXkMvX1ljUjIrM0ciKTZCcFcwIV4sRV9xLU9WWUx1Kl9xLjBuMG0qdFlmcj4yPFRRZV5PLzAranI/Ym8wdTByLFRTJmQzQClecFNvYzYnNCJCOzswUHQ0XHBFMURnTTJXWTdDIktqRysvUW9lbmVpaC9pWjhyYCxeOCVyXUg/Rl9wNHRTREM3IjtRJj9ILS9gVjUzJWUpY0JdJGpVYWZDdCojMzdpRiFfLXMtNyRRTCpUOkAmWCYkRjxsJHJwMypTUyhyXDR0MysqXCciU2hMPkc5VlJYcD4tSlAzLSdYbixFZlRaPGpmQ3FLLC8sbmpeYmE0UU8paS9TMiZFPSMvKz81JWkqb2RsKCk4UzhzPC5lXzVxKV0iPFZcLXNaWDFMQDRwPDxDaCk3bU1vc0cwRT9yIywvYT07PVAqMmQxcTpZNHImM0o0aSVlO1krMzU2Tyh1RUdpYyhbQzdRSkpvImdXXSxmMWdmVSQnUkcwPXRCY042UyZYK3EtUiVpQEglc2ZgV0E3M1VDKjMjRSNTUlNZKmBGTiJqYUtJZGdiRCJrO3Q6MXEhTWM2MWJeNSFdVExBajwmMV05UGx1PW0tVTRsKkw2Y2tyMigiWjlkdWE5ZjdaRFJpOy9iOSw3RlQzV1V0LyVxSDRpSC9va0EtajRmZm1vNF80TDIiaEpGOXFhXj1vKj8mLmVCJSFjS0YuREpIR0k7Wmg6UW9DLkdnRWBeKFMhXlg+QUQ6PWpGUFk1QGgrN11BTyFQbGhpNUxoQDxkMnFbcz0pSERiJzhWbD1Rcl5mXmgzUUhzTy9ETjYxMGJYXXFyPTtsOzlXLXBzK1ZuWys+OWdtOWk5WlpSYU4nIWVRJCVFRy5hNjNlZk9aOE5pP0lNTVRhN043LG05UFZDLkcxKT87QUVARyxdNkR1dEtoaSNfZ3BiLkZLamgvNWg6Ky1FSkVBMjonKHBaWi9NIyUmPCxmTmxXXiRMOistKTE4KmVeLDJXUk1Qbkx1RWElMFBBXHFnbXJBcis/TUQ6aV0lKzg6OChQKkE1TSZ1ZztKKG8uNk1yKF9zPkxYaUZRPThlXUJYaSFUKm5jL29nL3VVP11lOmYhZyg0aldxPCgycDBkTGs1SUNNJylxSSVFaTFSdVldUl4jPT1KN15dPTFuVVtrImlRQjE0ZHRrX21sVnEyKzA/NVdTIz5rbltSXzZJYC5DSmQmPC8vJG5lXkVrKW1vNSw5Uj5xJjlxbUlUdX4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTIKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA0OTAgMDAwMDAgbiAKMDAwMDAwMDY2MSAwMDAwMCBuIAowMDAwMDAwODEzIDAwMDAwIG4gCjAwMDAwMDEwMzggMDAwMDAgbiAKMDAwMDAwMTEwNyAwMDAwMCBuIAowMDAwMDAxNDE4IDAwMDAwIG4gCjAwMDAwMDE0NzggMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NjM5NjA2NDEyZTIxMGVhMjc5N2E2N2QyNTgzZDA0MDE+PDYzOTYwNjQxMmUyMTBlYTI3OTdhNjdkMjU4M2QwNDAxPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA5IDAgUgovUm9vdCA4IDAgUgovU2l6ZSAxMgo+PgpzdGFydHhyZWYKMzQxMAolJUVPRgo=">Download CV ↓</a>';
@@ -548,7 +562,7 @@ function endingScene(){
  $('#endStamp').textContent='2026  /  STOCKHOLM'+result;
  $('#outro').hidden=false;
  $('#finalActions').hidden=false;
- $('#finalActions').innerHTML='<a href="mailto:rikard.larsson@kolibrivision.se">Hire Rikard ↗</a>'+downloadCV+'<button data-go="0">Replay ↺</button><button data-open="map">Awards ★</button>';
+ $('#finalActions').innerHTML='<a href="mailto:rikard.larsson@kolibrivision.se">Hire Rikard →</a>'+downloadCV+'<button data-go="0">Replay ↺</button><button data-open="map">Awards ★</button>';
  $('#toast').textContent='';$('#pointer').hidden=true;
  $('#finalActions a').focus({preventScroll:true})
 }
@@ -557,7 +571,7 @@ function special(t){
  if(runStart!==null)$('#watch').textContent='◷ '+seconds(performance.now()-runStart);
  for(let [id,pos] of [['mentor',158],['hatch',303]]){
  const el=$('#'+id),a=pos-cam;
- el.hidden=speaking||building||job.won||a<13||a>W-12;
+ el.hidden=ending||touring||speaking||building||job.won||a<13||a>W-12;
  if(el.hidden)continue;
  el.style.left=a/W*100+'%';el.style.top=(floor-(id==='mentor'?32:0))/H*100+'%';
  if(id==='mentor'){
@@ -566,7 +580,7 @@ function special(t){
  r(a+3,floor-12,7,9,cream);r(a+4,floor-9,5,1,ink)
  }
  }
- if(!ending&&level===3&&(job.dash||speaking)){
+ if(!touring&&!ending&&level===3&&(job.dash||speaking)){
  const ax=W*.7,ay=floor-41;
  for(let j=0;j<3;j++){
  let a=ax+j*15;
@@ -601,8 +615,8 @@ function factory(index=0,step=0){
  const chips=['Data','Review','Report'].map((name,i)=>'<div class="'+(step>=[1,2,4][i]?'online':'')+'"><i></i>'+name+'</div>').join('');
  const rows=(step<4?model.input:unique).map(([id,n],i)=>'<div class="sample '+(step>=2&&step<4&&i===2?'repeat':'')+'">'+model.label+' '+id+'<span style="width:'+n/Math.max(...unique.map(row=>row[1]))*48+'%"></span><b>'+value(n)+'</b></div>').join('');
  const body='<div class="agents">'+chips+'</div><div class="report"><b>'+model.title+'</b>'+rows+'</div><p role="status">'+info[step]+'</p>'+
- (step===0?button(index,1,'Run '+model.title.toLowerCase())+button(1-index,0,'Switch brief'):step===3?button(index,4,'Keep one copy'):step===5?button(1-index,0,'Try another brief')+(job.factory?button(index,6,'Finish story →'):'<button data-resume>Back to game</button>'):'')+
- (job.factory?'<button data-assist>'+(auto?'Take over':'Auto-play')+'</button>':'');
+ (step===0?button(index,1,'Run '+model.title.toLowerCase())+button(1-index,0,'Switch brief'):step===3?button(index,4,'Keep one copy'):step===5?button(1-index,0,'Try another brief')+(job.factory?button(index,6,'Finish story →'):backLab):'')+
+ (job.factory?'<button data-assist>'+(auto?'Take over':'Auto-play')+'</button>':step===0?'<button data-open="thinking">Why human review?</button>':'');
  panel('STOCKHOLM  /  SIMULATION WITH SAMPLE DATA','Software factory',body);
  if([1,2,4].includes(step)||auto&&job.factory){
  factoryTimer=setTimeout(()=>advanceFactory(index,step+1),step===3||step===5?1550:650)
@@ -617,6 +631,98 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||transition)return;
  if(b.dataset.factory){setAuto(false);advanceFactory(...b.dataset.factory.split('-').map(Number))}
  if(b.hasAttribute('data-assist')){setAuto(!auto);factory(...job.factoryStage)}
+});
+
+let touring=true,approach=false;
+const doors=['Skanska','Ferratum · Trustly','Luleå University','Exsitec','IEEE IEEM','Kolibri Vision'];
+const accents=['#255aac','#008983','#255584','#6253ac','#bd4560','#e38922'];
+const symbols=['SK','T','LTU','EX','IE','KV'];
+const doorX=()=>Math.round(Math.max(150,W*.77));
+function drawHouse(t){
+ const a=doorX()-cam,b=floor,color=accents[level],h=[43,55,52,54,49,56][level];
+ c.save();c.translate(a,b);
+ r(-40,-h,80,h,ink);r(-37,3-h,74,h-4,level===1?'#ffd397':cream);
+ for(let i=0;i<5;i++)r(-37,-6-i*8,74,1,'#c79973');
+ if(level===0||level===2||level===4){
+ for(let j=0;j<20;j++){r(-45+2*j,-h-j,91-4*j,1,ink);if(j>2)r(-43+2*j,-h-j+2,87-4*j,1,level===0?'#c95439':color)}
+ r(-44,-h-3,89,3,level===2?cream:gold)
+ }else{
+ r(-43,-h-4,86,8,ink);r(-41,-h-2,82,4,color);r(-33,-h-10,15,6,ink);r(-31,-h-8,11,4,'#8199ba')
+ }
+ for(let side of [-1,1]){
+ let n=side*24;
+ for(let j=0;j<(h>47?2:1);j++){
+ let m=-26-j*19;r(n-8,m,16,16,ink);r(n-6,m+2,12,12,dark?gold:blue);r(n-1,m,2,16,ink);r(n-8,m+7,16,2,ink);r(n-9,m+15,18,2,color)
+ }
+ r(n-10,-9,20,6,'#25745e');r(n-7,-11,11,5,'#58ae5e');r(n-9,-4,18,4,ink)
+ }
+ r(-11,-31,22,31,ink);r(-9,-29,18,29,Math.abs(doorX()-x)<23?gold:color);r(-6,-26,12,11,cream);r(5,-11,2,3,ink);
+ r(-14,-35,28,5,ink);r(-12,-34,24,2,gold);r(-14,-2,28,3,ink);
+ c.restore();
+ const sign=$('#door');
+ sign.style.left=Math.min(.762,a/W)*100+'%';sign.style.top=((b-h-25+Math.sin(t*3)*2)/H*100)+'%';
+ sign.style.setProperty('--brand',color)
+}
+function stroll(dt){
+ clock+=dt;
+ if(touring&&approach)target=doorX();let dir=Number(keys.has('right'))-Number(keys.has('left'));
+ if(target!==null){dir=Math.sign(target-x);if(Math.abs(target-x)<3){target=null;dir=0}}
+ walk=!!dir;if(dir)face=dir;
+ x=Math.max(12,Math.min(doorX(),x+dir*dt*188));vy-=455*dt;y=Math.max(0,y+vy*dt);if(!y)vy=air=0;
+ if(x<doorX()-8)job.outside=false;
+ if(x>=doorX()-3&&(!job.outside||approach)){
+ approach=false;job.outside=true;y=0;stop();tone(655);openPage('inside')
+ }
+}
+function enter(){
+ if(transition||ending||dialog.open)return;
+ dismissSpeech();stop();setAuto(false);approach=true;target=doorX()
+}
+$('#door').onclick=enter;
+function visit(){
+ const proof=['My first summer on site','A promotion after four months','From a thesis to an international conference','Explorer of the Year · Exsitec','Bangkok · IEEE IEEM 2024','BI, AI and automation'][level];
+ panel('0'+(level+1)+' / 06　'+data.city.toUpperCase()+'　'+data.date,doors[level],
+ '<div class="room"><b>'+symbols[level]+'</b>'+data.role+'</div><h3>'+proof+'</h3><p>'+data.story+'</p>'+
+ '<button class="next" data-next>'+ (level===5?'Finish the walk': 'Walk to '+levels[level+1].city)+' →</button>'+
+ (level===3?'<button data-open="deploy">Deployment case study</button>':'')+
+ '<button data-open="lab">The Lab</button><button data-game>Arcade · '+data.task+'</button>')
+}
+const projects=[
+ ['review','Auto-review a Qlik app','Published method','Run checks and prevent duplicate issues.'],
+ ['deploy','One-click deployment','Exsitec · 20+ customers','Set up a Qlik Cloud environment in under a minute.'],
+ ['factory','Software factory','Interactive model','Catch a duplicate before it reaches a report.'],
+ ['bot','My automation bot','Personal experiment','Decide which tasks to delegate and which to review.'],
+ ['site','Behind this world','Live project','See how I test an AI-assisted build.'],
+ ['bench','What runs faster?','45 timed tests','Compare filters across 10 million rows.']
+];
+function showLab(){
+ panel('RIKARD LARSSON　/　PROJECTS','The Lab','<p>I start with a task I keep repeating. Then I decide what a machine can check and where I still want a person involved.</p><div class="projects">'+projects.map(([id,name,kind,desc],i)=>'<button data-open="'+id+'"><small>0'+(i+1)+'　'+kind+'</small><strong>'+name+' →</strong>'+desc+'</button>').join('')+'</div><button data-open="thinking">How I think about agents →</button><button data-open="work">Career highlights</button>')
+}
+const backLab='<button data-open="lab">← The Lab</button>';
+const note='<a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence" target="_blank" rel="noopener">Read the Grok article →</a>';
+const essays={
+ thinking:['What should an agent own?','Grok’s article on rethinking software development made me think about a familiar data problem. A report can run perfectly and still count an order twice.','I’d put the definition of a sale next to the code, give the agent a sample with a duplicate, and make it show the result. A person still has to decide whether two similar orders really are the same sale.','<button class="next" data-open="factory">Try the example →</button>'+note],
+ deploy:['One click, under a minute','Every new customer needed a working data environment. At Exsitec I built a Qlik Automate workflow to set up the parts together.','More than 20 customers used it. In a separate automation I connected Qlik and Azure APIs to save about 30 minutes per project.','<div class="reward">Connections → apps → ETL scripts → automations → version control</div>'],
+ bot:['What I give Grok Bot','I experiment with Grok Bot for research and routine tasks. My rule is to start with one small job I can check.','For a research brief, I want source links next to each claim. I’d automate gathering and grouping them, then read the original sources before sharing a conclusion.','<button data-open="thinking">My approach to agents →</button>'],
+ site:['A portfolio you can walk through','I used AI to help turn my old technical blog into this pixel world. The interesting challenge was making it useful even if you have no time to play.','I test the journey at multiple screen sizes and simulate the game from start to finish. A real example of why visual checks matter? On the first phone layout the crane ran right through my surname.','<button data-open="map">Explore the worlds</button>'],
+ bench:['A quarter of a second','I tried three Qlik filters on ten million rows. After 45 timed tests, the difference was just 0.27 seconds.','For that workload, I’d choose the version the next developer can understand. A different dataset deserves its own test.','<a href="posts/match-vs-equals-benchmark.html">Read the benchmark →</a>']
+};
+let issue=false;
+function review(){
+ panel('THE LAB　/　LOCAL SIMULATION','Check a published app','<p>Publishing triggers a review. Edit the sample script, then run a check for an early exit. Run it twice to see how I handle repeat findings.</p><label for="scriptBox">Sample reload script</label><textarea id="scriptBox" spellcheck="false">Sales: LOAD * FROM Sales.qvd (qvd);\nEXIT SCRIPT;\nCustomers: LOAD * FROM Customers.qvd (qvd);</textarea><button class="next" id="checkApp">Run check →</button><button id="repair">Remove exit</button><div class="reward" role="status" id="finding">Waiting for a run</div><p>This checks a standalone EXIT SCRIPT line locally. It never publishes an app or writes to GitHub.</p><a href="posts/cicd-checks-qlik-automate.html">My full workflow →</a>'+backLab);
+ issue=false;
+ $('#checkApp').onclick=()=>{
+ const failed=/^\s*EXIT\s+SCRIPT\s*;\s*$/im.test($('#scriptBox').value);
+ $('#finding').textContent=failed?(issue?'Already reported · No duplicate created':'Early exit detected · Mock issue #1 opened'):'Check passed · No early exit found';
+ if(failed)issue=true;tone(failed?240:740)
+ };
+ $('#repair').onclick=()=>{$('#scriptBox').value=$('#scriptBox').value.replace(/^[ \t]*EXIT\s+SCRIPT[ \t]*;[ \t]*$/gim,'');$('#checkApp').click()}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||transition)return;
+ if(b.hasAttribute('data-next')){dialog.close();if(level===5){endingScene();return}travel(level+1)}
+ if(b.hasAttribute('data-game')){dialog.close();touring=false;$('#door').hidden=true;progress();beginJob()}
+ if(b.hasAttribute('data-arcade')){touring=false;travel(0)}
 });
 
 start(0);
