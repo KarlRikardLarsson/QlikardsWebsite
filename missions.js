@@ -26,6 +26,7 @@ function cancelTimers(){
  clearTimeout(robotTimer);clearTimeout(guideTimer);clearTimeout(showTimer)
 }
 function leaveJob(){
+ clearTimeout(factoryTimer);if(job)job.factory=false;
  cancelTimers();
  if(!job)return;
 
@@ -192,7 +193,7 @@ function runBot(){
  job.pc=0;tone(166);renderJob();return
  }
  job.visited.push(job.bot);job.bot=next;job.pc++;tone(370+job.pc*22);renderJob();
- if(next===4){robotTimer=setTimeout(()=>win('Bot connected to the server.'),180);return}
+ if(next===4){robotTimer=setTimeout(()=>{job.factory=true;job.busy=false;factory()},180);return}
  robotTimer=setTimeout(step,155)
  }
  robotTimer=setTimeout(step,155)
@@ -233,7 +234,7 @@ function solveStep(){
 }
 function guide(){
  clearTimeout(guideTimer);
- if(!auto||(!building&&!playing)||job.busy)return;
+ if(job.factory||!auto||(!building&&!playing)||job.busy)return;
  guideTimer=setTimeout(()=>{
  let action=solveStep();
  if(building)operate(action);else actionJob(action);
