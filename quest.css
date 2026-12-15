@@ -362,3 +362,110 @@ dialog:has(.projects){width:min(720px,94vw)}
  #outro h2{font-size:26px}
  #headshot{height:40vh;width:34vh}
 }
+.indoors :is(#caption,#door,#tag,#pointer,#mentor,#hatch,#buttons,#auto,#mission,#toast){display:none!important}
+#interior{position:absolute;inset:0;pointer-events:none;animation:arrive .32s ease-out}
+#insideHeader{position:absolute;top:0;left:0;right:0;height:20%;display:flex;align-items:center;justify-content:center;gap:2vw;background:#101932bd}
+#insideHeader h2{margin:4px 0;font-size:clamp(20px,3vw,48px)}
+#insideHeader small{font-size:clamp(10px,1vw,15px);text-transform:uppercase}
+#venue{background:#fff;border-radius:6px;padding:8px;display:flex}
+#objects button{position:absolute;top:41%;bottom:22%;width:27%;transform:translateX(-50%);pointer-events:auto;display:flex;justify-content:center;align-items:start}
+#objects span{display:block;position:relative;background:var(--gold);color:var(--ink);border:2px solid var(--ink);padding:7px 12px;border-radius:6px;box-shadow:0 3px var(--ink);font:bold clamp(13px,1.3vw,19px) Arial}
+#objects span:after{content:'';position:absolute;top:100%;left:44%;border:7px solid transparent;border-top-color:var(--ink)}
+#objects button:hover span,#objects button.enroute span,#objects button.seen span{background:var(--mint);transform:translateY(-3px)}
+#objects button.seen span:before{content:'✓ '}
+.indoors footer{display:block;align-content:center}
+#roomControls{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(13px,1.4vw,20px)}
+#roomControls button{border:2px solid #6f82a9;border-radius:7px;padding:12px 18px}
+#roomControls #forward{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#counter{font:700 14px monospace;color:var(--mint);margin-left:8px}
+@media(max-width:650px){
+ #roomControls{display:grid;grid-template-columns:1fr 1fr}
+ #roomControls div{grid-column:span 2;grid-row:1;text-align:center}
+ #roomControls button{padding:10px 4px}
+ #venue{padding:4px}#insideHeader h2{font-size:clamp(17px,5vw,25px)}
+ #insideHeader .m5{width:78px;white-space:normal;font-size:10px}
+ #objects span{padding:7px 6px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #insideHeader h2{font-size:16px;margin:0}#insideHeader small{font-size:10px}
+ #venue{padding:2px}#objects span{font-size:12px;padding:3px 6px}
+ #roomControls button{padding:7px}
+}
+dialog.studio{color:#fff7dd;background:#111b34;border:2px solid #6d82a7;box-shadow:0 12px 0 #081127,0 30px 110px #06123299;width:min(940px,96vw);max-height:93dvh;scrollbar-color:#586887 #15213c}
+.studio article{padding:24px 3% 26px;background:radial-gradient(ellipse at 86% 0,#223764,transparent 58%)}
+.studio #close{z-index:5;position:sticky;float:right;top:8px;right:9px;margin-right:8px;border-radius:6px;color:#ffdf89;background:var(--ink)}
+.studio .kicker{color:#9cb7d6;font-size:11px}
+.studio h2{color:var(--butter);margin:7px 0 20px;font-size:40px}
+.labGrid{display:grid;grid-template-columns:215px 1fr;gap:24px}
+.directory{display:flex;flex-direction:column;gap:7px}
+.studio article button,.studio article a{background:#243454;border:1px solid #516282;color:var(--butter);margin:5px 5px 0 0;padding:10px 12px;min-height:40px}
+.directory button{display:flex;align-items:center;text-align:left;gap:9px;min-height:52px!important;margin:0!important}
+.directory button small{color:#aac9ee}
+.studio article button[aria-pressed=true],.studio article .primary{background:var(--mint);color:var(--ink);border-color:transparent}
+.directory button[aria-pressed=true] small{color:#284727}
+.studio article :is(button,a):hover{background:var(--gold);color:var(--ink)}
+.bench{min-width:0}
+.bench h3{margin:4px 0;font-size:clamp(23px,3vw,34px);letter-spacing:-.04em}
+.bench p{font-size:15px;margin:6px 0 14px;line-height:1.38;color:#dae6fe}
+.bench small{text-transform:uppercase;letter-spacing:.08em}
+.track{display:grid;grid-template-columns:repeat(4,1fr);background:repeating-linear-gradient(90deg,transparent 0 19px,#6883aa14 19px 20px),repeating-linear-gradient(0deg,#0b1429 0 19px,#59729844 19px 20px);padding:10px 0;border-radius:7px}
+.studio .track button{background:transparent;color:#a6bad9;font:bold 12px monospace;border:none;position:relative;margin:0;padding:4px 0}
+.track button:not(:last-child):after{content:'';position:absolute;top:17px;left:calc(50% + 17px);width:calc(100% - 34px);height:3px;background:repeating-linear-gradient(to right,#44577c 0 7px,transparent 7px 10px)}
+.track button.passed:after{background:repeating-linear-gradient(to right,var(--mint) 0 7px,transparent 7px 10px);animation:streaming .55s linear infinite}
+@keyframes streaming{to{background-position:10px}}
+.track i{position:relative;display:block;width:28px;height:24px;margin:2px auto 9px;border:3px solid currentColor;box-shadow:0 3px #334a6c}
+.track i:before,.track i:after{content:'';position:absolute;left:4px;right:4px;top:4px;height:3px;background:currentColor}
+.track i:after{top:11px}
+.track button:nth-child(2) i{transform:rotate(45deg);width:23px;border-radius:3px}
+.track button:nth-child(3) i{border-radius:50%}
+.track button:nth-child(3) i:before{width:3px;height:6px;left:5px;box-shadow:7px 0}
+.track button:nth-child(3) i:after{top:13px}
+.track button:last-child i:after{top:21px;height:3px}
+.studio .track .live{color:var(--gold)}
+.studio .track .passed{color:var(--mint)}
+#legend{color:#add0ff;font:13px/1.35 Arial;padding:7px 0 12px}
+#experiment{font-size:14px}
+#experiment textarea{background:#0b152d;border:1px solid #50638b;border-radius:7px;height:100px;font-size:14px}
+#verdict,.evidence{padding:10px 12px;color:#ffdc91;background:#0b162e;margin-top:12px;border-left:3px solid currentColor;font:600 14px/1.45 Arial}
+#verdict.good{color:var(--mint)}
+.studio #labLinks :is(button,a){color:#b4d7fa;background:none;border:0;text-decoration:underline;padding:8px 10px 4px 0;font-size:13px}
+.ledgerLab,.install{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.ledgerLab div,.install div,.sum{display:flex;align-items:center;gap:10px;padding:9px 10px;background:#233758;font:700 14px monospace;border-radius:5px}
+.ledgerLab span{font:13px Arial;color:#c5dafa}
+.ledgerLab b,.sum strong{margin-left:auto}
+.ledgerLab .flag{background:#81432f;color:#fff4aa}
+.ledgerLab .removed{text-decoration:line-through;opacity:.5}
+.install b{color:var(--mint)}
+.sum{background:none;color:var(--mint)}
+.sum strong{font-size:21px}
+.studio .claim{display:block;width:100%;text-align:left}
+.chart div{display:grid;grid-template-columns:70px 1fr 66px;align-items:center;gap:9px;font:14px monospace;margin:14px 0}
+.chart span{background:#0a1429}
+.chart i{display:block;background:var(--mint);height:14px;animation:grow .35s}
+.chart div+div i{background:#73c9ff}
+@media(max-width:740px){
+ .labGrid{display:block}.studio article{padding:16px 4%}.studio h2{font-size:28px;margin:5px 0 10px}
+ .directory{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:12px}
+ .studio .directory button{font-size:12px;padding:5px;text-align:center;justify-content:center;min-height:42px!important}
+ .directory small{display:none}.bench p{font-size:14px;margin-bottom:8px}
+ .track{padding:5px 0}.studio .track button{font-size:11px}
+ .ledgerLab div,.install div{padding:7px 5px;font-size:12px;gap:4px}
+ .ledgerLab span{font-size:11px}
+ #legend{font-size:12px;padding-bottom:7px}
+ .studio article button{padding:8px;font-size:13px}
+ #experiment textarea{font-size:16px}
+}
+.studio .track .pickedNode{box-shadow:inset 0 -2px var(--gold)}
+#labLinks input{width:100%;padding:8px;font-size:16px}
+.studio #labLinks :is(button,a):hover{color:var(--gold)}
+.indoors #roomControls button:hover{border-color:var(--mint)}
+@media(max-height:460px) and (orientation:landscape){
+ #insideHeader{height:21%}
+ #insideHeader .marks img{max-height:17px}
+ #insideHeader .m1{flex-direction:row}
+ #objects button{top:36%}
+}
+.marks.m5{width:auto}
+.marks.m5 img{width:37px;height:35px}
+#insideHeader .marks.m5{width:auto}
+@media(max-height:520px) and (orientation:landscape){#insideHeader .marks.m5 img{height:22px}}

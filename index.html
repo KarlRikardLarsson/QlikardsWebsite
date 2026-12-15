@@ -30,14 +30,18 @@
 <p>My first toolkit held a hammer. Today I build data systems and automate the work people keep doing by hand.</p>
 <strong>What would you like to build together?</strong></div></section>
 <canvas id="scene" aria-label="Side-scrolling career game. Tap the company sign to walk inside. Walk with arrows or A and D. Jump with Space. Open the passport for a guided playthrough."></canvas>
+<div id="interior" hidden>
+<div id="insideHeader"><div id="venue"></div><div><small id="roomDate"></small><h2 id="roomTitle"></h2></div></div>
+<div id="objects"></div></div>
 <div id="caption"><div id="stamp"></div><h1><canvas id="type" aria-hidden="true"></canvas></h1><div id="tagline">Data, AI &amp; Automation Consultant</div><button id="bio" data-open="story"></button></div>
 <button id="door" hidden></button><div id="tag">YOU · RIKARD</div><button id="pointer"></button>
 <div id="craneHelp" hidden><strong>Build the bridge</strong>Choose the last beam. Use the arrows to line it up, then drop it.</div><div id="toast" role="status"></div>
 <div id="flight" hidden><div id="award"></div><div id="ticket"></div><div id="plane">✈</div></div>
 </section>
-<footer><div id="finalActions" hidden></div>
+<footer>
+<div id="roomControls" hidden><button id="outside">← Outside</button><div>Tap an object to explore <b id="counter"></b></div><button id="forward"></button></div><div id="finalActions" hidden></div>
 <button id="speech" hidden><canvas id="portrait" width="30" height="30" aria-hidden="true"></canvas><span><strong id="speaker"></strong><span id="line" aria-live="polite"></span><b id="nextLine"></b></span></button>
-<button id="explore" hidden>The Lab →</button>
+<button id="explore" hidden>Career highlights</button>
 <div id="mission"><small id="level"></small><button id="task"></button></div>
 <div id="rig" hidden></div><div id="buttons">
 <button id="left" aria-label="Move left">←</button><button id="right" aria-label="Move right">→</button>
@@ -47,5 +51,5 @@
 </main>
 <dialog aria-labelledby="heading"><button id="close" aria-label="Close">×</button><article></article></dialog>
 <section id="paper"></section>
-<script src="missions.js"></script><script src="quest.js"></script>
+<script src="missions.js"></script><script src="rooms.js"></script><script src="lab.js"></script><script src="quest.js"></script>
 </body></html>

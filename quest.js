@@ -220,11 +220,12 @@ function progress(){
  $('#task').textContent=job.dash?'✓ '+data.reward:job.won?'Reach the flag →':data.task+' →';
  if(touring)$('#task').textContent='Enter '+doors[level]+' →';
  $('#task').classList.toggle('ready',job.won);
- $('#score').textContent=done.size+'/6'
+ $('#score').textContent=(touring?tourCount():done.size)+'/6'
 }
 function stop(){keys.clear();target=null;walk=false;vx=0;air=0;for(let el of document.querySelectorAll('.down'))el.classList.remove('down')}
 function setAuto(value){if(value&&!auto)automate();auto=value;$('#auto').textContent=auto?'Take over':touring?'Watch arcade ▶':speaking?'Watch my story ▶':'Auto-play';$('#auto').setAttribute('aria-pressed',auto)}
 function start(i){
+ leaveRoom();
  approach=false;stop();level=i;data=levels[i];dark=i===2||i===4||i===5;
  stars.clear();boosted=false;
  $('#jump').textContent=level>=2?'Jump ↑↑':'Jump ↑';
@@ -235,7 +236,7 @@ function start(i){
  ending=false;$('main').classList.remove('ending');$('#outro').hidden=$('#finalActions').hidden=true;
  $('#door').innerHTML=brand(i)+'<span aria-hidden="true">→</span>';
  $('#door').setAttribute('aria-label','Enter '+doors[i]);
- $('#explore').textContent=touring?'The Lab →':'Explore on foot';
+ $('#explore').textContent=touring?'Career highlights':'Explore on foot';
  progress();speak();title();resize()
 }
 function floors(){
@@ -250,6 +251,7 @@ function jump(){
  else if(level>=2&&!boosted){boosted=true;vy=215;tone(620)}
 }
 function tick(dt){
+ if(indoor)return roomTick(dt);
  if(touring)return stroll(dt);
  clock+=dt;
  if(clock>toastUntil)$('#toast').textContent='';
@@ -299,6 +301,7 @@ function star(a,b){
 }
 function draw(){
  let t=reduced?0:clock;
+ if(indoor)return drawRoom(t);
  cam=touring?0:Math.round(Math.max(0,Math.min(x-Math.max(74,W*.32),exit-W*.57)));
  if(building)cam=Math.round(696-W*.5);
  c.drawImage(sky,-Math.floor(cam*.18),0);if(!level)for(let j=0;j<4;j++){let cx=(j*W/4+t*4)%(W+58)-48,cy=H*(.07+j*.049);r(cx,cy,33,3,cream);r(cx+6,cy-3,13,4,cream)}c.drawImage(town,-Math.floor(cam*.4),0);
@@ -396,6 +399,8 @@ const work=`<div class="numbers"><b>900+<small>apps in one environment</small></
 <h3>AI and automation</h3><p>I experiment with Grok Bot for research and routine tasks. My approach is to give each workflow one clear job and decide where a person should review the result.</p><a href="writing.html">Field notes →</a>`;
 let clearTimer;
 function panel(label,title,body){
+ clearTimeout(labTimer);
+ dialog.classList.remove('studio');
  stop();clearTimeout(clearTimer);
  $('article').innerHTML='<div class="kicker">'+label+'</div><h2 id="heading">'+title+'</h2>'+body;
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;$('#close').focus()
@@ -414,6 +419,7 @@ function finish(){
  afterStamp(()=>{transition=false;$('#flight').hidden=true;endingScene()},reduced?800:1650)
 }
 function travel(i,earned=false){
+ clearLabLink();clearTimeout(labTimer);dialog.classList.remove('studio');
  if(!earned)runStart=null;
  $('#award').innerHTML=earned?'<small>★ ACHIEVEMENT UNLOCKED</small><h2>'+medals[level]+'</h2>'+records[level]+(level===3?'<div class="stream">Hundreds of millions of rows / month → 900+ apps</div>':''):'';
  dismissSpeech();leaveJob();clearTimeout(clearTimer);stop();transition=true;
@@ -424,26 +430,29 @@ function travel(i,earned=false){
 }
 function openPage(page){
  if(transition)return;
+ if(typeof location!=='undefined'&&location.hash!=='#lab-'+page)clearLabLink();
  leaveJob();setAuto(false);
  if(page==='inside')return visit();
- if(page==='lab')return showLab();
- if(page==='review')return review();
+ if(indoor){focusItem=-1;markItems()}
+ if(['lab','deploy','bot','bench','site','review','factory'].includes(page))return studio(page);
+ 
+ 
  if(Object.hasOwn(essays,page)){const [name,intro,detail,extra]=essays[page];return panel('THE LAB　/　RIKARD LARSSON',name,'<p>'+intro+'</p><p>'+detail+'</p>'+extra+backLab)}
  const links='<hr><button data-open="cv">Résumé</button><button data-open="work">Work</button><button data-open="contact">Contact</button>';
  if(page==='interview')interviewPanel();
  if(page==='cellar')panel('SECRET ROOM  /  BELOW STREET LEVEL','The archives','<div class="library">▥ ▤ ▥ ▥ ▤ ▥ ▥ ▤</div><p>Before this was a game, I wrote about Qlik. Here are a few notes from the workshop.</p><a href="posts/match-vs-equals-benchmark.html">Filter benchmark</a><a href="posts/cicd-checks-qlik-automate.html">Automated reviews</a><a href="writing.html">All writing</a><button data-resume>Back upstairs ↑</button>');
- if(page==='factory')factory();
- if(page==='map')panel('CAREER QUEST　'+done.size+' / 6','My passport',
- '<button data-open="lab" class="next">The Lab</button><button data-go="0">Restart from Karlstad</button><p>Tap a company sign to walk inside. For a timed run, choose Arcade. '+(pb?'Personal best '+seconds(pb):'The clock starts when you play.')+(hiddenBot?' · ★ I automated myself':'')+'</p><p>Walk with ← → or A and D. Press E to enter. Skip to any chapter below.</p>'+
- levels.map((l,i)=>'<button class="pass '+(done.has(i)?'done':'')+'" data-go="'+i+'"><span>'+(done.has(i)?'★ ':'0'+(i+1)+'　')+l.city+'</span><em>'+(done.has(i)?medals[i]:l.role)+(done.has(i)?' · ★ '+best[i]+'/3':'')+'</em></button>').join('')+
+ 
+ if(page==='map')panel('EXHIBITS　'+examined.size+' / 18　·　ARCADE　'+done.size+' / 6','My passport',
+ '<button data-open="lab" class="next">The Lab</button><button data-go="0">Restart from Karlstad</button><p>Tap a sign to enter. Explore the objects inside or head straight to the next city. For a timed run, choose Arcade. '+(pb?'Personal best '+seconds(pb):'The clock starts when you play.')+(hiddenBot?' · ★ I automated myself':'')+'</p><p>Walk with ← → or A and D. Press E to enter. Skip to any chapter below.</p>'+
+ levels.map((l,i)=>'<button class="pass '+(done.has(i)?'done':'')+'" data-go="'+i+'"><span>'+(done.has(i)?'★ ':'0'+(i+1)+'　')+l.city+'</span><em>'+(done.has(i)?medals[i]:l.role)+' · '+roomCount(i)+'/3 objects'+'</em></button>').join('')+
  '<button data-tour class="next">Watch arcade</button><button data-arcade>Play arcade</button>'+links);
- if(page==='story')panel('WORLD 0'+(level+1)+'　'+data.date,data.city,'<p><strong>'+data.role+' · '+data.org+'</strong></p><p>'+data.story+'</p><button class="next" data-resume>Back to game</button>'+links);
+ if(page==='story')panel('WORLD 0'+(level+1)+'　'+data.date,data.city,'<p><strong>'+data.role+' · '+data.org+'</strong></p><p>'+data.story+'</p><button class="next" data-resume>Back to walk</button>'+links);
  if(page==='cv')panel('RÉSUMÉ','Rikard Larsson',downloadCV+'<button id="print">Print</button>'+contact+cv+'<button data-open="work">Selected work →</button>');
  if(page==='contact')panel('STOCKHOLM, SWEDEN','Let’s talk.','<p>Have a reporting problem, an automation idea or a role you think I’d enjoy?</p>'+contact);
  if(page==='work')panel('BI · DATA · AUTOMATION','Selected work',work+links);
  if(page==='profile')panel('BI CONSULTANT · STOCKHOLM','Rikard Larsson','<p>I started as a carpenter, investigated payments with SQL in Malta and presented AI research in Bangkok. Today I build data solutions and automate repetitive work.</p><div class="reward">★ Explorer of the Year · Exsitec</div><button data-open="map" class="next">Career passport</button>'+links)
 }
-function closePanel(){leaveJob();clearTimeout(clearTimer);setAuto(false);dialog.close();if(x>=exit-3){job.dash=false;progress();x=exit-32}}
+function closePanel(){clearLabLink();clearTimeout(labTimer);dialog.classList.remove('studio');leaveJob();clearTimeout(clearTimer);setAuto(false);dialog.close();if(!indoor&&x>=exit-3){job.dash=false;progress();x=exit-32}}
 $('#close').onclick=closePanel;dialog.oncancel=e=>{e.preventDefault();closePanel()};dialog.onclick=e=>{if(e.target===dialog)closePanel()};
 document.addEventListener('click',e=>{
  let button=e.target.closest('button');if(!button||transition)return;
@@ -457,6 +466,7 @@ document.addEventListener('click',e=>{
 $('#auto').onclick=()=>{if(!transition){if(touring){touring=false;setAuto(true);return travel(0)}stop();setAuto(!auto);if(speaking)cueStory();else if(building)guide()}};
 const controls={ArrowLeft:'left',ArrowRight:'right',KeyA:'left',KeyD:'right',ArrowUp:'jump',KeyW:'jump',Space:'jump'};
 function press(k){
+ if(indoor&&!dialog.open&&!transition)return roomKey(k);
  if(ending||dialog.open||transition||building)return;
  approach=false;dismissSpeech();setAuto(false);job.dash=false;progress();target=null;$('#'+k).classList.add('down');
  if(k==='jump')jump();else keys.add(k)
@@ -464,6 +474,10 @@ function press(k){
 function release(k){keys.delete(k);$('#'+k).classList.remove('down')}
 onkeydown=e=>{
  if(dialog.open)return;
+ if(indoor&&!transition){
+ if(e.code==='Escape')return exitRoom();
+ if(e.code==='KeyE'||(e.code==='Enter'&&!e.target.matches('button'))){e.preventDefault();return roomKey('jump')}
+ }
  if(speaking&&!dialog.open&&!transition&&['Space','Enter'].includes(e.code)&&!e.target.matches('button:focus-visible')){
  e.preventDefault();if(!e.repeat)$('#speech').click();return
  }
@@ -482,7 +496,7 @@ onkeyup=e=>{if(controls[e.code])release(controls[e.code])};onblur=stop;
 for(let b of document.querySelectorAll('#buttons button')){
  b.onpointerdown=e=>{
  e.preventDefault();if(transition)return;b.setPointerCapture(e.pointerId);press(b.id);
- if(b.id!=='jump'){face=b.id==='left'?-1:1;x=Math.max(9,Math.min(job.won?exit:worksite(),x+face*4))}
+ if(!indoor&&b.id!=='jump'){face=b.id==='left'?-1:1;x=Math.max(9,Math.min(job.won?exit:worksite(),x+face*4))}
  };
  b.onlostpointercapture=()=>release(b.id);
  b.onclick=e=>{if(e.detail===0){press(b.id);setTimeout(()=>release(b.id),140)}}
@@ -490,6 +504,11 @@ for(let b of document.querySelectorAll('#buttons button')){
 scene.onclick=e=>{
  if(ending||transition)return;
  let rect=scene.getBoundingClientRect(),at=(e.clientX-rect.left)/rect.width*W+cam;
+ if(indoor){
+ const i=Math.round((at/W-itemX(0))/.295);
+ if(i>=0&&i<3&&e.clientY>rect.top+rect.height*.36&&e.clientY<rect.top+rect.height*.8)return selectItem(i);
+ return
+ }
  dismissSpeech();stop();setAuto(false);job.dash=false;
  if(building){setHook(at);return}
  if(touring){if(at>=doorX()-41)return enter();target=Math.max(12,at);return}
@@ -534,7 +553,7 @@ function speak(){
  setAuto(auto);cueStory()
 }
 $('#speech').onclick=()=>{if(speaking&&!transition){if(touring)return enter();if(!level&&!auto)runStart=performance.now();tone(524);beginJob()}};
-$('#explore').onclick=()=>{if(touring)return openPage('lab');if(!level&&!auto)runStart=performance.now();dismissSpeech();setAuto(false)};
+$('#explore').onclick=()=>{if(touring)return openPage('work');if(!level&&!auto)runStart=performance.now();dismissSpeech();setAuto(false)};
 const medals=['Built from scratch','Promoted in four months','Bachelor’s degree','Explorer of the Year','International AI speaker','Automation architect'];
 const records=['I worked as a carpenter at Skanska.','At Trustly, I moved from payment support to SQL investigations.','I graduated in Informatics from Luleå University of Technology.','Exsitec recognised my work on new ways to solve problems.','I presented our research at IEEE IEEM in Bangkok.','I build BI solutions and experiment with AI agents.'];
 const downloadCV='<a class="next" download="Rikard-Larsson-CV.pdf" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAobWFpbHRvOnJpa2FyZC5sYXJzc29uQGtvbGlicml2aXNpb24uc2UpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgNDQgNzI3IDE5MyA3NDMgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vd3d3LmxpbmtlZGluLmNvbS9pbi9rci1sYXJzc29uLykKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAxOTQgNzI3IDM0OSA3NDMgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vcWxpa2FyZC5jb20vKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDM1MCA3MjcgNDIwIDc0MyBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKNyAwIG9iago8PAovQW5ub3RzIFsgNCAwIFIgNSAwIFIgNiAwIFIgXSAvQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUgODQyIF0gL1BhcmVudCAxMCAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAvUGFnZQo+PgplbmRvYmoKOCAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDEwIDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKOSAwIG9iago8PAovQXV0aG9yIChSaWthcmQgTGFyc3NvbikgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIxNDIxMzEyOCswMScwMCcpIC9DcmVhdG9yIChhbm9ueW1vdXMpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIxNDIxMzEyOCswMScwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0ICh1bnNwZWNpZmllZCkgL1RpdGxlIChSaWthcmQgTGFyc3NvbiB8IEJ1c2luZXNzIGludGVsbGlnZW5jZSBhbmQgYXV0b21hdGlvbikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iagoxMCAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDcgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxMSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxODQwCj4+CnN0cmVhbQpHYXVISzlsbyZJJkFANy5tJzA4cj4sNF07Z2FeTFNVSU1bMztzcSJLXFxKbikwbktCLyE5TC9vXigxNDc7Oz0uNlZqXmUhUjVANHJnWUs+VyhHVz5mTT5fWS8rWmMrP2tzXDljNkYtajdCcEAlXjZNXXRCZUYnYE5JXDM+b21XSHUiNzdrcUxPb2FoLylpN1hDRUNTVihfZz1QcFMvLSYjYCJXWmJZaGMuU08kQiU+bD8/IzBtcFlyYylZS1RVbmMtKiJQLD9hcEIvSkFpOlVlbENrckRKKjJGYmZcQyVkQnFEciNJI2gmQFZaayRXPCRkbFoyRE5dbHIuUF5JdUxYUTAlPV0uOm5RR3U7cmBIQnE+UmozLkBIUGdfJmptcTElTGlHOldpYF9BMVdObyVPPzo5TT05bTY2VSlpWVYhKUpoUGpUJnJHUGlZQTVHYUhYNiJnO15pUyU6ODNuZTUtSktyV20sNig6WTVIPT1cR0FVR1NhLWNFO1VoJXJzaTJAVDZiJFhIO0pvXiYhXkdKSTtMSVVOP1FLdSMyYjtTWFgsYTY8U0NKbzhZOWQ5LzBHbjMsYkU7TEFbRzxVL2tjWDNBcCg7LWUuQGdiQF5UMlRCKTI/KW9GaEFAW1JdOUIwOCtYKiZXS0EkMllXJE84bztJQHBON2VFYzYtSi8oOUZpPy5nTC43YW0+I0shNSU/LS5sXThXWiw8L0pfa1krZ2BMVT11QUpEIS5jNixcLGw/KXBaajsjVnRWTF5gJisjaiNfZldqTlFhaFs8Yl5PJGA9XlY7aVFcX1otSj9JOC80KG5mZz9AbitJVz9caUk9QV1cWT4odD9EWEJvZ0RtRzNoTC88Z0UhOSZ0OVhPJXQpWUtJOCFJSV5HL2tJXXIuWnNGUW5JZVJOKTVVISYkZWJsXD9uTD9WRyRWcSoyS2BGVzomY0hsZ2teZzAhTlkjOy4pZmkyRHNqaTplK0ZETWFMPXIxayQsXFlfQ0UkRlNiNmM2dS4uKjMycEklYCdldCFoJWJdbUUzR0M0SCppPGklWkgpIlxRVU9xPmZjUU9ca11qN09RTHRAWz9aIkk0ZmAvPG1tSy9IR0hzbidSJElPako9TkIoN0EnJT5EbkU6Xi1hb1Q4cDxQWzMvYzxmIik5LV1RPzAzW0IyY3ErSVRxajQzRnFOLkxPQCg2JGkiam4iLCxDXkMvX1ljUjIrM0ciKTZCcFcwIV4sRV9xLU9WWUx1Kl9xLjBuMG0qdFlmcj4yPFRRZV5PLzAranI/Ym8wdTByLFRTJmQzQClecFNvYzYnNCJCOzswUHQ0XHBFMURnTTJXWTdDIktqRysvUW9lbmVpaC9pWjhyYCxeOCVyXUg/Rl9wNHRTREM3IjtRJj9ILS9gVjUzJWUpY0JdJGpVYWZDdCojMzdpRiFfLXMtNyRRTCpUOkAmWCYkRjxsJHJwMypTUyhyXDR0MysqXCciU2hMPkc5VlJYcD4tSlAzLSdYbixFZlRaPGpmQ3FLLC8sbmpeYmE0UU8paS9TMiZFPSMvKz81JWkqb2RsKCk4UzhzPC5lXzVxKV0iPFZcLXNaWDFMQDRwPDxDaCk3bU1vc0cwRT9yIywvYT07PVAqMmQxcTpZNHImM0o0aSVlO1krMzU2Tyh1RUdpYyhbQzdRSkpvImdXXSxmMWdmVSQnUkcwPXRCY042UyZYK3EtUiVpQEglc2ZgV0E3M1VDKjMjRSNTUlNZKmBGTiJqYUtJZGdiRCJrO3Q6MXEhTWM2MWJeNSFdVExBajwmMV05UGx1PW0tVTRsKkw2Y2tyMigiWjlkdWE5ZjdaRFJpOy9iOSw3RlQzV1V0LyVxSDRpSC9va0EtajRmZm1vNF80TDIiaEpGOXFhXj1vKj8mLmVCJSFjS0YuREpIR0k7Wmg6UW9DLkdnRWBeKFMhXlg+QUQ6PWpGUFk1QGgrN11BTyFQbGhpNUxoQDxkMnFbcz0pSERiJzhWbD1Rcl5mXmgzUUhzTy9ETjYxMGJYXXFyPTtsOzlXLXBzK1ZuWys+OWdtOWk5WlpSYU4nIWVRJCVFRy5hNjNlZk9aOE5pP0lNTVRhN043LG05UFZDLkcxKT87QUVARyxdNkR1dEtoaSNfZ3BiLkZLamgvNWg6Ky1FSkVBMjonKHBaWi9NIyUmPCxmTmxXXiRMOistKTE4KmVeLDJXUk1Qbkx1RWElMFBBXHFnbXJBcis/TUQ6aV0lKzg6OChQKkE1TSZ1ZztKKG8uNk1yKF9zPkxYaUZRPThlXUJYaSFUKm5jL29nL3VVP11lOmYhZyg0aldxPCgycDBkTGs1SUNNJylxSSVFaTFSdVldUl4jPT1KN15dPTFuVVtrImlRQjE0ZHRrX21sVnEyKzA/NVdTIz5rbltSXzZJYC5DSmQmPC8vJG5lXkVrKW1vNSw5Uj5xJjlxbUlUdX4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTIKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA0OTAgMDAwMDAgbiAKMDAwMDAwMDY2MSAwMDAwMCBuIAowMDAwMDAwODEzIDAwMDAwIG4gCjAwMDAwMDEwMzggMDAwMDAgbiAKMDAwMDAwMTEwNyAwMDAwMCBuIAowMDAwMDAxNDE4IDAwMDAwIG4gCjAwMDAwMDE0NzggMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NjM5NjA2NDEyZTIxMGVhMjc5N2E2N2QyNTgzZDA0MDE+PDYzOTYwNjQxMmUyMTBlYTI3OTdhNjdkMjU4M2QwNDAxPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA5IDAgUgovUm9vdCA4IDAgUgovU2l6ZSAxMgo+PgpzdGFydHhyZWYKMzQxMAolJUVPRgo=">Download CV ↓</a>';
@@ -639,7 +658,7 @@ const doors=['Skanska','Ferratum · Trustly','Luleå University','Exsitec','IEEE
 const accents=['#255aac','#008983','#255584','#6253ac','#bd4560','#e38922'];
 const marks=[['skanska'],['ferratum','trustly'],['ltu'],['exsitec'],['ieee'],['kolibri']];
 function brand(i){
- return '<span class="marks m'+i+'" aria-hidden="true">'+marks[i].map(m=>'<img alt="" src="assets/'+m+(m==='trustly'?'.avif':'.svg')+'">').join('')+(i===5?'Kolibri Vision':i===4?'IEEM':'')+'</span>'
+ return '<span class="marks m'+i+'" aria-hidden="true">'+marks[i].map(m=>'<img alt="" src="assets/'+m+(m==='trustly'?'.avif':'.svg')+'">').join('')+(i===4?'IEEM':'')+'</span>'
 }
 const doorX=()=>Math.round(Math.max(150,W*.77));
 function drawHouse(t){
@@ -683,49 +702,15 @@ function enter(){
  dismissSpeech();stop();setAuto(false);approach=true;target=doorX()
 }
 $('#door').onclick=enter;
-function visit(){
- const proof=['My first summer on site','A promotion after four months','From a thesis to an international conference','Explorer of the Year · Exsitec','Bangkok · IEEE IEEM 2024','BI, AI and automation'][level];
- panel('0'+(level+1)+' / 06　'+data.city.toUpperCase()+'　'+data.date,doors[level],
- '<div class="room">'+brand(level)+data.role+'</div><h3>'+proof+'</h3><p>'+data.story+'</p>'+
- '<button class="next" data-next>'+ (level===5?'Finish the walk': 'Walk to '+levels[level+1].city)+' →</button>'+
- (level===3?'<button data-open="deploy">Deployment case study</button>':'')+
- '<button data-open="lab">The Lab</button><button data-game>Arcade · '+data.task+'</button>')
-}
-const projects=[
- ['review','Auto-review a Qlik app','Published method','Run checks and prevent duplicate issues.'],
- ['deploy','One-click deployment','Exsitec · 20+ customers','Set up a Qlik Cloud environment in under a minute.'],
- ['factory','Software factory','Interactive model','Catch a duplicate before it reaches a report.'],
- ['bot','My automation bot','Personal experiment','Decide which tasks to delegate and which to review.'],
- ['site','Behind this world','Live project','See how I test an AI-assisted build.'],
- ['bench','What runs faster?','45 timed tests','Compare filters across 10 million rows.']
-];
-function showLab(){
- panel('RIKARD LARSSON　/　PROJECTS','The Lab','<p>I start with a task I keep repeating. Then I decide what a machine can check and where I still want a person involved.</p><div class="projects">'+projects.map(([id,name,kind,desc],i)=>'<button data-open="'+id+'"><small>0'+(i+1)+'　'+kind+'</small><strong>'+name+' →</strong>'+desc+'</button>').join('')+'</div><button data-open="thinking">How I think about agents →</button><button data-open="work">Career highlights</button>')
-}
 const backLab='<button data-open="lab">← The Lab</button>';
 const note='<a href="https://grok.com/news/reinvent-the-sdlc-around-superintelligence" target="_blank" rel="noopener">Read the Grok article →</a>';
 const essays={
  thinking:['What should an agent own?','Grok’s article on rethinking software development made me think about a familiar data problem. A report can run perfectly and still count an order twice.','I’d put the definition of a sale next to the code, give the agent a sample with a duplicate, and make it show the result. A person still has to decide whether two similar orders really are the same sale.','<button class="next" data-open="factory">Try the example →</button>'+note],
- deploy:['One click, under a minute','Every new customer needed a working data environment. At Exsitec I built a Qlik Automate workflow to set up the parts together.','More than 20 customers used it. In a separate automation I connected Qlik and Azure APIs to save about 30 minutes per project.','<div class="reward">Connections → apps → ETL scripts → automations → version control</div>'],
- bot:['What I give Grok Bot','I experiment with Grok Bot for research and routine tasks. My rule is to start with one small job I can check.','For a research brief, I want source links next to each claim. I’d automate gathering and grouping them, then read the original sources before sharing a conclusion.','<button data-open="thinking">My approach to agents →</button>'],
- site:['A portfolio you can walk through','I used AI to help turn my old technical blog into this pixel world. The interesting challenge was making it useful even if you have no time to play.','I test the journey at multiple screen sizes and simulate the game from start to finish. A real example of why visual checks matter? On the first phone layout the crane ran right through my surname.','<button data-open="map">Explore the worlds</button>'],
- bench:['A quarter of a second','I tried three Qlik filters on ten million rows. After 45 timed tests, the difference was just 0.27 seconds.','For that workload, I’d choose the version the next developer can understand. A different dataset deserves its own test.','<a href="posts/match-vs-equals-benchmark.html">Read the benchmark →</a>']
 };
-let issue=false;
-function review(){
- panel('THE LAB　/　LOCAL SIMULATION','Check a published app','<p>Publishing triggers a review. Edit the sample script, then run a check for an early exit. Run it twice to see how I handle repeat findings.</p><label for="scriptBox">Sample reload script</label><textarea id="scriptBox" spellcheck="false">Sales: LOAD * FROM Sales.qvd (qvd);\nEXIT SCRIPT;\nCustomers: LOAD * FROM Customers.qvd (qvd);</textarea><button class="next" id="checkApp">Run check →</button><button id="repair">Remove exit</button><div class="reward" role="status" id="finding">Waiting for a run</div><p>This checks a standalone EXIT SCRIPT line locally. It never publishes an app or writes to GitHub.</p><a href="posts/cicd-checks-qlik-automate.html">My full workflow →</a>'+backLab);
- issue=false;
- $('#checkApp').onclick=()=>{
- const failed=/^\s*EXIT\s+SCRIPT\s*;\s*$/im.test($('#scriptBox').value);
- $('#finding').textContent=failed?(issue?'Already reported · No duplicate created':'Early exit detected · Mock issue #1 opened'):'Check passed · No early exit found';
- if(failed)issue=true;tone(failed?240:740)
- };
- $('#repair').onclick=()=>{$('#scriptBox').value=$('#scriptBox').value.replace(/^[ \t]*EXIT\s+SCRIPT[ \t]*;[ \t]*$/gim,'');$('#checkApp').click()}
-}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||transition)return;
- if(b.hasAttribute('data-next')){dialog.close();if(level===5){endingScene();return}travel(level+1)}
- if(b.hasAttribute('data-game')){dialog.close();touring=false;$('#door').hidden=true;progress();beginJob()}
+
+ if(b.hasAttribute('data-game')){dialog.close();leaveRoom();touring=false;$('#door').hidden=true;progress();beginJob()}
  if(b.hasAttribute('data-arcade')){touring=false;travel(0)}
 });
 
