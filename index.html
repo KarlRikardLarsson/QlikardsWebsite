@@ -1,113 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qlikard — Qlik Tips & Tricks</title>
-  <meta name="description" content="Scripts, visualizations, Qlik Automate, and everything Qlik — by Qlikard." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Qlikard — Qlik Tips & Tricks" />
-  <meta property="og:description" content="Scripts, visualizations, Qlik Automate, and everything Qlik — by Qlikard." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231F8B4C'/><text x='16' y='22' font-family='system-ui,sans-serif' font-size='21' font-weight='700' fill='%23FAF7F2' text-anchor='middle'>Q</text></svg>" />
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rikard Larsson | Data, AI &amp; Automation Consultant</title>
+<meta name="description" content="Walk through six chapters of my career, explore Qlik automation and AI experiments in The Lab, or download my CV.">
+<link rel="stylesheet" href="quest.css">
+<meta property="og:title" content="Rikard Larsson | Data, AI &amp; Automation Consultant">
+<meta property="og:description" content="From building houses to building intelligent systems. Walk my career and try my automation projects.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://qlikard.com/career.png">
+<meta property="og:image:alt" content="Rikard Larsson in pixel art beside the Karlstad workshop">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-
-<nav>
-  <div class="nav-inner">
-    <a class="nav-logo" href="index.html">Qlik<span>ard</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="tools.html">Tools</a></li>
-      <li><a href="about.html">About</a></li>
-      <li>
-        <a class="nav-icon-link" href="https://www.linkedin.com/in/kr-larsson/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect x="2" y="9" width="4" height="12"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a>
-      </li>
-    </ul>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header class="hero">
-  <p class="hero-eyebrow">Qlik tips & tricks</p>
-  <h1>Hi, I'm Qlikard.<br>I write about Qlik.</h1>
-  <p>Scripts, visualizations, Qlik Automate flows, and the small things that make working with Qlik faster and cleaner.</p>
-  <div class="hero-meta">
-    <span id="hero-post-count">—</span> posts&nbsp;&nbsp;·&nbsp;&nbsp;4 categories&nbsp;&nbsp;·&nbsp;&nbsp;Last updated <span id="hero-updated">—</span>
-  </div>
+<main>
+<header>
+<button id="brand" data-open="profile"><svg viewBox="0 0 16 15" width="36" aria-hidden="true"><path fill="#ffc143" d="M1 7h1V4h2V2h3V1h3v1h2v2h2v3h2v2H1Z"/><path fill="#ff9850" d="M2 7h12v1H2zM5 4h1v3H5zM10 3h1v4h-1z"/><path fill="#ffbf8f" d="M4 9h9v4h-2v2H6v-2H4z"/><path d="M7 10h1v2H7zM11 10h1v2h-1z"/></svg>Rikard Larsson</button>
+<nav><button data-open="map">Passport <span id="score">0/6</span></button><button data-open="lab" class="labLink">The Lab</button><button data-open="work">Work</button><button data-open="cv">Résumé</button></nav>
+<button id="sound" aria-label="Toggle sound" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8H5L10 4V18L5 14H2Z"/><path id="waves" d="M14 8l6 6m0-6-6 6"/></svg></button>
+<button data-open="contact" class="pill">Get in touch →</button><button data-open="map" class="mobile" aria-label="Passport and menu">☰</button>
 </header>
-
-<main class="container">
-
-  <!-- CATEGORY PILLS + SEARCH (one row) -->
-  <div class="controls-row">
-    <div class="categories-row">
-      <button class="cat-pill active" data-filter="all" onclick="filterCategory('all', this)">
-        All <span class="pill-count" id="count-all"></span>
-      </button>
-      <button class="cat-pill" data-filter="scripts" onclick="filterCategory('scripts', this)">
-        Scripts <span class="pill-count" id="count-scripts"></span>
-      </button>
-      <button class="cat-pill" data-filter="viz" onclick="filterCategory('viz', this)">
-        Visualizations <span class="pill-count" id="count-viz"></span>
-      </button>
-      <button class="cat-pill" data-filter="automate" onclick="filterCategory('automate', this)">
-        Qlik Automate <span class="pill-count" id="count-automate"></span>
-      </button>
-      <button class="cat-pill" data-filter="general" onclick="filterCategory('general', this)">
-        General <span class="pill-count" id="count-general"></span>
-      </button>
-    </div>
-    <div class="search-field">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
-      <input id="search-input" type="search" placeholder="Search posts…" autocomplete="off" />
-    </div>
-  </div>
-
-  <!-- FEATURED POST (rendered by JS) -->
-  <div class="featured-wrap" id="featured-post"></div>
-
-  <!-- POST LIST -->
-  <div class="posts-list" id="posts-grid"></div>
-
-</main>
-
+<section id="world">
+<div id="watch" hidden></div><div id="secret" hidden>★ Secret unlocked · I automated myself</div>
+<button id="mentor" data-open="interview" hidden aria-label="Talk to the recruiter">?</button><button id="hatch" data-open="cellar" hidden aria-label="Enter the underground archive">↓</button>
+<section id="outro" hidden aria-labelledby="goodbye">
+<img id="headshot" src="assets/rikard.webp" width="1200" height="1800" alt="Rikard Larsson" fetchpriority="low">
+<div><small id="endStamp"></small><h2 id="goodbye">Hi, I’m Rikard.</h2>
+<p>My first toolkit held a hammer. Today I build data systems and automate the work people keep doing by hand.</p>
+<strong>What would you like to build together?</strong></div></section>
+<canvas id="scene" aria-label="Side-scrolling career game. Tap the company sign to walk inside. Walk with arrows or A and D. Jump with Space. Open the passport for a guided playthrough."></canvas>
+<div id="interior" hidden>
+<div id="insideHeader"><div id="venue"></div><div><small id="roomDate"></small><h2 id="roomTitle"></h2></div></div>
+<div id="objects"></div></div>
+<div id="caption"><div id="stamp"></div><h1><canvas id="type" aria-hidden="true"></canvas></h1><div id="tagline">Data, AI &amp; Automation Consultant</div><button id="bio" data-open="story"></button></div>
+<button id="door" hidden></button><div id="tag">YOU · RIKARD</div><button id="pointer"></button>
+<div id="craneHelp" hidden><strong>Build the bridge</strong>Choose the last beam. Use the arrows to line it up, then drop it.</div><div id="toast" role="status"></div>
+<div id="flight" hidden><div id="award"></div><div id="ticket"></div><div id="plane">✈</div></div>
+</section>
 <footer>
-  <div class="footer-grid">
-    <div class="footer-col footer-brand-col">
-      <a class="nav-logo" href="index.html">Qlik<span>ard</span></a>
-      <p class="footer-blurb">Qlik notes by Rikard Larsson. Written down so I only have to solve things once.</p>
-      <span class="footer-copy">© 2026</span>
-    </div>
-    <div class="footer-col">
-      <div class="footer-heading">Categories</div>
-      <a href="index.html">Scripts <span class="footer-count" id="footer-count-scripts"></span></a>
-      <a href="index.html">Visualizations <span class="footer-count" id="footer-count-viz"></span></a>
-      <a href="index.html">Qlik Automate <span class="footer-count" id="footer-count-automate"></span></a>
-    </div>
-    <div class="footer-col footer-recent-col">
-      <div class="footer-heading">Recent</div>
-      <div id="footer-recent"></div>
-    </div>
-    <div class="footer-col">
-      <div class="footer-heading">Elsewhere</div>
-      <a href="tools.html">Tools</a>
-      <a href="https://www.linkedin.com/in/kr-larsson/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://www.kolibrivision.se/" target="_blank" rel="noopener">Kolibri Vision ↗</a>
-      <a href="about.html">About</a>
-    </div>
-  </div>
+<div id="roomControls" hidden><button id="outside">← Outside</button><div>Tap an object to explore <b id="counter"></b></div><button id="forward"></button></div><div id="finalActions" hidden></div>
+<button id="speech" hidden><canvas id="portrait" width="30" height="30" aria-hidden="true"></canvas><span><strong id="speaker"></strong><span id="line" aria-live="polite"></span><b id="nextLine"></b></span></button>
+<button id="explore" hidden>Career highlights</button>
+<div id="mission"><small id="level"></small><button id="task"></button></div>
+<div id="rig" hidden></div><div id="buttons">
+<button id="left" aria-label="Move left">←</button><button id="right" aria-label="Move right">→</button>
+<button id="jump" aria-label="Jump">Jump ↑</button></div>
+<button id="auto">Auto-play</button>
 </footer>
-
-<script src="js/posts-data.js"></script>
-<script src="js/app.js"></script>
-</body>
-</html>
+</main>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Close">×</button><article></article></dialog>
+<section id="paper"></section>
+<script src="missions.js"></script><script src="rooms.js"></script><script src="lab.js"></script><script src="quest.js"></script>
+</body></html>
