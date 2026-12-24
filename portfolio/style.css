@@ -288,3 +288,14 @@ p{letter-spacing:-.005em}
 .job p:last-child{grid-column:2}
 @media(max-width:760px){.job{display:block;padding:24px 0}.job p{margin:10px 0 0}.job small{margin-top:10px;width:auto;text-align:left}}
 .steps button span,.system span,#scenario strong,.role h1,.skills,.deckControls strong{letter-spacing:-.03em}
+/* The factory, step by step. Yellow marks the steps a person owns. */
+.factory{margin:7vw 1vw 0}
+.factory h3{margin:0 0 32px;font:700 clamp(1.9rem,3.6vw,4.2rem)/1.02 Sans,Arial,sans-serif;letter-spacing:-.04em}
+.factory ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.factory li{background:#e9e8df;border-radius:16px;padding:24px;min-height:210px;display:flex;flex-direction:column}
+.factory .person{background:var(--yellow)}
+.factory li small{color:inherit;margin:0 0 auto}
+.factory strong{font:700 clamp(1.5rem,2.2vw,2.5rem)/1.1 Sans,Arial,sans-serif;letter-spacing:-.035em;margin-top:28px}
+.factory p{color:inherit;font-size:1.05rem;line-height:1.4;margin:8px 0 0;max-width:34ch}
+#ai .chartnote{margin-top:22px}
+@media(max-width:760px){.factory{margin:56px 0 0}.factory ol{grid-template-columns:1fr;gap:10px}.factory li{min-height:0;padding:20px}.factory strong{margin-top:14px}}
