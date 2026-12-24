@@ -11,21 +11,8 @@ links.onclick=e=>{if(e.target.closest('a'))toggle(false)}
 addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);menu.focus()}})
 
 const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',timeStyle:'short'})
-function time(){$('time').textContent=clock.format(new Date())}
+function time(){$('.foot time').textContent=clock.format(new Date())}
 time();setInterval(time,1000)
-const examples=[
- [$('#scenario strong').textContent,$('#scenario p').textContent],
- ['An agent does the task.','An agent writes the measure, runs the tests and opens a pull request. You review every change.'],
- ['A team of agents does the job.','One agent plans it, one builds the measure, one tests it against known numbers and one writes the documentation. You set the rules and approve what goes live.']
-]
-const stages=document.querySelectorAll('.steps button')
-const chart=$('.productivity')
-stages.forEach((b,i)=>b.onclick=()=>{
- stages.forEach(a=>a.setAttribute('aria-pressed',String(a===b)))
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches) $('#scenario').animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:280})
- $('#scenario strong').textContent=examples[i][0]
- $('#scenario p').textContent=examples[i][1]
-})
 const frame=$('.frame'),face=$('#home .portrait'),dots=$('#dots'),ctx=dots.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp=n=>Math.min(1,Math.max(0,n))
@@ -200,9 +187,9 @@ const intro=$('#intro'), stage=$('.stage'), picture=$('.stage img')
 const sections=[...document.querySelectorAll('main section')]
 const linksBySection=[...document.querySelectorAll('.choices a')]
 linksBySection.forEach((a,i)=>a.style.setProperty('--order',i))
-const entrances=[stage,$('#about>div'),$('#work h2'),...document.querySelectorAll('.job'),$('.curve-head'),$('footer')]
+const entrances=[stage,$('#about>div'),$('#work h2'),...document.querySelectorAll('.job'),$('.factory'),$('footer')]
 const shifts=entrances.map(()=>0)
-const plot=$('.chart svg'), motionSetting=matchMedia('(prefers-reduced-motion: reduce)')
+const motionSetting=matchMedia('(prefers-reduced-motion: reduce)')
 // Two views of the same point cloud. Keep the face itself pointer-only.
 function pointCloud(parent){
  const canvas=document.createElement('canvas')
@@ -258,7 +245,7 @@ function pointCloud(parent){
   }
  }
 }
-const shoulders=pointCloud(intro),curvePoints=pointCloud($('.chart'))
+const shoulders=pointCloud(intro)
 const dedication=$('.dedication'), penStrokes=[...dedication.querySelectorAll('path')]
 const duration=penStrokes.map(path=>path.getTotalLength())
 const fullLength=duration.reduce((sum,n)=>sum+n,0)
@@ -280,53 +267,17 @@ function signScene(progress,exit,height,width){
   length-=duration[i]
  })
 }
-const deck=$('.deck'),fan=$('.fan'),cards=[...fan.children],controls=$('.deckControls')
-let selected=2,manual=false,downX=null
-function pick(index){
- selected=(index+cards.length)%cards.length
- manual=true
- cards.forEach((card,i)=>{
-  const slot=(i-selected+7)%5-2
-  card.style.setProperty('--slot',slot)
-  card.style.setProperty('--distance',Math.abs(slot))
-  card.setAttribute('aria-pressed',String(slot===0))
- })
- controls.querySelector('strong').textContent=cards[selected].getAttribute('aria-label')
- deck.querySelector('p').textContent=cards[selected].dataset.summary
- schedule()
-}
-cards.forEach((card,i)=>card.onclick=()=>pick(i))
-controls.firstElementChild.onclick=()=>pick(selected-1)
-controls.lastElementChild.onclick=()=>pick(selected+1)
-deck.onkeydown=e=>{
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-  e.preventDefault();pick(selected+(e.key==='ArrowRight'?1:-1));cards[selected].focus({preventScroll:true})
- }
-}
-fan.onpointerdown=e=>{downX=e.clientX}
-fan.onpointercancel=()=>{downX=null}
-let swipeTime=-1000
-fan.onpointerup=e=>{
- if(downX!==null&&Math.abs(e.clientX-downX)>32){
-  swipeTime=performance.now();pick(selected+(e.clientX<downX?1:-1))
- }
- downX=null
-}
-fan.addEventListener('click',e=>{if(e.detail&&performance.now()-swipeTime<350)e.stopPropagation()},true)
-
 let queued=false, lastSection
 function scrollStudio(){
  queued=false
  // A stable svh measurement avoids jumps as Safari retracts its toolbar.
  const height=intro.offsetHeight,width=intro.offsetWidth
  const runway=$('.runway').offsetHeight
- const systemsTop=$('#systems').getBoundingClientRect().top
  const tops=sections.map(el=>el.getBoundingClientRect().top)
  const entries=entrances.map((el,i)=>el.getBoundingClientRect().top-shifts[i])
- const chartTop=chart.getBoundingClientRect().top
  const sectionAt=y=>sections[tops.reduce((last,top,i)=>top<=y?i:last,0)].id
  document.body.classList.toggle('away',scrollY>60)
- document.body.classList.toggle('night',!['intro','ai','thoughts','systems','contact'].includes(sectionAt(55)) || scrollY>height*.26&&sectionAt(55)==='intro')
+ document.body.classList.toggle('night',!['intro','ai','experience','thoughts','contact'].includes(sectionAt(55)) || scrollY>height*.26&&sectionAt(55)==='intro')
  const current=sectionAt(height*.45)
  if(current!==lastSection){
   lastSection=current
@@ -337,9 +288,6 @@ function scrollStudio(){
  const progress=still?0:clamp(1-tops[1]/height)
  const signedProgress=still?0:clamp((height+runway-tops[1])/Math.max(1,runway))
  signScene(signedProgress,progress,height,width)
- const compact=width<=760||width/height<=.96
- const open=still||manual?1:clamp((height*.48-systemsTop)/(height*.72))
- fan.style.setProperty('--spread',(compact ? .455 : .89)*open*open*(3-2*open))
  if(signedProgress>0&&signedProgress<.55)shoulders(signedProgress/.55,width,height,face)
  else shoulders(0,innerWidth,height)
  intro.style.transform=progress?'translateY('+(-progress*9)+'%) scale('+(1-.13*progress)+')':''
@@ -355,10 +303,6 @@ function scrollStudio(){
    stage.style.clipPath=left?'inset(0 '+left*17+'% 0 0)':''
   }
  })
- const draw=still?1:clamp((.98-chartTop/height)/.44)
- if(draw>0&&draw<1)curvePoints(draw,plot.clientWidth,plot.clientHeight)
- else curvePoints(0,innerWidth,height)
- plot.style.clipPath=draw<1?'inset(-5px '+(100-100*draw)+'% -5px -5px)':''
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(scrollStudio)}}
 for(const event of ['scroll','resize','pageshow','load'])addEventListener(event,schedule,{passive:true})
