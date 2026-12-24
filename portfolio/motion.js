@@ -15,8 +15,8 @@ function time(){$('time').textContent=clock.format(new Date())}
 time();setInterval(time,1000)
 const examples=[
  [$('#scenario strong').textContent,$('#scenario p').textContent],
- ['An agent does the task.','You describe the change. An agent writes the measure, runs the tests and opens a pull request for you to review.'],
- ['A team of agents does the job.','A request comes in. Agents plan, build, test and document it. You set the rules, check the evidence and approve what goes live.']
+ ['An agent does the task.','An agent writes the measure, runs the tests and opens a pull request. You review every change.'],
+ ['A team of agents does the job.','One agent plans it, one builds the measure, one tests it against known numbers and one writes the documentation. You set the rules and approve what goes live.']
 ]
 const stages=document.querySelectorAll('.steps button')
 const chart=$('.productivity')

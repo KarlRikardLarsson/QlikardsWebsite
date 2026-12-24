@@ -287,3 +287,4 @@ p{letter-spacing:-.005em}
 .job small{margin:0;text-align:right;color:#babbb6}
 .job p:last-child{grid-column:2}
 @media(max-width:760px){.job{display:block;padding:24px 0}.job p{margin:10px 0 0}.job small{margin-top:10px;width:auto;text-align:left}}
+.steps button span,.system span,#scenario strong,.role h1,.skills,.deckControls strong{letter-spacing:-.03em}
