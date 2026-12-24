@@ -70,17 +70,6 @@
 <strong id="rate"></strong><div id="bars" role="group" aria-label="Daily backup results"></div><output id="report"></output></div>
 </article>
 </div>
-<div class="race" role="region" aria-labelledby="race-title">
-<div class="race-head"><small>Benchmark / 15 million rows</small><h3 id="race-title">Which one wins?</h3>
-<p>Four ways to sort 15 million sales into price bands in Qlik. They all give the same answer. Pick the one you think is fastest.</p></div>
-<div class="screen"><div class="lanes" role="group" aria-label="Pick the fastest method">
-<button data-time="1.5"><span>Nested If()</span><i></i><b></b></button>
-<button data-time="3.7"><span>Class()</span><i></i><b></b></button>
-<button data-time="28"><span>IntervalMatch</span><i></i><b></b></button>
-<button data-time="2"><span>ApplyMap()</span><i></i><b></b></button>
-</div><output id="verdict">Pick a lane to start.</output>
-<p class="racenote">Average times from my own test with five bands, replayed at 4× speed. IntervalMatch also does a join here, so it has more work to do. <a href="posts/classify-data-benchmark.html">Read the full test</a></p></div>
-</div>
 <details><summary>Migration to Microsoft Fabric</summary><p>We migrated a full set of stored procedures to Microsoft Fabric.</p></details>
 <details><summary>Presales at Exsitec</summary><p>I led proofs of concept in time management, finance and sales and demonstrated Qlik Cloud to executives.</p></details>
 <details><summary>Qlik at scale</summary><p>I designed and tuned shared templates for an on-premises Qlik deployment serving roughly 40 customers. Each customer processed around 110 million transactions a month.</p></details>
