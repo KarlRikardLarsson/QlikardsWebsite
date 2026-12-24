@@ -272,7 +272,7 @@ DROP TABLES Transactions, TMP_Calendar;</code></pre>
 
     <div class="tip-box">
       The temp calendar approach also composes nicely with the
-      <a href="calendar-becnhmark.html">fast calendar generation techniques</a> covered in an earlier post.
+      <a href="calendar-benchmark.html">fast calendar generation techniques</a> covered in an earlier post.
       Use <code>FieldValue()</code> to find your min/max dates for free, then
       <code>AUTOGENERATE</code> the range, and filter with <code>WHERE Exists()</code>.
       The whole setup costs almost nothing extra.
