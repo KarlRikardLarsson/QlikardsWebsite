@@ -12,7 +12,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);menu.focus()}}
 
 const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',timeStyle:'short'})
 function time(){$('.foot time').textContent=clock.format(new Date())}
-time();setInterval(time,1000)
+time();setInterval(time,15000)
 const frame=$('.frame'),face=$('#home .portrait'),dots=$('#dots'),ctx=dots.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp=n=>Math.min(1,Math.max(0,n))
@@ -176,7 +176,10 @@ for(const event of ['pointerleave','pointercancel'])frame.addEventListener(event
 window.addEventListener('blur',clearEffect)
 window.addEventListener('scroll',clearEffect,{passive:true})
 window.addEventListener('resize',clearEffect)
-fit().catch(()=>{dots.hidden=true})
+// The mesh is decoration, so it waits until the page is idle.
+const whenIdle=window.requestIdleCallback||setTimeout
+whenIdle(()=>fit().catch(()=>{dots.hidden=true}))
+
 const lines=[...document.querySelectorAll('#statement h2 span')],statement=$('#statement')
 const navPhotos=document.querySelectorAll('.photos img')
 document.querySelectorAll('.choices a').forEach((a,i)=>{
@@ -187,10 +190,10 @@ const intro=$('#intro'), stage=$('.stage'), picture=$('.stage img')
 const sections=[...document.querySelectorAll('main section')]
 const linksBySection=[...document.querySelectorAll('.choices a')]
 linksBySection.forEach((a,i)=>a.style.setProperty('--order',i))
-const entrances=[stage,$('#about>div'),$('#work h2'),...document.querySelectorAll('.job'),$('.factory'),$('footer')]
+const entrances=[stage,$('#about>div'),$('#work h2'),...document.querySelectorAll('.job'),$('footer')]
 const shifts=entrances.map(()=>0)
 const motionSetting=matchMedia('(prefers-reduced-motion: reduce)')
-// Two views of the same point cloud. Keep the face itself pointer-only.
+// Shoulder contours lift off the portrait and scatter as the signature starts.
 function pointCloud(parent){
  const canvas=document.createElement('canvas')
  canvas.className='cloud'
@@ -211,7 +214,7 @@ function pointCloud(parent){
    pen.setTransform(ratio,0,0,ratio,0,0)
   }
   pen.clearRect(0,0,width,height)
-  const pw=portrait?.offsetWidth,pt=portrait?.offsetTop
+  const pw=portrait.offsetWidth,pt=portrait.offsetTop
   const n=width<600?720:1500
   const span=Math.min(width,height)
   const sweep=Math.sin(t*Math.PI)
@@ -225,30 +228,33 @@ function pointCloud(parent){
    const d=(depth*cs-x*sn)*sweep
    const k=1/(1-.72*d)
    let px,py
-   if(portrait){
-    const sample=Math.round(300*u)
-    const row=Math.min(448,Math.floor(255+85*x*x*4+v*82))
-    const dz=ready?z[row*cols+sample]/600:0
-    const sx=pw*x
-    const sy=pt+pw*(row/300-.2175)
-    px=sx*(1-blend)+width*.87*x*blend+sweep*span*(depth*sn+x*cs+dz)*.6
-    py=sy*(1-blend)+height*(.085+y*.21)*blend
-   }else{
-    px=width*x*blend+(1-blend)*span*(x*cs+depth*sn)
-    py=height*(.5+(y-.5)*blend)
-   }
+   const sample=Math.round(300*u)
+   const row=Math.min(448,Math.floor(255+85*x*x*4+v*82))
+   const dz=ready?z[row*cols+sample]/600:0
+   const sx=pw*x
+   const sy=pt+pw*(row/300-.2175)
+   px=sx*(1-blend)+width*.87*x*blend+sweep*span*(depth*sn+x*cs+dz)*.6
+   py=sy*(1-blend)+height*(.085+y*.21)*blend
    py+=span*.22*Math.cos(a)*sweep
    const radius=(1.1+v*1.65)*k
    pen.globalAlpha=Math.min(1,sweep*2)*(.48+v*.5)
-   pen.fillStyle=i%4?'#ffe123':portrait?'#161715':'#fff'
+   pen.fillStyle=i%4?'#ffe123':'#161715'
    pen.fillRect(width*.5+px*k,py+span*.12*d,radius,radius)
   }
  }
 }
 const shoulders=pointCloud(intro)
 const dedication=$('.dedication'), penStrokes=[...dedication.querySelectorAll('path')]
-const duration=penStrokes.map(path=>path.getTotalLength())
-const fullLength=duration.reduce((sum,n)=>sum+n,0)
+const strokeLengths=penStrokes.map(path=>path.getTotalLength())
+const fullLength=strokeLengths.reduce((sum,n)=>sum+n,0)
+// Draw the autograph stroke by stroke, the way it was written.
+function write(paths,progress){
+ let left=clamp(progress)*fullLength
+ paths.forEach((path,i)=>{
+  path.style.strokeDashoffset=1-clamp(left/strokeLengths[i])
+  left-=strokeLengths[i]
+ })
+}
 const introBits=[$('.foot'),$('.role')]
 function signScene(progress,exit,height,width){
  const t=clamp(progress/.76),ease=t*t*(3-2*t)
@@ -258,20 +264,38 @@ function signScene(progress,exit,height,width){
  frame.style.filter=ease?'grayscale('+ease+') brightness('+(1-.29*ease)+')':''
  for(const el of introBits){
   el.style.opacity=1-clamp(progress*3.5)
-  el.inert=progress>.3
  }
+ introBits[0].inert=progress>.3
  dedication.style.opacity=clamp((progress-.2)*4)*(1-clamp(exit*1.6))
- let length=clamp((progress-.23)/.69)*fullLength
- penStrokes.forEach((path,i)=>{
-  path.style.strokeDashoffset=1-clamp(length/duration[i])
-  length-=duration[i]
- })
+ write(penStrokes,(progress-.23)/.69)
+}
+// One request moves through the factory as you scroll. It goes live when it is signed.
+const factory=$('#ai'), steps=[...document.querySelectorAll('.steps>li')], codeLines=[...document.querySelectorAll('.sheet pre i')]
+$('.approval').append($('.dedication svg').cloneNode(true))
+const approval=[...document.querySelectorAll('.approval path')]
+let step=-1
+function runFactory(height){
+ const running=!motionSetting.matches&&height>=(innerWidth<height?640:560)
+ factory.classList.toggle('run',running)
+ if(!running)return
+ const travel=clamp(-factory.getBoundingClientRect().top/(factory.offsetHeight-height))*(steps.length+.4)
+ const now=Math.min(steps.length-1,Math.floor(travel)),part=travel-now
+ factory.style.setProperty('--progress',Math.min(1,travel/steps.length))
+ if(now!==step){
+  step=now
+  steps.forEach((el,i)=>{el.classList.toggle('on',i===now);el.classList.toggle('done',i<now)})
+  factory.classList.toggle('live',now===steps.length-1)
+ }
+ const typed=now>2?codeLines.length:now===2?part*1.5*codeLines.length+1:0
+ codeLines.forEach((el,i)=>el.classList.toggle('typed',i<typed))
+ write(approval,now>4?1:now===4?(part-.12)/.6:0)
 }
 let queued=false, lastSection
 function scrollStudio(){
  queued=false
  // A stable svh measurement avoids jumps as Safari retracts its toolbar.
  const height=intro.offsetHeight,width=intro.offsetWidth
+ runFactory(height)
  const runway=$('.runway').offsetHeight
  const tops=sections.map(el=>el.getBoundingClientRect().top)
  const entries=entrances.map((el,i)=>el.getBoundingClientRect().top-shifts[i])
@@ -309,13 +333,3 @@ for(const event of ['scroll','resize','pageshow','load'])addEventListener(event,
 motionSetting.addEventListener('change',schedule)
 new ResizeObserver(schedule).observe($('main'))
 scrollStudio()
-
-// The factory runs once, in order, when it scrolls into view.
-const line=$('.factory ol')
-if(!reduced){
- line.classList.add('waiting')
- new IntersectionObserver((seen,watch)=>{
-  if(!seen[0].isIntersecting)return
-  line.classList.remove('waiting');watch.disconnect()
- },{threshold:.15}).observe(line)
-}
