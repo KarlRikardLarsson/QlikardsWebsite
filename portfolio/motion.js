@@ -301,7 +301,7 @@ function scrollStudio(){
  const entries=entrances.map((el,i)=>el.getBoundingClientRect().top-shifts[i])
  const sectionAt=y=>sections[tops.reduce((last,top,i)=>top<=y?i:last,0)].id
  document.body.classList.toggle('away',scrollY>60)
- document.body.classList.toggle('night',!['intro','ai','rejected','experience','thoughts','contact'].includes(sectionAt(55)) || scrollY>height*.26&&sectionAt(55)==='intro')
+ document.body.classList.toggle('night',!['intro','ai','before','experience','thoughts','contact'].includes(sectionAt(55)) || scrollY>height*.26&&sectionAt(55)==='intro')
  const current=sectionAt(height*.45)
  if(current!==lastSection){
   lastSection=current
@@ -334,12 +334,12 @@ motionSetting.addEventListener('change',schedule)
 new ResizeObserver(schedule).observe($('main'))
 scrollStudio()
 
-// Cross out each rejected idea as it reaches the middle of the screen.
-const turned=$('.turned')
+// Cross out each earlier job as it reaches the middle of the screen.
+const past=$('.past')
 if(!reduced){
- turned.classList.add('waiting')
+ past.classList.add('waiting')
  const pen=new IntersectionObserver(seen=>{
   for(const {isIntersecting,target} of seen)if(isIntersecting){target.classList.add('seen');pen.unobserve(target)}
  },{rootMargin:'0px 0px -28% 0px'})
- for(const idea of turned.children)pen.observe(idea)
+ for(const job of past.children)pen.observe(job)
 }

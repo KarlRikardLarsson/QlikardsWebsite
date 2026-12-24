@@ -31,7 +31,7 @@ a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
 button{padding:0;border:0;background:none}
 main:focus{outline:none}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:4px;border-radius:4px}
-#ai :focus-visible,#experience :focus-visible,#rejected :focus-visible,#thoughts :focus-visible,.colophon :focus-visible{outline-color:var(--ink)}
+#ai :focus-visible,#experience :focus-visible,#before :focus-visible,#thoughts :focus-visible,.colophon :focus-visible{outline-color:var(--ink)}
 h1,h2,h3{font-weight:700;letter-spacing:-.035em;word-spacing:.05em}
 h2{font-size:var(--title);line-height:.95;letter-spacing:-.04em}
 em{font:400 1.1em/.88 var(--human);letter-spacing:-.02em}
@@ -162,22 +162,20 @@ nav{position:fixed;inset:0;z-index:5;display:grid;grid-template-columns:52% 42%;
 
 .run .pin:after{content:'';position:absolute;inset:auto 0 0;height:6px;background:var(--ink);transform:scaleX(var(--progress,0));transform-origin:left}
 
-/* Turned down. The proposal is sans, the answer is human. */
-#rejected{padding:14svh var(--gutter);background:var(--paper);color:var(--ink)}
-#rejected h2{max-width:17ch;margin-bottom:9svh}
-#rejected h2 em{white-space:nowrap}
-.turned li{padding:3.2svh 0;border-top:1px solid #17181455}
-.turned s,.turned strong{font-size:clamp(2.1rem,5.4vw,7rem);font-weight:700;line-height:1.06;letter-spacing:-.045em}
-.turned s{position:relative;display:inline-block;color:#8b8c84;text-decoration:none;white-space:nowrap;transition:color .5s .2s}
-.turned s:after{content:'';position:absolute;inset:54% -.12em auto;height:.085em;background:var(--ink);transform:rotate(-1.2deg);transform-origin:left;transition:transform .55s cubic-bezier(.6,0,.2,1)}
-.turned p{margin-top:10px;font-size:clamp(1.5rem,2.7vw,3.4rem);line-height:1.1;text-align:right;transition:opacity .4s .55s,transform .6s .5s var(--settle)}
-.turned strong{background:linear-gradient(var(--yellow),var(--yellow)) 0/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .7s cubic-bezier(.6,0,.2,1)}
+/* Earlier jobs, crossed out. The job is sans, the lesson is human. */
+#before{padding:14svh var(--gutter) 4svh;background:var(--paper);color:var(--ink)}
+#before h2{max-width:17ch;margin-bottom:9svh}
+#before h2 em{white-space:nowrap}
+.past li{padding:3.2svh 0;border-top:1px solid #17181455}
+.past s,.past strong{font-size:clamp(2.1rem,6.6vw,8.6rem);font-weight:700;line-height:1.06;letter-spacing:-.045em}
+.past s{position:relative;display:inline-block;color:#8b8c84;text-decoration:none;white-space:nowrap;transition:color .5s .2s}
+.past s:after{content:'';position:absolute;inset:54% -.12em auto;height:.085em;background:var(--ink);transform:rotate(-1.2deg);transform-origin:left;transition:transform .55s cubic-bezier(.6,0,.2,1)}
+.past p{margin-top:10px;font-size:clamp(1.5rem,2.7vw,3.4rem);line-height:1.1;text-align:right;transition:opacity .4s .55s,transform .6s .5s var(--settle)}
+.past strong{background:linear-gradient(var(--yellow),var(--yellow)) 0/100% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .7s cubic-bezier(.6,0,.2,1)}
 .waiting li:not(.seen) s{color:var(--ink)}
 .waiting li:not(.seen) s:after{transform:rotate(-1.2deg) scaleX(0)}
 .waiting li:not(.seen) strong{background-size:0 100%}
 .waiting li:not(.seen) p{opacity:0;transform:translateY(16px)}
-#rejected .cta{margin-top:5svh;background:var(--ink);color:var(--paper)}
-#rejected .cta:hover{background:var(--yellow);color:var(--ink)}
 
 /* Work */
 #work{padding:11svh var(--gutter);background:var(--dark)}
@@ -295,8 +293,8 @@ footer .cta{position:absolute;z-index:3;bottom:4%;left:50%;transform:translateX(
  #about{gap:40px}
  #about,#work,#experience,#thoughts{padding-block:88px}
  .steps{gap:10px}
- .turned s,.turned strong{font-size:6.6vw}
- .turned p{margin-top:14px}
+ .past s,.past strong{font-size:8.2vw}
+ .past p{margin-top:14px}
  .views{gap:34px}
  .job,.path li{display:block;padding:24px 0}
  .job p,.job small,.path p{margin-top:10px}
