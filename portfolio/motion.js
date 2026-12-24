@@ -269,7 +269,7 @@ function signScene(progress,exit,height,width){
  dedication.style.opacity=clamp((progress-.2)*4)*(1-clamp(exit*1.6))
  write(penStrokes,(progress-.23)/.69)
 }
-// One request moves through the factory as you scroll. It goes live when it is signed.
+// The rules are signed once. Then one request moves through the factory and goes live.
 const factory=$('#ai'), steps=[...document.querySelectorAll('.steps>li')], codeLines=[...document.querySelectorAll('.sheet pre i')]
 $('.approval').append($('.dedication svg').cloneNode(true))
 const approval=[...document.querySelectorAll('.approval path')]
@@ -286,9 +286,9 @@ function runFactory(height){
   steps.forEach((el,i)=>{el.classList.toggle('on',i===now);el.classList.toggle('done',i<now)})
   factory.classList.toggle('live',now===steps.length-1)
  }
- const typed=now>2?codeLines.length:now===2?part*1.5*codeLines.length+1:0
+ const typed=now>3?codeLines.length:now===3?part*1.5*codeLines.length+1:0
  codeLines.forEach((el,i)=>el.classList.toggle('typed',i<typed))
- write(approval,now>4?1:now===4?(part-.12)/.6:0)
+ write(approval,now?1:(part-.12)/.6)
 }
 let queued=false, lastSection
 function scrollStudio(){
