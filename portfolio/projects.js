@@ -21,7 +21,7 @@
    t.className='done'
   }
   get('status').textContent='5 / 5 · Environment ready'
-  this.textContent='Replay demo ↻'
+  this.textContent='Replay demo'
   this.disabled=false
  }
  choose('.flow',i=>get('explain').textContent=[

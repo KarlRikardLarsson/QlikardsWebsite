@@ -10,13 +10,13 @@ menu.onclick=()=>toggle(links.inert)
 links.onclick=e=>{if(e.target.closest('a'))toggle(false)}
 addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);menu.focus()}})
 
-const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',timeStyle:'medium'})
+const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',timeStyle:'short'})
 function time(){$('time').textContent=clock.format(new Date())}
 time();setInterval(time,1000)
 const examples=[
  [$('#scenario strong').textContent,$('#scenario p').textContent],
- ['You assign a task.','Give an agent a company name. It finds recent reports, compares priorities and drafts a briefing with sources for you to check.'],
- ['You set the ground rules.','An AI teammate monitors your target accounts, flags changes and prepares a weekly shortlist. You review the evidence and decide who to contact.']
+ ['An agent does the task.','You describe the change. An agent writes the measure, runs the tests and opens a pull request for you to review.'],
+ ['A team of agents does the job.','A request comes in. Agents plan, build, test and document it. You set the rules, check the evidence and approve what goes live.']
 ]
 const stages=document.querySelectorAll('.steps button')
 const chart=$('.productivity')
@@ -326,7 +326,7 @@ function scrollStudio(){
  const chartTop=chart.getBoundingClientRect().top
  const sectionAt=y=>sections[tops.reduce((last,top,i)=>top<=y?i:last,0)].id
  document.body.classList.toggle('away',scrollY>60)
- document.body.classList.toggle('night',!['intro','ai','systems','contact'].includes(sectionAt(55)) || scrollY>height*.26&&sectionAt(55)==='intro')
+ document.body.classList.toggle('night',!['intro','ai','thoughts','systems','contact'].includes(sectionAt(55)) || scrollY>height*.26&&sectionAt(55)==='intro')
  const current=sectionAt(height*.45)
  if(current!==lastSection){
   lastSection=current
