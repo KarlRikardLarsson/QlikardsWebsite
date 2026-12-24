@@ -299,3 +299,4 @@ p{letter-spacing:-.005em}
 .factory p{color:inherit;font-size:1.05rem;line-height:1.4;margin:8px 0 0;max-width:34ch}
 #ai .chartnote{margin-top:22px}
 @media(max-width:760px){.factory{margin:56px 0 0}.factory ol{grid-template-columns:1fr;gap:10px}.factory li{min-height:0;padding:20px}.factory strong{margin-top:14px}}
+@media(min-width:761px){.views{grid-template-columns:repeat(3,1fr);gap:4vw}.views h3{font-size:clamp(1.6rem,2.3vw,2.8rem)}}
