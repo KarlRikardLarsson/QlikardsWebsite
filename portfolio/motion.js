@@ -43,8 +43,8 @@ const position={x:300,y:300},target={x:300,y:300}
 let ready=false,active=false,amount=0,raf=0,prev=0,angle=0
 async function fit(){
  const image=new Image()
- image.src='rikard.webp'
- const [buffer]=await Promise.all([fetch('face.bin').then(r=>r.arrayBuffer()),image.decode()])
+ image.src='portfolio/rikard.webp'
+ const [buffer]=await Promise.all([fetch('portfolio/face.bin').then(r=>r.arrayBuffer()),image.decode()])
  const data=new Int16Array(buffer)
  if(data.length!==121*181)return
  const tex=document.createElement('canvas');tex.width=cols;tex.height=rows

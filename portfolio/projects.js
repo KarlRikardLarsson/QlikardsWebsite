@@ -54,4 +54,23 @@
  }
  choose('.filter',dashboard)
  dashboard(0)
+ // Replay measured load times. Each lane fills over its own time, four times faster.
+ const lanes=[...document.querySelectorAll('.lanes button')]
+ const speed=4
+ lanes.forEach(pick=>pick.onclick=async()=>{
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+  lanes.forEach(l=>{l.disabled=true;l.classList.remove('won','ran');l.setAttribute('aria-pressed',String(l===pick));l.lastElementChild.textContent=''})
+  get('verdict').textContent='You picked '+pick.firstElementChild.textContent+'. Loading 15 million rows…'
+  const best=lanes.reduce((a,b)=>+a.dataset.time<+b.dataset.time?a:b)
+  await Promise.all(lanes.map(async l=>{
+   const seconds=+l.dataset.time
+   if(!still)await l.children[1].animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:seconds*1000/speed}).finished
+   l.classList.add('ran')
+   l.lastElementChild.textContent=seconds+' s'
+   if(l!==best)return
+   l.classList.add('won')
+   get('verdict').textContent=pick===best?'You called it. Nested If() takes it in 1.5 seconds.':'Nested If() wins in 1.5 seconds. You picked '+pick.firstElementChild.textContent+', which took '+pick.dataset.time+' seconds.'
+  }))
+  lanes.forEach(l=>l.disabled=false)
+ })
 })()

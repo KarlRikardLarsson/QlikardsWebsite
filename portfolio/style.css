@@ -277,3 +277,26 @@ footer .signed{margin-top:5svh}
  .system span{font-size:calc(var(--card)*.156)}
  .system{padding-inline:0}
 }
+
+/* Mark the current page with an underline, so it doesn't look crossed out. */
+.choices a[aria-current]:after{top:auto;bottom:-.04em;height:4px;transform:rotate(-1.5deg)}
+.system small{font-size:max(10px,calc(var(--card)*.052));letter-spacing:0}
+.system span{font-size:calc(var(--card)*.125)}
+#work .proof{font-size:clamp(1.15rem,1.9vw,2rem);max-width:34ch;margin:-2svh 0 5svh;color:var(--paper);line-height:1.3}
+/* Keep the skills on either side of the portrait. */
+.skills{left:0;right:0;transform:none;display:flex;justify-content:space-between;padding:0 3vw;font-size:1.65vw}
+@media(max-aspect-ratio:.96){.skills{display:none}}
+.race{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;margin:0 0 8svh;padding-top:5vw;border-top:1px solid #ffffff44}
+.race h3{margin:22px 0 0;font:700 clamp(2.1rem,4vw,5rem)/.97 Arial;letter-spacing:-.067em}
+.race p{font-size:clamp(1rem,1.28vw,1.45rem)}
+.lanes{display:grid;gap:10px}
+.lanes button{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;border:1px solid #ffffff55;border-radius:8px;overflow:hidden;font-weight:bold;text-align:left}
+.lanes button:hover:enabled,.lanes button:focus-visible,.lanes [aria-pressed=true]{border-color:var(--yellow)}
+.lanes button:disabled{color:inherit;cursor:default}
+.lanes i{position:absolute;inset:0;background:#4a471f;transform-origin:left;transform:scaleX(0)}
+.lanes .ran i{transform:none}
+.lanes span,.lanes b{position:relative;z-index:1}
+.lanes .won{color:#161713}.lanes .won i{background:var(--yellow);transform:none}
+#verdict{min-height:2.7em;margin-top:18px}
+.race .racenote{font-size:.85rem;margin:10px 0 0;color:#babbb6;max-width:none}.racenote a{text-decoration:underline}
+@media(max-width:760px){.race{display:block;padding-top:44px}}

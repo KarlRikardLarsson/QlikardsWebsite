@@ -1,113 +1,126 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qlikard — Qlik Tips & Tricks</title>
-  <meta name="description" content="Scripts, visualizations, Qlik Automate, and everything Qlik — by Qlikard." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Qlikard — Qlik Tips & Tricks" />
-  <meta property="og:description" content="Scripts, visualizations, Qlik Automate, and everything Qlik — by Qlikard." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231F8B4C'/><text x='16' y='22' font-family='system-ui,sans-serif' font-size='21' font-weight='700' fill='%23FAF7F2' text-anchor='middle'>Q</text></svg>" />
-  <link rel="stylesheet" href="css/style.css" />
-</head>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f7f1">
+<title>Rikard Larsson | BI &amp; Data Consultant in Stockholm</title>
+<meta name="description" content="BI and data consultant in Stockholm. I build analytics and data warehouses, automate the repetitive parts and help teams put AI to work."><link rel="canonical" href="https://qlikard.com/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://qlikard.com/"><meta property="og:title" content="Rikard Larsson | BI &amp; Data Consultant"><meta property="og:description" content="BI and data consultant in Stockholm. I build analytics and data warehouses, automate the repetitive parts and help teams put AI to work."><meta property="og:image" content="https://qlikard.com/portfolio/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="portfolio/autograph.svg"><link rel="preload" href="portfolio/anton.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="portfolio/style.css"></head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<clipPath id="wideEdge" clipPathUnits="objectBoundingBox"><path d="M0 .085 Q0 .05 .02 .05H.38 C.414 .05 .417 0 .45 0H.55 C.583 0 .586 .05 .62 .05H.98Q1 .05 1 .085V.93Q1 .965 .98 .965H.87C.85 .965 .85 1 .83 1H.17C.15 1 .15 .965 .13 .965H.02Q0 .965 0 .93Z"/></clipPath>
+<clipPath id="tallEdge" clipPathUnits="objectBoundingBox"><path d="M0 .04Q0 .016 .038 .016H.38C.416 .016 .416 0 .45 0H.55C.584 0 .584 .016 .62 .016H.962Q1 .016 1 .04V.95Q1 .975 .96 .975H.88C.851 .975 .846 1 .812 1H.188C.154 1 .149 .975 .12 .975H.04Q0 .975 0 .95Z"/></clipPath>
+</defs></svg>
+<header><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button></header>
+<nav id="links" aria-label="Main navigation" inert><a class="menu-name" href="#home"><span>Rikard</span><strong>Larsson</strong></a><div class="photos" aria-hidden="true"><img src="portfolio/rikard.webp" alt=""><img src="portfolio/ieem-talk.webp" alt=""><img src="portfolio/ieem-hall.webp" alt=""><img src="portfolio/ieem-pair.webp" alt=""></div><div class="choices"><a href="#home">Home</a><a href="#about">About me</a><a href="#work">My work</a><a href="#ai">AI maturity</a><a href="#systems">What I do</a><a href="portfolio/Rikard-Larsson-CV.pdf" target="_blank">My CV</a><a href="#contact">Contact</a></div><div class="net"><a href="mailto:rikard.larsson@kolibrivision.se">Email me</a><a href="https://www.linkedin.com/in/kr-larsson/">LinkedIn</a><a href="https://github.com/KarlRikardLarsson">GitHub</a></div></nav>
+<main>
+<div id="home"><section id="intro"><div class="frame">
+<div class="portrait"><svg viewBox="0 0 600 900" role="img" aria-label="Rikard Larsson"><defs><clipPath id="profile"><path d="M0 663 Q9 607 21 570 Q45 510 80 494 L201 444 Q221 428 230 427 L230 402 Q217 384 211 338 Q196 346 197 319 L195 284 Q187 263 201 270 L202 216 Q196 184 214 169 Q243 135 283 133 Q319 125 358 144 Q406 163 402 219 L401 275 Q416 258 413 290 L406 332 Q403 348 390 340 Q384 372 376 389 L376 421 Q393 424 413 442 Q502 472 539 499 Q584 530 592 613 Q599 657 600 717 V900H0Z"/></clipPath></defs><image href="portfolio/rikard.webp" width="600" height="900" clip-path="url(#profile)"/></svg><div class="touch-area" aria-hidden="true"></div><canvas id="dots" aria-hidden="true"></canvas></div>
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-logo" href="index.html">Qlik<span>ard</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="tools.html">Tools</a></li>
-      <li><a href="about.html">About</a></li>
-      <li>
-        <a class="nav-icon-link" href="https://www.linkedin.com/in/kr-larsson/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect x="2" y="9" width="4" height="12"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a>
-      </li>
-    </ul>
-  </div>
-</nav>
+<div class="role"><span>Profile</span><a href="#about"><svg viewBox="0 0 80 38" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 32L21 23 32 27 48 9 58 16 75 4"/><circle cx="21" cy="23" r="3"/><circle cx="48" cy="9" r="3"/><circle cx="75" cy="4" r="3"/></svg><h1><span class="sr">Rikard Larsson, </span>BI &amp; AI<br>Consultant</h1></a><a href="#ai">AI maturity</a></div>
+<img class="ink" src="portfolio/autograph.svg" alt="Rikard Larsson">
+</div>
+<div class="foot">
+<span>Stockholm, SE <time></time></span>
+<a class="scroll" href="#statement"><i></i>Scroll to explore</a>
+<div><a href="portfolio/Rikard-Larsson-CV.pdf" target="_blank">CV</a><a href="https://www.linkedin.com/in/kr-larsson/">LinkedIn</a></div>
+</div><div class="dedication" aria-hidden="true"><small>A message from Rikard</small><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 188" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3">
+<g transform="translate(4 46) rotate(-5)">
+<path pathLength="1" d="M22 51C18 62 8 58 16 48C34 24 106 -6 106 14C106 37 40 71 31 69C27 65 54 61 74 87Q105 126 145 121M72 23Q12 136 29 94L65 32"/>
+<path pathLength="1" d="M86 69Q72 93 86 83L106 65M92 57l3-4M104 79Q113 57 142 17Q149 11 143 23L108 73Q144 47 127 64Q113 72 133 77Q147 79 156 61Q151 56 142 73Q138 84 158 63Q151 81 173 59L169 70Q181 53 187 59Q196 65 212 54Q196 47 189 67Q195 76 235 16Q244 3 232 19C179 107 226 62 252 54"/>
+<path pathLength="1" d="M242 48C254 57 329 -9 307 3C286 15 240 124 220 107C211 91 265 81 286 90Q338 111 384 93M289 69Q291 53 280 66Q265 88 292 63Q281 86 309 60L302 74Q310 59 319 60L338 55Q319 62 336 71Q327 79 321 75Q332 75 361 54Q347 60 357 70Q349 77 342 74L378 55C372 48 358 78 374 69Q386 57 376 55Q380 66 397 54L389 68Q414 46 410 55C396 79 450 49 485 49"/>
+<path pathLength="1" stroke-width="2" d="M100 117Q230 79 475 72Q309 84 196 111"/>
+</g></svg>
+</div></section><div class="runway" aria-hidden="true"></div>
+<section id="statement"><small>Rikard Larsson / Stockholm</small><h2><span>I build <em>data</em></span><span>platforms,</span><span><em>automate</em> tasks</span><span>and help teams</span><span>put <em>AI to work.</em></span></h2>
+<a class="result" href="#work">I built a Qlik Cloud installer that set up a complete environment in <b>under a minute</b> for <b>20+ customers.</b> <span aria-hidden="true">↘</span></a>
+</section></div>
+<section id="about"><figure class="stage"><div><img src="portfolio/ieem-talk.webp" alt="Presenting my research in Bangkok"></div><figcaption>IEEE IEEM · Bangkok, 2024</figcaption></figure><div><small>About me</small><h2>Hej, I’m Rikard.</h2><p>I’m a business intelligence consultant at Kolibri Vision in Stockholm. Two clients continued working with me when I moved here. I work with Microsoft Fabric and Qlik, and coach our Qlik team on using AI.</p><p>Before consulting, I investigated payments in Malta. Today I use SQL, Fabric and Qlik to help teams answer business questions for themselves.</p><a class="cta" href="portfolio/Rikard-Larsson-CV.pdf" target="_blank">View my CV</a></div></section>
+<section id="work"><small>Selected work</small><h2>What I build</h2>
+<p class="proof">Every prospect I built a proof of concept for at Exsitec became a customer.</p>
+<div class="stats">
+<div><b>900+</b>apps in the Qlik environment I built templates for</div>
+<div><b>30 min</b>saved per project by automating setup with Qlik and Azure APIs</div>
+<div><b>3/3</b>Qlik Cloud migrations delivered on time and within budget</div>
+</div>
+<div class="lab">
+<div class="picker" role="group" aria-label="Explore a project">
+<button aria-controls="install" aria-pressed="true">Installer</button>
+<button aria-controls="model" aria-pressed="false">Architecture</button>
+<button aria-controls="monitor" aria-pressed="false">Monitoring</button>
+</div>
+<article id="install">
+<div><small>Exsitec / Qlik Automate</small><h3>From zero to ETL in under a minute.</h3>
+<p>I turned the steps for setting up a Qlik Cloud environment into one workflow. It served 20+ customers.</p>
+<button class="action" id="run">Run demo ↗</button></div>
+<div class="screen"><small>Simulated deployment</small>
+<ol id="pipeline"><li>Data connections</li><li>Qlik applications</li><li>Load scripts</li><li>Reload automations</li><li>Version control</li></ol>
+<output id="status">Ready to install</output></div>
+</article>
+<article id="model" hidden>
+<div><small>Kolibri Vision / Semantic layer</small><h3>One definition across dashboards.</h3>
+<p>I built a semantic layer and used GitHub Actions to sync Qlik measures and dimensions. Follow a sample measure from its definition to the dashboards that use it.</p></div>
+<div class="screen"><small>Interactive architecture · Example</small>
+<div class="flow" role="group" aria-label="Follow the measure"><button aria-pressed="true">01 &nbsp; Shared definition</button>↓<button aria-pressed="false">02 &nbsp; GitHub Actions</button>↓<button aria-pressed="false">03 &nbsp; Qlik Cloud</button></div>
+<output id="explain">Define gross profit once as revenue minus cost of goods sold.</output></div>
+</article>
+<article id="monitor" hidden>
+<div><small>Kolibri Vision / Qlik operations</small><h3>Which backups need attention?</h3>
+<p>I built a standard backup solution for customer environments, automated reloads and created monitoring reports. Select a day to inspect the sample run history.</p>
+<div class="filter" role="group" aria-label="Environment"><button aria-pressed="true">Production</button><button aria-pressed="false">Test</button></div></div>
+<div class="screen"><small>Backup success · Sample data</small>
+<strong id="rate"></strong><div id="bars" role="group" aria-label="Daily backup results"></div><output id="report"></output></div>
+</article>
+</div>
+<div class="race" role="region" aria-labelledby="race-title">
+<div class="race-head"><small>Benchmark / 15 million rows</small><h3 id="race-title">Which one wins?</h3>
+<p>Four ways to sort 15 million sales into price bands in Qlik. They all give the same answer. Pick the one you think is fastest.</p></div>
+<div class="screen"><div class="lanes" role="group" aria-label="Pick the fastest method">
+<button data-time="1.5"><span>Nested If()</span><i></i><b></b></button>
+<button data-time="3.7"><span>Class()</span><i></i><b></b></button>
+<button data-time="28"><span>IntervalMatch</span><i></i><b></b></button>
+<button data-time="2"><span>ApplyMap()</span><i></i><b></b></button>
+</div><output id="verdict">Pick a lane to start.</output>
+<p class="racenote">Average times from my own test with five bands, replayed at 4× speed. IntervalMatch also does a join here, so it has more work to do. <a href="posts/classify-data-benchmark.html">Read the full test</a></p></div>
+</div>
+<details><summary>Migration to Microsoft Fabric</summary><p>We migrated a full set of stored procedures to Microsoft Fabric.</p></details>
+<details><summary>Presales at Exsitec</summary><p>I led proofs of concept in time management, finance and sales and demonstrated Qlik Cloud to executives.</p></details>
+<details><summary>Qlik at scale</summary><p>I designed and tuned shared templates for an on-premises Qlik deployment serving roughly 40 customers. Each customer processed around 110 million transactions a month.</p></details>
+<details><summary>AI for sales research</summary><p>I built bots that research prospects and monitor competitors. I also work with our Qlik team to put AI to use in their daily work.</p></details>
+<details><summary>Trustworthy AI research</summary><p>I co-authored a study on transparency, reliability and safety in AI and presented it at IEEE IEEM in Bangkok in 2024.</p></details></section>
+<section id="ai" aria-labelledby="curve-title">
+<div class="curve-head">
+<h2 id="curve-title">AI maturity<br><em>curve</em></h2>
+<p>How much sales research would you hand over to AI? Choose a stage to see what changes.</p>
+</div>
+<figure class="productivity">
+<div class="chart">
+<div class="scale">Potential productivity</div>
+<svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="tint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffe123" stop-opacity=".5"/><stop offset="1" stop-color="#ffe123" stop-opacity=".01"/></linearGradient>
+<pattern id="ticks" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M1 0V6" stroke="#171816" stroke-width="4"/></pattern>
+<path id="area" d="M0 258Q500 252 1000 12V300H0Z"/>
+</defs>
+<use href="#area" fill="url(#tint)"/><use href="#area" fill="url(#ticks)" opacity=".75"/>
+<path class="trajectory" d="M0 258Q500 252 1000 12" stroke="var(--yellow)" fill="none" stroke-width="3" vector-effect="non-scaling-stroke" pathLength="1"/>
+</svg>
+<div class="steps" role="group" aria-label="Select an AI maturity stage">
+<button aria-pressed="true" aria-controls="scenario"><i></i><span>Chatbots</span></button>
+<button aria-pressed="false" aria-controls="scenario"><i></i><span>Agents</span></button>
+<button aria-pressed="false" aria-controls="scenario"><i></i><span>AI teammates</span></button>
+</div>
+</div>
+<div id="scenario" aria-live="polite" aria-atomic="true"><strong>You ask a question.</strong><p>You find a company’s annual report and ask a chatbot to identify priorities that might shape your pitch. You decide which ones matter.</p></div>
+</figure>
+<p class="chartnote">The curve illustrates potential gains. It doesn’t show measured results.</p>
+</section>
+<section id="systems" aria-labelledby="systemTitle"><div class="deck">
+<h2 id="systemTitle">What I <em>work with</em></h2>
+<div class="fan" role="group" aria-label="Select an area"><button class="system" style="--accent:#ff623e;--slot:-2;--distance:2" aria-label="Data warehouse" aria-pressed="false" data-summary="I was part of a full migration of stored procedures to Microsoft Fabric. I also use dbt and SQL to build tables a business can report on."><span>Data warehouse</span><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M22 58l78 -36 78 36 -78 36Z"/><path d="M22 64l78 -36 78 36 -78 36Z"/><path d="M22 70l78 -36 78 36 -78 36Z"/><path d="M22 76l78 -36 78 36 -78 36Z"/><path d="M22 82l78 -36 78 36 -78 36Z"/><path d="M22 88l78 -36 78 36 -78 36Z"/><path d="M22 94l78 -36 78 36 -78 36Z"/><path d="M22 100l78 -36 78 36 -78 36Z"/><path d="M22 106l78 -36 78 36 -78 36Z"/><path d="M22 112l78 -36 78 36 -78 36Z"/><path d="M22 118l78 -36 78 36 -78 36Z"/><path d="M22 124l78 -36 78 36 -78 36Z"/><path d="M22 130l78 -36 78 36 -78 36Z"/><path d="M22 136l78 -36 78 36 -78 36Z"/></svg><small>Fabric · dbt · SQL</small></button><button class="system" style="--accent:#ff9970;--slot:-1;--distance:1" aria-label="Automation" aria-pressed="false" data-summary="I automate work people repeat. My Qlik Cloud installer set up a complete environment in under a minute for 20+ customers."><span>Automation</span><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(0 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(6 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(12 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(18 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(24 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(30 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(36 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(42 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(48 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(54 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(60 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(66 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(72 100 100)"/><rect x="41" y="41" width="118" height="118" rx="26" transform="rotate(78 100 100)"/></svg><small>Qlik Automate · GitHub</small></button><button class="system" style="--accent:#ffe123;--slot:0;--distance:0" aria-label="Analytics" aria-pressed="true" data-summary="I build and tune Qlik apps, including shared templates for an environment with 900+ apps."><span>Analytics</span><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="77" cy="77" r="69"/><circle cx="80" cy="80" r="67"/><circle cx="83" cy="83" r="65"/><circle cx="86" cy="86" r="63"/><circle cx="89" cy="89" r="61"/><circle cx="92" cy="92" r="59"/><circle cx="95" cy="95" r="57"/><circle cx="98" cy="98" r="55"/><circle cx="101" cy="101" r="53"/><circle cx="104" cy="104" r="51"/><circle cx="107" cy="107" r="49"/><circle cx="110" cy="110" r="47"/><circle cx="113" cy="113" r="45"/><circle cx="116" cy="116" r="43"/></svg><small>Qlik · SQL</small></button><button class="system" style="--accent:#63dac4;--slot:1;--distance:1" aria-label="AI" aria-pressed="false" data-summary="I build bots that research prospects and track competitors, and I coach our Qlik team on using AI."><span>AI</span><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M12 95C50 -120 150 250 188 25"/><path d="M12 101C50 -110 150 241 188 31"/><path d="M12 107C50 -100 150 232 188 37"/><path d="M12 113C50 -90 150 223 188 43"/><path d="M12 119C50 -80 150 214 188 49"/><path d="M12 125C50 -70 150 205 188 55"/><path d="M12 131C50 -60 150 196 188 61"/><path d="M12 137C50 -50 150 187 188 67"/><path d="M12 143C50 -40 150 178 188 73"/><path d="M12 149C50 -30 150 169 188 79"/><path d="M12 155C50 -20 150 160 188 85"/><path d="M12 161C50 -10 150 151 188 91"/><path d="M12 167C50 0 150 142 188 97"/><path d="M12 173C50 10 150 133 188 103"/></svg><small>Agents · Coaching</small></button><button class="system" style="--accent:#b5a2ff;--slot:2;--distance:2" aria-label="Semantic layer" aria-pressed="false" data-summary="I built a semantic layer and used GitHub Actions to sync shared measures and dimensions across Qlik apps."><span>Semantic layer</span><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="144.00" cy="100.00" r="42"/><circle cx="139.64" cy="119.09" r="42"/><circle cx="127.43" cy="134.40" r="42"/><circle cx="109.79" cy="142.90" r="42"/><circle cx="90.21" cy="142.90" r="42"/><circle cx="72.57" cy="134.40" r="42"/><circle cx="60.36" cy="119.09" r="42"/><circle cx="56.00" cy="100.00" r="42"/><circle cx="60.36" cy="80.91" r="42"/><circle cx="72.57" cy="65.60" r="42"/><circle cx="90.21" cy="57.10" r="42"/><circle cx="109.79" cy="57.10" r="42"/><circle cx="127.43" cy="65.60" r="42"/><circle cx="139.64" cy="80.91" r="42"/></svg><small>Qlik · GitHub Actions</small></button></div><div class="deckControls"><button aria-label="Previous area">←</button><strong>Analytics</strong><button aria-label="Next area">→</button></div><p aria-live="polite">I build and tune Qlik apps, including shared templates for an environment with 900+ apps.</p></div></section>
+<section id="contact"><div class="net"><a href="https://www.linkedin.com/in/kr-larsson/">LinkedIn</a><a href="https://github.com/KarlRikardLarsson">GitHub</a></div>
+<footer><img class="signed" src="portfolio/signed.svg" alt="Rikard Larsson"><h2>Let’s talk<br><em>data &amp; AI.</em></h2>
+<div class="pages"><small>Pages</small><a href="#home">Home</a><a href="#about">About me</a><a href="#work">My work</a><a href="#ai">AI maturity</a><a href="#systems">What I do</a></div>
+<div class="follow"><small>Connect</small><a href="https://www.linkedin.com/in/kr-larsson/">LinkedIn</a><a href="https://github.com/KarlRikardLarsson">GitHub</a><a href="portfolio/Rikard-Larsson-CV.pdf" target="_blank">My CV</a><a href="writing.html">Writing</a></div>
+<div class="skills" aria-hidden="true"><span>Fabric &nbsp; Qlik &nbsp; SQL &nbsp; dbt</span><span>Python &nbsp; Azure &nbsp; Power BI</span></div><div class="portrait"><svg viewBox="0 0 600 900" role="img" aria-label="Rikard Larsson"><defs><clipPath id="profile2"><path d="M0 663 Q9 607 21 570 Q45 510 80 494 L201 444 Q221 428 230 427 L230 402 Q217 384 211 338 Q196 346 197 319 L195 284 Q187 263 201 270 L202 216 Q196 184 214 169 Q243 135 283 133 Q319 125 358 144 Q406 163 402 219 L401 275 Q416 258 413 290 L406 332 Q403 348 390 340 Q384 372 376 389 L376 421 Q393 424 413 442 Q502 472 539 499 Q584 530 592 613 Q599 657 600 717 V900H0Z"/></clipPath></defs><image href="portfolio/rikard.webp" width="600" height="900" clip-path="url(#profile2)"/></svg></div>
 
-<!-- HERO -->
-<header class="hero">
-  <p class="hero-eyebrow">Qlik tips & tricks</p>
-  <h1>Hi, I'm Qlikard.<br>I write about Qlik.</h1>
-  <p>Scripts, visualizations, Qlik Automate flows, and the small things that make working with Qlik faster and cleaner.</p>
-  <div class="hero-meta">
-    <span id="hero-post-count">—</span> posts&nbsp;&nbsp;·&nbsp;&nbsp;4 categories&nbsp;&nbsp;·&nbsp;&nbsp;Last updated <span id="hero-updated">—</span>
-  </div>
-</header>
-
-<main class="container">
-
-  <!-- CATEGORY PILLS + SEARCH (one row) -->
-  <div class="controls-row">
-    <div class="categories-row">
-      <button class="cat-pill active" data-filter="all" onclick="filterCategory('all', this)">
-        All <span class="pill-count" id="count-all"></span>
-      </button>
-      <button class="cat-pill" data-filter="scripts" onclick="filterCategory('scripts', this)">
-        Scripts <span class="pill-count" id="count-scripts"></span>
-      </button>
-      <button class="cat-pill" data-filter="viz" onclick="filterCategory('viz', this)">
-        Visualizations <span class="pill-count" id="count-viz"></span>
-      </button>
-      <button class="cat-pill" data-filter="automate" onclick="filterCategory('automate', this)">
-        Qlik Automate <span class="pill-count" id="count-automate"></span>
-      </button>
-      <button class="cat-pill" data-filter="general" onclick="filterCategory('general', this)">
-        General <span class="pill-count" id="count-general"></span>
-      </button>
-    </div>
-    <div class="search-field">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
-      <input id="search-input" type="search" placeholder="Search posts…" autocomplete="off" />
-    </div>
-  </div>
-
-  <!-- FEATURED POST (rendered by JS) -->
-  <div class="featured-wrap" id="featured-post"></div>
-
-  <!-- POST LIST -->
-  <div class="posts-list" id="posts-grid"></div>
-
-</main>
-
-<footer>
-  <div class="footer-grid">
-    <div class="footer-col footer-brand-col">
-      <a class="nav-logo" href="index.html">Qlik<span>ard</span></a>
-      <p class="footer-blurb">Qlik notes by Rikard Larsson. Written down so I only have to solve things once.</p>
-      <span class="footer-copy">© 2026</span>
-    </div>
-    <div class="footer-col">
-      <div class="footer-heading">Categories</div>
-      <a href="index.html">Scripts <span class="footer-count" id="footer-count-scripts"></span></a>
-      <a href="index.html">Visualizations <span class="footer-count" id="footer-count-viz"></span></a>
-      <a href="index.html">Qlik Automate <span class="footer-count" id="footer-count-automate"></span></a>
-    </div>
-    <div class="footer-col footer-recent-col">
-      <div class="footer-heading">Recent</div>
-      <div id="footer-recent"></div>
-    </div>
-    <div class="footer-col">
-      <div class="footer-heading">Elsewhere</div>
-      <a href="tools.html">Tools</a>
-      <a href="https://www.linkedin.com/in/kr-larsson/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://www.kolibrivision.se/" target="_blank" rel="noopener">Kolibri Vision ↗</a>
-      <a href="about.html">About</a>
-    </div>
-  </div>
-</footer>
-
-<script src="js/posts-data.js"></script>
-<script src="js/app.js"></script>
-</body>
-</html>
+<a class="cta" href="mailto:rikard.larsson@kolibrivision.se">rikard.larsson@kolibrivision.se</a></footer><div class="colophon">© 2026 Rikard Larsson <a href="#home">Back to top</a></div></section></main>
+<script src="portfolio/projects.js"></script><script src="portfolio/motion.js"></script></body></html>
