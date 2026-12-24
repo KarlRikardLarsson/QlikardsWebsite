@@ -249,7 +249,7 @@ const shoulders=pointCloud(intro)
 const dedication=$('.dedication'), penStrokes=[...dedication.querySelectorAll('path')]
 const duration=penStrokes.map(path=>path.getTotalLength())
 const fullLength=duration.reduce((sum,n)=>sum+n,0)
-const introBits=[$('.foot'),$('.role'),$('.ink')]
+const introBits=[$('.foot'),$('.role')]
 function signScene(progress,exit,height,width){
  const t=clamp(progress/.76),ease=t*t*(3-2*t)
  const inset=Math.max(0,50-42*height/width)*ease
@@ -309,3 +309,13 @@ for(const event of ['scroll','resize','pageshow','load'])addEventListener(event,
 motionSetting.addEventListener('change',schedule)
 new ResizeObserver(schedule).observe($('main'))
 scrollStudio()
+
+// The factory runs once, in order, when it scrolls into view.
+const line=$('.factory ol')
+if(!reduced){
+ line.classList.add('waiting')
+ new IntersectionObserver((seen,watch)=>{
+  if(!seen[0].isIntersecting)return
+  line.classList.remove('waiting');watch.disconnect()
+ },{threshold:.15}).observe(line)
+}
