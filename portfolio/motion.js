@@ -200,7 +200,7 @@ const intro=$('#intro'), stage=$('.stage'), picture=$('.stage img')
 const sections=[...document.querySelectorAll('main section')]
 const linksBySection=[...document.querySelectorAll('.choices a')]
 linksBySection.forEach((a,i)=>a.style.setProperty('--order',i))
-const entrances=[stage,$('#about>div'),$('#work h2'),...document.querySelectorAll('details'),$('.curve-head'),$('footer')]
+const entrances=[stage,$('#about>div'),$('#work h2'),...document.querySelectorAll('.job'),$('.curve-head'),$('footer')]
 const shifts=entrances.map(()=>0)
 const plot=$('.chart svg'), motionSetting=matchMedia('(prefers-reduced-motion: reduce)')
 // Two views of the same point cloud. Keep the face itself pointer-only.
