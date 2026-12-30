@@ -53,10 +53,10 @@
       check the changes, and send them back to Qlik Cloud.
     </p>
 
-    <p id="paused">
-      <strong>Downloads are paused for now.</strong> The code and the installer will be back here soon.
-      Want to know when? <a href="mailto:rikard.karl@hotmail.com">Send me an email</a>.
-    </p>
+    <div class="about-links">
+      <a href="#install" class="about-cta">Install it</a>
+      <a href="https://github.com/KarlRikardLarsson/qlik-forge" target="_blank" rel="noopener" class="about-cta">View on GitHub ↗</a>
+    </div>
 
     <figure class="post-figure">
       <img src="images/hypersmith-safe-build.png" width="1800" height="1050" alt="Hypersmith in VS Code. The sidebar lists Qlik Cloud spaces and apps. A dialog asks whether to build the Sales app and lists one change, the measure Revenue." />
@@ -73,11 +73,25 @@
       <li><strong>AI agents</strong> such as Claude Code, Cursor and Copilot can use the same steps from the command line. They are told to ask you before they replace a load script or overwrite someone's changes.</li>
     </ul>
 
+    <h2 id="install">Install</h2>
+    <p>
+      You need <a href="https://qlik.dev/toolkits/qlik-cli/" target="_blank" rel="noopener">qlik-cli</a>
+      and your own API key for your Qlik Cloud tenant. Then:
+    </p>
+    <ol>
+      <li>Download <a href="https://github.com/KarlRikardLarsson/qlik-forge/releases/latest/download/hypersmith.vsix">hypersmith.vsix</a>.</li>
+      <li>In VS Code, open Extensions, click <code>...</code> and choose <strong>Install from VSIX...</strong></li>
+      <li>Open a folder, click the Hypersmith icon in the activity bar, and choose <strong>Create Context</strong> to connect your tenant.</li>
+    </ol>
+    <p>
+      If you prefer the terminal, the <a href="https://github.com/KarlRikardLarsson/qlik-forge#install" target="_blank" rel="noopener">README</a> has a one-line install.
+    </p>
+
     <h2>Before you use it</h2>
     <p>
       Hypersmith is new and changes often. Start with a test app in a development space, and keep
       your files in git. If something breaks or is missing,
-      <a href="mailto:rikard.karl@hotmail.com">tell me</a>.
+      <a href="https://github.com/KarlRikardLarsson/qlik-forge/issues" target="_blank" rel="noopener">open an issue</a>.
     </p>
     <p>
       Hypersmith is an independent project. It isn't affiliated with, endorsed or supported by Qlik.
