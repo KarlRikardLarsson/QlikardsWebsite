@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stop Using >= for Date Filters — Use WHERE EXISTS Instead — Qlikard</title>
+  <meta name="description" content="WHERE TransactionDate &gt;= '$(vDate)' is one of the most common patterns in Qlik scripts — but it's not the fastest. A temp calendar with WHERE EXISTS beat it by 25% on 10M rows. And there's a naming trap that silently kills the advantage." />
   <meta name="post-id" content="date-filter-benchmark" />
   <meta name="post-category" content="scripts" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316a34a'/><text x='16' y='22' font-family='system-ui,sans-serif' font-size='21' font-weight='700' fill='white' text-anchor='middle'>Q</text></svg>" />
@@ -271,7 +272,7 @@ DROP TABLES Transactions, TMP_Calendar;</code></pre>
 
     <div class="tip-box">
       The temp calendar approach also composes nicely with the
-      <a href="calendar-becnhmark.html">fast calendar generation techniques</a> covered in an earlier post.
+      <a href="calendar-benchmark.html">fast calendar generation techniques</a> covered in an earlier post.
       Use <code>FieldValue()</code> to find your min/max dates for free, then
       <code>AUTOGENERATE</code> the range, and filter with <code>WHERE Exists()</code>.
       The whole setup costs almost nothing extra.
