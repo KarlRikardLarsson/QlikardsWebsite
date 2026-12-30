@@ -1,113 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qlikard — Qlik Tips & Tricks</title>
-  <meta name="description" content="Scripts, visualizations, Qlik Automate, and everything Qlik — by Qlikard." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Qlikard — Qlik Tips & Tricks" />
-  <meta property="og:description" content="Scripts, visualizations, Qlik Automate, and everything Qlik — by Qlikard." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231F8B4C'/><text x='16' y='22' font-family='system-ui,sans-serif' font-size='21' font-weight='700' fill='%23FAF7F2' text-anchor='middle'>Q</text></svg>" />
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<title>Rikard Larsson, AI &amp; data in Stockholm</title>
+<meta name="description" content="I put AI agents to work for companies, and teach their teams to do the same. AI &amp; data consultant in Stockholm.">
+<link rel="canonical" href="https://qlikard.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qlikard.com/">
+<meta property="og:title" content="Rikard Larsson">
+<meta property="og:description" content="I put AI agents to work for companies, and teach their teams to do the same. AI &amp; data consultant in Stockholm.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0a0a'/><text x='16' y='22' font-family='system-ui,sans-serif' font-size='19' font-weight='700' fill='%23ededed' text-anchor='middle'>R</text></svg>">
+<link rel="preload" href="css/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Sans;src:url(css/inter-tight.woff2);font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--text:#ededed;--muted:#a0a0a0;--line:#1f1f1f}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0a0a;color:var(--muted);font:16px/1.55 Sans,Arial,sans-serif}
+main{max-width:560px;margin:auto;padding:clamp(56px,14vh,140px) 24px 64px}
+h1,h2,b,main a{color:var(--text)}
+h1{margin:0;font-size:16px;font-weight:600}
+p{margin:0 0 16px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 34px}
+.links a{padding:6px 0}
+a{text-decoration:underline;text-decoration-color:#4a4a4a;text-underline-offset:4px}
+a:hover{text-decoration-color:#ffe123}
+:focus-visible{outline:2px solid #ffe123;outline-offset:4px;border-radius:4px}
+h2{margin:52px 0 16px;font-size:16px;font-weight:600}
+ul{margin:0;padding:0;list-style:none}
+li{display:grid;grid-template-columns:200px 1fr;gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
+li:last-child{border-bottom:1px solid var(--line)}
+b{font-weight:600}
+@media(max-width:560px){li{grid-template-columns:1fr}}
+.sign svg{display:block;width:190px;margin:56px 0 18px -6px;overflow:visible;color:var(--text);stroke-width:4.4}
+.sign path{stroke-dasharray:1;stroke-dashoffset:0}
+</style>
 </head>
 <body>
+<main>
+<h1>Rikard Larsson</h1>
+<div>AI &amp; data, Stockholm</div>
+<div class="links"><a href="https://x.com/karlrikardl">X</a><a href="https://github.com/KarlRikardLarsson">GitHub</a><a href="https://www.linkedin.com/in/kr-larsson/">LinkedIn</a><a href="writing.html">Writing</a><a href="Rikard-Larsson-CV.pdf">CV</a></div>
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-logo" href="index.html">Qlik<span>ard</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="tools.html">Tools</a></li>
-      <li><a href="about.html">About</a></li>
-      <li>
-        <a class="nav-icon-link" href="https://www.linkedin.com/in/kr-larsson/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect x="2" y="9" width="4" height="12"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a>
-      </li>
-    </ul>
-  </div>
-</nav>
+<p>I put AI agents to work for companies, and teach their teams to do the same.</p>
+<p>I barely write code anymore. Agents do that. I spend my days deciding what a right answer looks like.</p>
+<p>At Kolibri Vision I’m the one people come to about AI. I show colleagues and customers how I work, then help them set it up for themselves.</p>
 
-<!-- HERO -->
-<header class="hero">
-  <p class="hero-eyebrow">Qlik tips & tricks</p>
-  <h1>Hi, I'm Qlikard.<br>I write about Qlik.</h1>
-  <p>Scripts, visualizations, Qlik Automate flows, and the small things that make working with Qlik faster and cleaner.</p>
-  <div class="hero-meta">
-    <span id="hero-post-count">—</span> posts&nbsp;&nbsp;·&nbsp;&nbsp;4 categories&nbsp;&nbsp;·&nbsp;&nbsp;Last updated <span id="hero-updated">—</span>
-  </div>
-</header>
+<h2>With customers</h2>
+<ul>
+<li><b>Workshops</b><span>What MCP is, how to build a skill, and how to get real work out of an agent.</span></li>
+<li><b>Proofs of concept</b><span>Every prospect I built one for at Exsitec became a customer.</span></li>
+<li><b>Rollouts</b><span>I built an installer that set up 20+ customers, each in under a minute.</span></li>
+</ul>
 
-<main class="container">
+<h2>Things I’ve built</h2>
+<ul>
+<li><b><a href="hypersmith.html">Hypersmith</a></b><span>A free, open source VS Code extension. You and your agents edit Qlik Cloud apps as files, and see what changed before it goes live. Not made by Qlik.</span></li>
+<li><b>My software factory</b><span>A ticket goes in, a tested Qlik app comes out. Started on Christmas Eve.</span></li>
+<li><b>Moving a company’s numbers</b><span>A new data platform, built with agents. 49 changes in six days.</span></li>
+<li><b>AI research bots</b><span>They look into prospects and keep an eye on competitors.</span></li>
+</ul>
 
-  <!-- CATEGORY PILLS + SEARCH (one row) -->
-  <div class="controls-row">
-    <div class="categories-row">
-      <button class="cat-pill active" data-filter="all" onclick="filterCategory('all', this)">
-        All <span class="pill-count" id="count-all"></span>
-      </button>
-      <button class="cat-pill" data-filter="scripts" onclick="filterCategory('scripts', this)">
-        Scripts <span class="pill-count" id="count-scripts"></span>
-      </button>
-      <button class="cat-pill" data-filter="viz" onclick="filterCategory('viz', this)">
-        Visualizations <span class="pill-count" id="count-viz"></span>
-      </button>
-      <button class="cat-pill" data-filter="automate" onclick="filterCategory('automate', this)">
-        Qlik Automate <span class="pill-count" id="count-automate"></span>
-      </button>
-      <button class="cat-pill" data-filter="general" onclick="filterCategory('general', this)">
-        General <span class="pill-count" id="count-general"></span>
-      </button>
-    </div>
-    <div class="search-field">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
-      <input id="search-input" type="search" placeholder="Search posts…" autocomplete="off" />
-    </div>
-  </div>
-
-  <!-- FEATURED POST (rendered by JS) -->
-  <div class="featured-wrap" id="featured-post"></div>
-
-  <!-- POST LIST -->
-  <div class="posts-list" id="posts-grid"></div>
-
+<div class="sign"><svg role="img" aria-label="Rikard Larsson’s signature" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 188" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3">
+<g transform="translate(4 46) rotate(-5)">
+<path pathLength="1" d="M22 51C18 62 8 58 16 48C34 24 106 -6 106 14C106 37 40 71 31 69C27 65 54 61 74 87Q105 126 145 121M72 23Q12 136 29 94L65 32"/>
+<path pathLength="1" d="M86 69Q72 93 86 83L106 65M92 57l3-4M104 79Q113 57 142 17Q149 11 143 23L108 73Q144 47 127 64Q113 72 133 77Q147 79 156 61Q151 56 142 73Q138 84 158 63Q151 81 173 59L169 70Q181 53 187 59Q196 65 212 54Q196 47 189 67Q195 76 235 16Q244 3 232 19C179 107 226 62 252 54"/>
+<path pathLength="1" d="M242 48C254 57 329 -9 307 3C286 15 240 124 220 107C211 91 265 81 286 90Q338 111 384 93M289 69Q291 53 280 66Q265 88 292 63Q281 86 309 60L302 74Q310 59 319 60L338 55Q319 62 336 71Q327 79 321 75Q332 75 361 54Q347 60 357 70Q349 77 342 74L378 55C372 48 358 78 374 69Q386 57 376 55Q380 66 397 54L389 68Q414 46 410 55C396 79 450 49 485 49"/>
+<path pathLength="1" stroke-width="2" d="M100 117Q230 79 475 72Q309 84 196 111"/>
+</g></svg>
+<a href="mailto:rikard.karl@hotmail.com">rikard.karl@hotmail.com</a></div>
 </main>
-
-<footer>
-  <div class="footer-grid">
-    <div class="footer-col footer-brand-col">
-      <a class="nav-logo" href="index.html">Qlik<span>ard</span></a>
-      <p class="footer-blurb">Qlik notes by Rikard Larsson. Written down so I only have to solve things once.</p>
-      <span class="footer-copy">© 2026</span>
-    </div>
-    <div class="footer-col">
-      <div class="footer-heading">Categories</div>
-      <a href="index.html">Scripts <span class="footer-count" id="footer-count-scripts"></span></a>
-      <a href="index.html">Visualizations <span class="footer-count" id="footer-count-viz"></span></a>
-      <a href="index.html">Qlik Automate <span class="footer-count" id="footer-count-automate"></span></a>
-    </div>
-    <div class="footer-col footer-recent-col">
-      <div class="footer-heading">Recent</div>
-      <div id="footer-recent"></div>
-    </div>
-    <div class="footer-col">
-      <div class="footer-heading">Elsewhere</div>
-      <a href="tools.html">Tools</a>
-      <a href="https://www.linkedin.com/in/kr-larsson/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://www.kolibrivision.se/" target="_blank" rel="noopener">Kolibri Vision ↗</a>
-      <a href="about.html">About</a>
-    </div>
-  </div>
-</footer>
-
-<script src="js/posts-data.js"></script>
-<script src="js/app.js"></script>
+<script>
+// Sign the page when the reader reaches the end of it.
+{
+ const svg=document.querySelector('.sign svg'),paths=[...svg.querySelectorAll('path')]
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(const p of paths)p.style.strokeDashoffset=1
+  new IntersectionObserver((seen,watch)=>{
+   if(!seen[0].isIntersecting)return
+   watch.disconnect()
+   let delay=250
+   for(const p of paths){
+    const duration=p.getTotalLength()*1.5
+    p.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration,delay,fill:'forwards',easing:'ease-in-out'})
+    delay+=duration+60
+   }
+  },{threshold:.6}).observe(svg)
+ }
+}
+</script>
 </body>
 </html>
